@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>HKDSE 經濟科 BK5 CH3–CH4：通脹、失業與總需求－總供應模型應試寶典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom base + Sapphire Blue theme) */
+      --background: #f8faff;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf2fc;
+      --surface-container-high: #dde6f7;
+
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      /* Rules */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      /* Accents: Elegant Sapphire Blue */
+      --primary: #0f3d99;
+      --primary-deep: #092561;
+      --on-primary: #ffffff;
+      --primary-container: #e0ebff;
+      --on-primary-container: #0a2a6b;
+      --secondary: #b85200;
+      --secondary-container: #fff0e5;
+      --tertiary: #0f172a;
+      --error: #c81e1e;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0e7445;
+      --positive-container: #e3f7ed;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+
+      /* Focus ring */
+      --focus: #0f3d99;
+
+      /* Data series for AD-AS diagrams */
+      --data-1: #0f3d99;
+      --data-2: #b85200;
+      --data-3: #0e7445;
+      --data-4: #6d28d9;
+      --data-context: #64748b;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.015em;
+      --figure-tracking: -0.02em;
+      --tile-shadow: 0 2px 12px rgb(15 61 153 / 0.05);
+      --tile-shadow-hover: 0 12px 32px rgb(15 61 153 / 0.11);
+      --sapphire-gradient: linear-gradient(135deg, #092561 0%, #0f3d99 58%, #1d57c9 100%);
+      --gold-accent: #eab308;
+      --glass-surface: rgb(255 255 255 / 0.14);
+      --glass-surface-hover: rgb(255 255 255 / 0.25);
+      --glass-back-badge: rgb(255 255 255 / 0.16);
+      --glass-back-trap: rgb(255 255 255 / 0.12);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Toast feedback banner */
+    .toast-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 9998;
+      background: var(--primary-deep);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      box-shadow: var(--tile-shadow-hover);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Band */
+    .hero-band {
+      background: var(--sapphire-gradient);
+      color: var(--on-primary);
+      padding-block: var(--space-2xl) var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--glass-surface);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+    }
+    .hero-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: var(--headline-tracking);
+      margin: 0 0 var(--space-md);
+      color: var(--on-primary);
+    }
+    .hero-lede {
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+      color: var(--primary-container);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .hero-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.6rem 1.05rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--glass-surface);
+      color: var(--on-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--glass-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Progress & Code Command Card */
+    .control-panel {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .panel-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .progress-pct {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.complete {
+      background: var(--positive);
+    }
+    .progress-stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .progress-stats-row strong {
+      color: var(--on-surface);
+      font-family: var(--font-label);
+    }
+
+    .code-box-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .code-input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: stretch;
+      margin-bottom: var(--space-sm);
+    }
+    .code-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+    .code-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+    }
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .inline-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.85rem;
+      min-height: 1.3em;
+      font-weight: 500;
+    }
+    .inline-feedback.ok { color: var(--positive); }
+    .inline-feedback.err { color: var(--error); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-deep); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--error);
+    }
+    .btn-ghost-danger:hover { background: var(--error-container); }
+    .btn-success {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Section bands */
+    .band {
+      padding-block: var(--space-2xl);
+    }
+    .band.alt {
+      background: var(--surface-container);
+    }
+    .section-head {
+      max-width: 72ch;
+      margin-bottom: var(--space-xl);
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: var(--headline-tracking);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Tile Cards (Showroom style) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .band.alt .tile {
+      background: var(--surface-container-low);
+    }
+
+    /* Chapter 1: Fisher Equation & Unemployment */
+    .fisher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .formula-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-line {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .formula-sub {
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+    }
+    .slider-group {
+      margin-bottom: var(--space-md);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+    .slider-label-row label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .slider-controls input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+    .num-input {
+      width: 84px;
+      min-height: 44px;
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: right;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.pos { color: var(--positive); }
+    .kpi-value.neg { color: var(--error); }
+
+    .redistribution-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .redistribution-box h4 {
+      margin: 0 0 var(--space-sm);
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .impact-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .impact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+    }
+    .badge-tag {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .badge-gain { background: var(--positive-container); color: var(--positive); }
+    .badge-loss { background: var(--error-container); color: var(--error); }
+    .badge-neutral { background: var(--primary-container); color: var(--on-primary-container); }
+
+    /* Unemployment cards */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .u-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--primary);
+    }
+    .u-card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+    .u-card-tag.cyclical {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Chapter 2: Four AD-AS Diagrams & Checklists */
+    .diagrams-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    .diagram-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+    }
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .diagram-num {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .diagram-header h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .diagram-summary {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .diagram-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .adas-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .step-caption {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 3.4em;
+    }
+
+    /* SVG classes (Zero inline hex) */
+    .svg-axis { stroke: var(--on-surface); stroke-width: 2.2; fill: none; }
+    .svg-axis-label { fill: var(--on-surface); font-size: 13px; font-weight: 700; font-family: var(--font-body); }
+    .svg-tick-label { fill: var(--on-surface-variant); font-size: 13px; font-weight: 600; font-family: var(--font-label); }
+    .svg-tick-highlight { fill: var(--primary); font-size: 13px; font-weight: 700; font-family: var(--font-label); }
+    .svg-lras { stroke: var(--on-surface); stroke-width: 2.8; }
+    .svg-ad-0 { stroke: var(--data-1); stroke-width: 2.8; fill: none; }
+    .svg-ad-1 { stroke: var(--data-3); stroke-width: 2.8; fill: none; }
+    .svg-sras-0 { stroke: var(--data-2); stroke-width: 2.8; fill: none; }
+    .svg-sras-1 { stroke: var(--error); stroke-width: 2.8; fill: none; }
+    .svg-sras-recover { stroke: var(--data-3); stroke-width: 2.8; fill: none; }
+    .svg-guide { stroke: var(--data-context); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+    .svg-dot-0 { fill: var(--on-surface); }
+    .svg-dot-1 { fill: var(--primary); }
+    .svg-dot-err { fill: var(--error); }
+    .svg-dot-pos { fill: var(--positive); }
+    .svg-gap-line { stroke: var(--error); stroke-width: 2.2; }
+    .svg-gap-text { fill: var(--error); font-size: 12.5px; font-weight: 700; font-family: var(--font-body); }
+    .svg-shift-arrow { stroke: var(--primary); stroke-width: 2.4; fill: none; }
+    .svg-shift-arrow-err { stroke: var(--error); stroke-width: 2.4; fill: none; }
+    .svg-shift-arrow-pos { stroke: var(--positive); stroke-width: 2.4; fill: none; }
+    .svg-curve-label { font-size: 13.5px; font-weight: 700; font-family: var(--font-label); }
+    .lbl-ad0 { fill: var(--data-1); }
+    .lbl-ad1 { fill: var(--data-3); }
+    .lbl-sras0 { fill: var(--data-2); }
+    .lbl-sras1 { fill: var(--error); }
+    .lbl-sras-pos { fill: var(--data-3); }
+    .lbl-lras { fill: var(--on-surface); }
+    .svg-layer { transition: opacity var(--dur-short) var(--ease-out); }
+    .svg-layer.dimmed { opacity: 0.12; }
+
+    /* Checklist Column */
+    .checklist-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+    }
+    .checklist-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .checklist-title-row h4 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-badge {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--primary);
+    }
+    .check-badge.done {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--primary-container); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item span {
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .check-item.checked span {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+    .mechanism-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .mechanism-note strong { color: var(--on-surface); }
+
+    /* Chapter 3: 5-Step Marking Scheme Logic Chain */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      padding: 4px;
+      border-radius: var(--rounded);
+      gap: 4px;
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .chain-step {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chain-step-num {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+    .chain-step h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .chain-step p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .keyword-pill {
+      display: inline-block;
+      margin-top: auto;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .model-answer-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+    }
+    .model-answer-box h3 {
+      margin: 0 0 var(--space-sm);
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .model-answer-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .mark-hl {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Chapter 4: Exam Traps */
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .trap-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trap-badge {
+      align-self: flex-start;
+      background: var(--error-container);
+      color: var(--error);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trap-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .trap-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .trap-right {
+      background: var(--positive-container);
+      color: var(--positive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Chapter 5: Interactive Flashcards */
+    .flashcard-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .flashcard-wrap {
+      perspective: 1100px;
+      min-height: 310px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .flashcard-wrap.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--tile-shadow);
+    }
+    .flashcard-front {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .flashcard-back {
+      background: var(--primary-deep);
+      color: var(--on-primary);
+      transform: rotateY(180deg);
+    }
+    .fc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .fc-topic {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .flashcard-back .fc-topic {
+      background: var(--glass-back-badge);
+      color: var(--on-primary);
+    }
+    .fc-status-dot {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .fc-status-dot.mastered {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .fc-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-block: var(--space-md);
+    }
+    .fc-answer {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--primary-container);
+      margin-block: var(--space-xs);
+    }
+    .fc-trap {
+      font-size: 0.84rem;
+      background: var(--glass-back-trap);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      color: var(--on-primary);
+    }
+    .fc-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .fc-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .flashcard-back .fc-hint {
+      color: var(--primary-container);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-deep);
+      color: var(--primary-container);
+      padding-block: var(--space-xl);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .fisher-grid,
+      .diagram-body {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .hero-band { padding-block: var(--space-xl); }
+      .band { padding-block: var(--space-xl); }
+      .diagram-card { padding: var(--space-lg) var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .code-input-row { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <header class="hero-band">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="award" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>HKDSE 經濟科・第二輯・第五冊第三至四課</span>
+        </div>
+        <h1>通脹、失業與總需求－總供應模型應試互動寶典</h1>
+        <p class="hero-lede">
+          專為香港中學文憑試經濟科打造的純中文官方術語奪分總控系統。完整收錄費雪方程式與非預期通脹模擬器、四大經典圖解與精準對位檢核、五步滿分評分邏輯鏈、四大高危扣分陷阱，以及互動評分準則翻轉卡。
+        </p>
+        <div class="hero-nav-pills">
+          <button type="button" class="nav-pill" onclick="scrollToSection('sec-fisher')">
+            <i data-lucide="calculator" aria-hidden="true" style="width:15px;height:15px;"></i> 費雪方程式實驗室
+          </button>
+          <button type="button" class="nav-pill" onclick="scrollToSection('sec-diagrams')">
+            <i data-lucide="line-chart" aria-hidden="true" style="width:15px;height:15px;"></i> 四大經典圖解與檢核
+          </button>
+          <button type="button" class="nav-pill" onclick="scrollToSection('sec-logic')">
+            <i data-lucide="list-checks" aria-hidden="true" style="width:15px;height:15px;"></i> 五步滿分邏輯鏈
+          </button>
+          <button type="button" class="nav-pill" onclick="scrollToSection('sec-traps')">
+            <i data-lucide="alert-triangle" aria-hidden="true" style="width:15px;height:15px;"></i> 考評局陷阱警告
+          </button>
+          <button type="button" class="nav-pill" onclick="scrollToSection('sec-flashcards')">
+            <i data-lucide="layers" aria-hidden="true" style="width:15px;height:15px;"></i> 互動評分翻轉卡
+          </button>
+        </div>
+      </div>
+
+      <aside class="control-panel" aria-label="學習進度與進度碼管理">
+        <div class="panel-header-row">
+          <h2 class="panel-title">
+            <i data-lucide="gauge" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>溫習大滿貫進度</span>
+          </h2>
+          <span id="overall-pct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div id="overall-bar" class="progress-fill"></div>
+        </div>
+        <div class="progress-stats-row">
+          <span>劃圖檢核：<strong id="stat-checks">0 / 16</strong></span>
+          <span>翻轉卡掌握：<strong id="stat-cards">0 / 8</strong></span>
+        </div>
+
+        <label for="progress-code-input" class="code-box-label">一鍵生成與載入進度碼（跨時段備份及還原）</label>
+        <div class="code-input-row">
+          <input id="progress-code-input" class="code-input" type="text" placeholder="按「生成進度碼」或貼上已有進度碼">
+        </div>
+        <div class="code-actions">
+          <button type="button" class="btn btn-primary" onclick="generateProgressCode()">
+            <i data-lucide="key-round" aria-hidden="true" style="width:16px;height:16px;"></i> 一鍵生成進度碼
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="loadProgressCode()">
+            <i data-lucide="upload" aria-hidden="true" style="width:16px;height:16px;"></i> 載入進度
+          </button>
+          <button type="button" class="btn btn-ghost-danger" id="btn-reset-all" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> 重設進度
+          </button>
+        </div>
+        <div id="code-feedback" class="inline-feedback" aria-live="polite"></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一章：費雪方程式與失業類型 -->
+    <section id="sec-fisher" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">第一章 ‧ 宏觀量度與分配效應</span>
+          <h2>費雪方程式實驗室：持有貨幣成本與非預期通脹再分配</h2>
+          <p>名義利率同時反映預期實質回報與預期通脹補償；當實際通脹偏離預期時，購買力會在債權人、債務人及固定收入群組之間重新分配。</p>
+        </div>
+
+        <div class="fisher-grid">
+          <div class="tile">
+            <div class="formula-banner">
+              <div class="formula-line">名義利率 ＝ 預期實質利率 ＋ 預期通脹率</div>
+              <div class="formula-sub">實際實質利率 ＝ 名義利率 − 實際通脹率　｜　持有貨幣的機會成本 ＝ 名義利率</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="input-nominal">名義利率（%）</label>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="slider-nominal" min="0" max="15" step="0.5" value="5" oninput="syncNominalFromSlider(this.value)">
+                <input type="number" id="input-nominal" class="num-input" min="0" max="15" step="0.5" value="5" oninput="syncNominalFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="input-expected">預期通脹率（%）</label>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="slider-expected" min="-5" max="15" step="0.5" value="3" oninput="syncExpectedFromSlider(this.value)">
+                <input type="number" id="input-expected" class="num-input" min="-5" max="15" step="0.5" value="3" oninput="syncExpectedFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="input-actual">實際通脹率（%）</label>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="slider-actual" min="-5" max="15" step="0.5" value="6" oninput="syncActualFromSlider(this.value)">
+                <input type="number" id="input-actual" class="num-input" min="-5" max="15" step="0.5" value="6" oninput="syncActualFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="btn btn-secondary" onclick="applyFisherPreset(5, 3, 6)">非預期通脹情景</button>
+              <button type="button" class="btn btn-secondary" onclick="applyFisherPreset(4.5, 4.5, -1)">2025 樣本試卷 Q11 情景</button>
+              <button type="button" class="btn btn-secondary" onclick="applyFisherPreset(5, 3, 3)">2015 公開試 MC 基準</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">持有貨幣的機會成本</div>
+                <div id="kpi-money-cost" class="kpi-value accent">5.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">持有貨幣的名義回報</div>
+                <div class="kpi-value">0.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">預期實質利率</div>
+                <div id="kpi-exp-real" class="kpi-value">2.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">實際實質利率（與持有貨幣實質回報）</div>
+                <div id="kpi-act-real" class="kpi-value neg">-1.0%</div>
+              </div>
+            </div>
+
+            <div class="redistribution-box">
+              <h4 id="redist-headline">非預期通脹：實際通脹率高於預期（+3.0% 偏差）</h4>
+              <div id="redist-list" class="impact-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="tile">
+            <span class="u-card-tag">自然失業率組成</span>
+            <h3 class="u-card-title">摩擦性失業</h3>
+            <p>由於工人和廠商需要時間尋求合適的工作配對，例如應屆畢業生求職或工人自願轉工期間，因而短暫出現的失業。即使經濟處於充分就業水平，此類失業仍然存在。</p>
+          </article>
+          <article class="tile">
+            <span class="u-card-tag">自然失業率組成</span>
+            <h3 class="u-card-title">結構性失業</h3>
+            <p>當經濟體系經歷產業結構轉型或科技革新時，市場上工人的技能或地域分佈與廠商的職位需求出現不匹配，因而導致較長期的失業。</p>
+          </article>
+          <article class="tile">
+            <span class="u-card-tag cyclical">通縮缺口專用</span>
+            <h3 class="u-card-title">周期性失業</h3>
+            <p>當總需求不足或發生負面衝擊，令實質產出低於充分就業產出水平時，出現通縮產出差距，廠商縮減生產與人手而引發的失業。充分就業時周期性失業為零。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二章：四大 AD-AS 經典圖解與精準四點檢核 -->
+    <section id="sec-diagrams" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">第二章 ‧ 每日五分鐘作圖實訓</span>
+          <h2>四大總需求－總供應經典圖解與對位檢核清單</h2>
+          <p>每幅圖解均附有步進動態演示與考評局四點精準對位檢核表。完成每幅圖解全部四項勾選，即時解鎖慶祝動畫並累積大滿貫進度。</p>
+        </div>
+
+        <div class="diagrams-grid">
+          <!-- 圖一：通縮缺口與無干預長期自我調節機制 -->
+          <article class="diagram-card" id="diag-card-1">
+            <div class="diagram-header">
+              <div>
+                <span class="diagram-num">圖一 ‧ 市場自動向下調節</span>
+                <h3>通縮缺口與無干預長期自我調節機制</h3>
+                <p class="diagram-summary">短期產出低於充分就業水平，要素市場出現超額供應引致工資與生產成本下降，短期總供應曲線向右平移，產出自動回復充分就業水平。</p>
+              </div>
+            </div>
+            <div class="diagram-body">
+              <div class="svg-stage">
+                <div class="step-controls" role="group" aria-label="圖一步驟控制">
+                  <button type="button" class="step-btn active" onclick="setDiagramStep(1, 0, this)">顯示全部</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(1, 1, this)">一、通縮缺口初態</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(1, 2, this)">二、要素市場超額供應</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(1, 3, this)">三、右移回復均衡</button>
+                </div>
+                <svg class="adas-svg" viewBox="0 0 460 320" role="img" aria-label="通縮缺口與長期自我調節機制圖解">
+                  <defs>
+                    <marker id="arr-axis-1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--on-surface)" />
+                    </marker>
+                    <marker id="arr-pos-1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--positive)" />
+                    </marker>
+                    <marker id="arr-gap-1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="var(--error)" />
+                    </marker>
+                  </defs>
+                  <!-- 座標軸與 LRAS -->
+                  <line x1="60" y1="270" x2="60" y2="28" class="svg-axis" marker-end="url(#arr-axis-1)" />
+                  <line x1="60" y1="270" x2="425" y2="270" class="svg-axis" marker-end="url(#arr-axis-1)" />
+                  <text x="20" y="24" class="svg-axis-label">物價水平 P</text>
+                  <text x="305" y="305" class="svg-axis-label">實質本地生產總值 Y</text>
+                  <text x="46" y="286" class="svg-tick-label">0</text>
+                  <line x1="270" y1="44" x2="270" y2="270" class="svg-lras" />
+                  <text x="253" y="36" class="svg-curve-label lbl-lras">LRAS</text>
+                  <text x="263" y="288" class="svg-tick-highlight">Yf</text>
+
+                  <!-- 步驟一：AD0 與 SRAS0 交於 E0 (190, 128) -->
+                  <g class="svg-layer" data-diag="1" data-step="1">
+                    <line x1="110" y1="80" x2="370" y2="236" class="svg-ad-0" />
+                    <text x="375" y="240" class="svg-curve-label lbl-ad0">AD0</text>
+                    <line x1="110" y1="176" x2="310" y2="56" class="svg-sras-0" />
+                    <text x="315" y="56" class="svg-curve-label lbl-sras0">SRAS0</text>
+                    <line x1="60" y1="128" x2="190" y2="128" class="svg-guide" />
+                    <line x1="190" y1="128" x2="190" y2="270" class="svg-guide" />
+                    <circle cx="190" cy="128" r="5" class="svg-dot-0" />
+                    <text x="196" y="121" class="svg-tick-label">E0</text>
+                    <text x="35" y="132" class="svg-tick-label">P0</text>
+                    <text x="182" y="288" class="svg-tick-label">Y0</text>
+                  </g>
+
+                  <!-- 步驟二：通縮缺口標記 -->
+                  <g class="svg-layer" data-diag="1" data-step="2">
+                    <line x1="194" y1="252" x2="266" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-1)" />
+                    <line x1="266" y1="252" x2="194" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-1)" />
+                    <text x="202" y="244" class="svg-gap-text">通縮缺口</text>
+                  </g>
+
+                  <!-- 步驟三：SRAS0 向右平移至 SRAS1 交於 E1 (270, 176) -->
+                  <g class="svg-layer" data-diag="1" data-step="3">
+                    <line x1="190" y1="224" x2="390" y2="104" class="svg-sras-recover" />
+                    <text x="394" y="106" class="svg-curve-label lbl-sras-pos">SRAS1</text>
+                    <line x1="232" y1="112" x2="358" y2="112" class="svg-shift-arrow-pos" marker-end="url(#arr-pos-1)" />
+                    <line x1="60" y1="176" x2="270" y2="176" class="svg-guide" />
+                    <circle cx="270" cy="176" r="5" class="svg-dot-pos" />
+                    <text x="277" y="170" class="svg-tick-highlight">E1</text>
+                    <text x="35" y="180" class="svg-tick-highlight">P1</text>
+                    <line x1="46" y1="134" x2="46" y2="168" class="svg-shift-arrow-pos" marker-end="url(#arr-pos-1)" />
+                  </g>
+                </svg>
+                <div id="caption-diag-1" class="step-caption">完整機制：起初經濟交於 E0（Y0 小於 Yf），存在通縮缺口；要素市場超額供應令工資下調，SRAS0 向右移至 SRAS1，物價由 P0 跌至 P1，產出回復 Yf。</div>
+              </div>
+
+              <div class="checklist-panel">
+                <div class="checklist-title-row">
+                  <h4><i data-lucide="check-square" aria-hidden="true" style="width:17px;height:17px;"></i> 劃圖四點精準檢核</h4>
+                  <span id="badge-diag-1" class="check-badge">0 / 4</span>
+                </div>
+                <div class="check-list" data-diag-list="1"></div>
+                <div class="mechanism-note">
+                  <strong>文字對應要點：</strong>必須明確指出「要素市場出現超額供應」，令「工資及投入價格下調、生產成本下降」，導致「短期總供應曲線向右移動」，直至產出回升至「充分就業產出水平 Yf」。
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 圖二：通脹缺口與無干預長期自我調節機制 -->
+          <article class="diagram-card" id="diag-card-2">
+            <div class="diagram-header">
+              <div>
+                <span class="diagram-num">圖二 ‧ 市場自動向上調節</span>
+                <h3>通脹缺口與無干預長期自我調節機制</h3>
+                <p class="diagram-summary">短期產出高於充分就業水平（經濟過熱），要素市場出現超額需求推高工資與生產成本，短期總供應曲線向左平移，物價上升且產出降回 Yf。</p>
+              </div>
+            </div>
+            <div class="diagram-body">
+              <div class="svg-stage">
+                <div class="step-controls" role="group" aria-label="圖二步驟控制">
+                  <button type="button" class="step-btn active" onclick="setDiagramStep(2, 0, this)">顯示全部</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(2, 1, this)">一、通脹缺口初態</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(2, 2, this)">二、要素市場超額需求</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(2, 3, this)">三、左移回復均衡</button>
+                </div>
+                <svg class="adas-svg" viewBox="0 0 460 320" role="img" aria-label="通脹缺口與長期自我調節機制圖解">
+                  <defs>
+                    <marker id="arr-axis-2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--on-surface)" />
+                    </marker>
+                    <marker id="arr-err-2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--error)" />
+                    </marker>
+                    <marker id="arr-gap-2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="var(--error)" />
+                    </marker>
+                  </defs>
+                  <line x1="60" y1="270" x2="60" y2="28" class="svg-axis" marker-end="url(#arr-axis-2)" />
+                  <line x1="60" y1="270" x2="425" y2="270" class="svg-axis" marker-end="url(#arr-axis-2)" />
+                  <text x="20" y="24" class="svg-axis-label">物價水平 P</text>
+                  <text x="305" y="305" class="svg-axis-label">實質本地生產總值 Y</text>
+                  <text x="46" y="286" class="svg-tick-label">0</text>
+                  <line x1="210" y1="44" x2="210" y2="270" class="svg-lras" />
+                  <text x="193" y="36" class="svg-curve-label lbl-lras">LRAS</text>
+                  <text x="203" y="288" class="svg-tick-highlight">Yf</text>
+
+                  <!-- 步驟一：AD0 與 SRAS0 交於 E0 (290, 183) -->
+                  <g class="svg-layer" data-diag="2" data-step="1">
+                    <line x1="105" y1="72" x2="365" y2="228" class="svg-ad-0" />
+                    <text x="370" y="232" class="svg-curve-label lbl-ad0">AD0</text>
+                    <line x1="185" y1="246" x2="395" y2="120" class="svg-sras-0" />
+                    <text x="398" y="122" class="svg-curve-label lbl-sras0">SRAS0</text>
+                    <line x1="60" y1="183" x2="290" y2="183" class="svg-guide" />
+                    <line x1="290" y1="183" x2="290" y2="270" class="svg-guide" />
+                    <circle cx="290" cy="183" r="5" class="svg-dot-0" />
+                    <text x="296" y="177" class="svg-tick-label">E0</text>
+                    <text x="35" y="187" class="svg-tick-label">P0</text>
+                    <text x="282" y="288" class="svg-tick-label">Y0</text>
+                  </g>
+
+                  <!-- 步驟二：通脹缺口標記 -->
+                  <g class="svg-layer" data-diag="2" data-step="2">
+                    <line x1="214" y1="252" x2="286" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-2)" />
+                    <line x1="286" y1="252" x2="214" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-2)" />
+                    <text x="222" y="244" class="svg-gap-text">通脹缺口</text>
+                  </g>
+
+                  <!-- 步驟三：SRAS0 向左平移至 SRAS1 交於 E1 (210, 135) -->
+                  <g class="svg-layer" data-diag="2" data-step="3">
+                    <line x1="105" y1="198" x2="315" y2="72" class="svg-sras-1" />
+                    <text x="319" y="72" class="svg-curve-label lbl-sras1">SRAS1</text>
+                    <line x1="370" y1="126" x2="240" y2="126" class="svg-shift-arrow-err" marker-end="url(#arr-err-2)" />
+                    <line x1="60" y1="135" x2="210" y2="135" class="svg-guide" />
+                    <circle cx="210" cy="135" r="5" class="svg-dot-err" />
+                    <text x="217" y="128" class="svg-tick-highlight">E1</text>
+                    <text x="35" y="139" class="svg-tick-highlight">P1</text>
+                    <line x1="46" y1="177" x2="46" y2="143" class="svg-shift-arrow-err" marker-end="url(#arr-err-2)" />
+                  </g>
+                </svg>
+                <div id="caption-diag-2" class="step-caption">完整機制：起初經濟交於 E0（Y0 大於 Yf），存在通脹缺口；要素市場超額需求推高工資與成本，SRAS0 向左移至 SRAS1，物價升至 P1，產出降回 Yf。</div>
+              </div>
+
+              <div class="checklist-panel">
+                <div class="checklist-title-row">
+                  <h4><i data-lucide="check-square" aria-hidden="true" style="width:17px;height:17px;"></i> 劃圖四點精準檢核</h4>
+                  <span id="badge-diag-2" class="check-badge">0 / 4</span>
+                </div>
+                <div class="check-list" data-diag-list="2"></div>
+                <div class="mechanism-note">
+                  <strong>文字對應要點：</strong>必須指出「要素市場出現超額需求」，對要素價格構成上行壓力，使「生產成本隨時間上升、SRAS 向左移動」，最終物價上升而產出降回 Yf。
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 圖三：政策干預閉合通縮缺口 -->
+          <article class="diagram-card" id="diag-card-3">
+            <div class="diagram-header">
+              <div>
+                <span class="diagram-num">圖三 ‧ 政府或央行需求管理</span>
+                <h3>擴張性政策干預閉合通縮缺口</h3>
+                <p class="diagram-summary">面對通縮缺口，政府採用擴張性財政政策或中央銀行採用擴張性貨幣政策，令總需求曲線 AD0 向右平移至 AD1，於高物價下閉合缺口並消除周期性失業。</p>
+              </div>
+            </div>
+            <div class="diagram-body">
+              <div class="svg-stage">
+                <div class="step-controls" role="group" aria-label="圖三步驟控制">
+                  <button type="button" class="step-btn active" onclick="setDiagramStep(3, 0, this)">顯示全部</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(3, 1, this)">一、現存通縮缺口</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(3, 2, this)">二、擴張性政策推動</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(3, 3, this)">三、達致充分就業 E1</button>
+                </div>
+                <svg class="adas-svg" viewBox="0 0 460 320" role="img" aria-label="擴張性政策閉合通縮缺口圖解">
+                  <defs>
+                    <marker id="arr-axis-3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--on-surface)" />
+                    </marker>
+                    <marker id="arr-pos-3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--positive)" />
+                    </marker>
+                    <marker id="arr-gap-3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="var(--error)" />
+                    </marker>
+                  </defs>
+                  <line x1="60" y1="270" x2="60" y2="28" class="svg-axis" marker-end="url(#arr-axis-3)" />
+                  <line x1="60" y1="270" x2="425" y2="270" class="svg-axis" marker-end="url(#arr-axis-3)" />
+                  <text x="20" y="24" class="svg-axis-label">物價水平 P</text>
+                  <text x="305" y="305" class="svg-axis-label">實質本地生產總值 Y</text>
+                  <text x="46" y="286" class="svg-tick-label">0</text>
+                  <line x1="275" y1="44" x2="275" y2="270" class="svg-lras" />
+                  <text x="258" y="36" class="svg-curve-label lbl-lras">LRAS</text>
+                  <text x="268" y="288" class="svg-tick-highlight">Yf</text>
+
+                  <!-- 步驟一：AD0 與 SRAS0 交於 E0 (195, 184) -->
+                  <g class="svg-layer" data-diag="3" data-step="1">
+                    <line x1="115" y1="232" x2="375" y2="76" class="svg-sras-0" />
+                    <text x="379" y="78" class="svg-curve-label lbl-sras0">SRAS0</text>
+                    <line x1="95" y1="124" x2="315" y2="256" class="svg-ad-0" />
+                    <text x="319" y="260" class="svg-curve-label lbl-ad0">AD0</text>
+                    <line x1="60" y1="184" x2="195" y2="184" class="svg-guide" />
+                    <line x1="195" y1="184" x2="195" y2="270" class="svg-guide" />
+                    <circle cx="195" cy="184" r="5" class="svg-dot-0" />
+                    <text x="201" y="178" class="svg-tick-label">E0</text>
+                    <text x="35" y="188" class="svg-tick-label">P0</text>
+                    <text x="187" y="288" class="svg-tick-label">Y0</text>
+                    <line x1="199" y1="252" x2="271" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-3)" />
+                    <line x1="271" y1="252" x2="199" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-3)" />
+                    <text x="207" y="244" class="svg-gap-text">通縮缺口</text>
+                  </g>
+
+                  <!-- 步驟二：AD0 向右移至 AD1 -->
+                  <g class="svg-layer" data-diag="3" data-step="2">
+                    <line x1="175" y1="76" x2="395" y2="208" class="svg-ad-1" />
+                    <text x="399" y="212" class="svg-curve-label lbl-ad1">AD1</text>
+                    <line x1="225" y1="196" x2="365" y2="196" class="svg-shift-arrow-pos" marker-end="url(#arr-pos-3)" />
+                  </g>
+
+                  <!-- 步驟三：新均衡 E1 (275, 136) -->
+                  <g class="svg-layer" data-diag="3" data-step="3">
+                    <line x1="60" y1="136" x2="275" y2="136" class="svg-guide" />
+                    <circle cx="275" cy="136" r="5" class="svg-dot-pos" />
+                    <text x="282" y="130" class="svg-tick-highlight">E1</text>
+                    <text x="35" y="140" class="svg-tick-highlight">P1</text>
+                    <line x1="46" y1="178" x2="46" y2="144" class="svg-shift-arrow-pos" marker-end="url(#arr-pos-3)" />
+                  </g>
+                </svg>
+                <div id="caption-diag-3" class="step-caption">完整機制：擴張性財政政策（減直接稅／增政府開支）或擴張性貨幣政策（公開市場買入債券令貨幣供應升、利率跌、投資升）推高總需求，AD0 右移至 AD1，於 E1 閉合缺口。</div>
+              </div>
+
+              <div class="checklist-panel">
+                <div class="checklist-title-row">
+                  <h4><i data-lucide="check-square" aria-hidden="true" style="width:17px;height:17px;"></i> 劃圖四點精準檢核</h4>
+                  <span id="badge-diag-3" class="check-badge">0 / 4</span>
+                </div>
+                <div class="check-list" data-diag-list="3"></div>
+                <div class="mechanism-note">
+                  <strong>文字對應要點：</strong>如題目考擴張性貨幣政策，必須寫出「公開市場購入債券 → 貨幣供應增加 → 利率下跌 → 誘發投資及消費上升 → AD 右移」完整傳導鏈！
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 圖四：負面供應衝擊與滯脹 -->
+          <article class="diagram-card" id="diag-card-4">
+            <div class="diagram-header">
+              <div>
+                <span class="diagram-num">圖四 ‧ 成本推動型通脹兼衰退</span>
+                <h3>負面供應衝擊與滯脹</h3>
+                <p class="diagram-summary">原材料或石油價格急升令生產成本飆漲，短期總供應曲線 SRAS0 向左平移至 SRAS1，同時引發一般物價水平上升及實質本地生產總值下降。</p>
+              </div>
+            </div>
+            <div class="diagram-body">
+              <div class="svg-stage">
+                <div class="step-controls" role="group" aria-label="圖四步驟控制">
+                  <button type="button" class="step-btn active" onclick="setDiagramStep(4, 0, this)">顯示全部</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(4, 1, this)">一、長期均衡初態 E0</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(4, 2, this)">二、負面供應衝擊左移</button>
+                  <button type="button" class="step-btn" onclick="setDiagramStep(4, 3, this)">三、滯脹均衡 E1</button>
+                </div>
+                <svg class="adas-svg" viewBox="0 0 460 320" role="img" aria-label="負面供應衝擊與滯脹圖解">
+                  <defs>
+                    <marker id="arr-axis-4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--on-surface)" />
+                    </marker>
+                    <marker id="arr-err-4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="var(--error)" />
+                    </marker>
+                    <marker id="arr-gap-4" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="var(--error)" />
+                    </marker>
+                  </defs>
+                  <line x1="60" y1="270" x2="60" y2="28" class="svg-axis" marker-end="url(#arr-axis-4)" />
+                  <line x1="60" y1="270" x2="425" y2="270" class="svg-axis" marker-end="url(#arr-axis-4)" />
+                  <text x="20" y="24" class="svg-axis-label">物價水平 P</text>
+                  <text x="305" y="305" class="svg-axis-label">實質本地生產總值 Y</text>
+                  <text x="46" y="286" class="svg-tick-label">0</text>
+                  <line x1="270" y1="44" x2="270" y2="270" class="svg-lras" />
+                  <text x="253" y="36" class="svg-curve-label lbl-lras">LRAS</text>
+                  <text x="263" y="288" class="svg-tick-highlight">Yf</text>
+
+                  <!-- 步驟一：原初均衡 E0 (270, 176) -->
+                  <g class="svg-layer" data-diag="4" data-step="1">
+                    <line x1="110" y1="80" x2="370" y2="236" class="svg-ad-0" />
+                    <text x="375" y="240" class="svg-curve-label lbl-ad0">AD0</text>
+                    <line x1="170" y1="236" x2="380" y2="110" class="svg-sras-0" />
+                    <text x="384" y="112" class="svg-curve-label lbl-sras0">SRAS0</text>
+                    <line x1="60" y1="176" x2="270" y2="176" class="svg-guide" />
+                    <circle cx="270" cy="176" r="5" class="svg-dot-0" />
+                    <text x="277" y="170" class="svg-tick-label">E0</text>
+                    <text x="35" y="180" class="svg-tick-label">P0</text>
+                  </g>
+
+                  <!-- 步驟二：SRAS0 向左平移至 SRAS1 -->
+                  <g class="svg-layer" data-diag="4" data-step="2">
+                    <line x1="110" y1="176" x2="310" y2="56" class="svg-sras-1" />
+                    <text x="315" y="56" class="svg-curve-label lbl-sras1">SRAS1</text>
+                    <line x1="355" y1="116" x2="225" y2="116" class="svg-shift-arrow-err" marker-end="url(#arr-err-4)" />
+                  </g>
+
+                  <!-- 步驟三：滯脹新均衡 E1 (190, 128) -->
+                  <g class="svg-layer" data-diag="4" data-step="3">
+                    <line x1="60" y1="128" x2="190" y2="128" class="svg-guide" />
+                    <line x1="190" y1="128" x2="190" y2="270" class="svg-guide" />
+                    <circle cx="190" cy="128" r="5" class="svg-dot-err" />
+                    <text x="196" y="121" class="svg-tick-highlight">E1</text>
+                    <text x="35" y="132" class="svg-tick-highlight">P1</text>
+                    <text x="182" y="288" class="svg-tick-highlight">Y1</text>
+                    <line x1="46" y1="170" x2="46" y2="136" class="svg-shift-arrow-err" marker-end="url(#arr-err-4)" />
+                    <line x1="194" y1="252" x2="266" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-4)" />
+                    <line x1="266" y1="252" x2="194" y2="252" class="svg-gap-line" marker-end="url(#arr-gap-4)" />
+                    <text x="202" y="244" class="svg-gap-text">通縮缺口</text>
+                  </g>
+                </svg>
+                <div id="caption-diag-4" class="step-caption">完整機制：進口原料或油價上升推高生產成本，SRAS0 向左移至 SRAS1；物價由 P0 升至 P1（通脹），實質產出由 Yf 跌至 Y1（停滯兼失業上升），構成滯脹。</div>
+              </div>
+
+              <div class="checklist-panel">
+                <div class="checklist-title-row">
+                  <h4><i data-lucide="check-square" aria-hidden="true" style="width:17px;height:17px;"></i> 劃圖四點精準檢核</h4>
+                  <span id="badge-diag-4" class="check-badge">0 / 4</span>
+                </div>
+                <div class="check-list" data-diag-list="4"></div>
+                <div class="mechanism-note">
+                  <strong>文字對應要點：</strong>滯脹必須同時指出兩項後果：「物價水平上升」與「實質產出下跌（周期性失業上升）」，並形成通縮產出差距。
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三章：考評局公開試五步滿分邏輯鏈 -->
+    <section id="sec-logic" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">第三章 ‧ 公開試評分準則標準架構</span>
+          <h2>長期自動調節機制：五步滿分邏輯鏈</h2>
+          <p>根據香港中學文憑試歷屆評分準則拆解長問答得分結構，缺一不可。切換以下兩種差距情景，直接背誦得分關鍵句式。</p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="產出差距邏輯鏈切換">
+          <button type="button" class="mode-btn active" role="tab" aria-selected="true" onclick="switchLogicChain('deflationary', this)">通縮缺口自動調節五步鏈</button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" onclick="switchLogicChain('inflationary', this)">通脹缺口自動調節五步鏈</button>
+        </div>
+
+        <div id="logic-chain-grid" class="chain-grid"></div>
+
+        <div class="model-answer-box">
+          <h3 id="model-answer-title">標準評分準則滿分示範段落（通縮缺口版）</h3>
+          <p id="model-answer-text" class="model-answer-text"></p>
+          <div class="mechanism-note">
+            <strong>貨幣政策閉合缺口補充鏈（四步得分模板）：</strong>中央銀行進行<span class="mark-hl">公開市場購入債券</span> → <span class="mark-hl">貨幣供應增加</span> → <span class="mark-hl">利率下跌</span> → 誘發廠商增加<span class="mark-hl">投資開支</span>及住戶消費，使<span class="mark-hl">總需求上升</span>，短期內實質產出上升並收窄通縮產出差距。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四章：考評局陷阱與易失分位警告 -->
+    <section id="sec-traps" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">第四章 ‧ 避坑搶分雷達</span>
+          <h2>考評局四大高危陷阱與易失分位警告</h2>
+          <p>每年大量考生在作圖與解釋題中因概念混淆而無辜失分。以下列出最常見的四個致命誤區及正確寫法。</p>
+        </div>
+
+        <div class="traps-grid">
+          <article class="trap-card">
+            <span class="trap-badge">
+              <i data-lucide="alert-octagon" aria-hidden="true" style="width:14px;height:14px;"></i> 陷阱一：移動混淆
+            </span>
+            <h3>沿著總需求曲線移動 抑或 整條曲線平移</h3>
+            <div class="trap-wrong">常見錯寫：「物價水平上升，令總需求減少，總需求曲線向左移。」</div>
+            <div class="trap-right">滿分寫法：一般物價水平改變只會令經濟沿著同一條總需求曲線向上或向下移動（總產出需求量改變）；唯有消費、投資、政府開支或淨出口等非物價因素改變，才使整條總需求曲線平行移動。</div>
+          </article>
+
+          <article class="trap-card">
+            <span class="trap-badge">
+              <i data-lucide="alert-octagon" aria-hidden="true" style="width:14px;height:14px;"></i> 陷阱二：錯移垂直線
+            </span>
+            <h3>誤把長期總供應曲線隨工資調整移動</h3>
+            <div class="trap-wrong">常見錯寫：「失業令工資下調，長期總供應曲線向右移動至新充分就業水平。」</div>
+            <div class="trap-right">滿分寫法：自動調節機制只會令短期總供應曲線移動；長期總供應曲線垂直於潛在產能，只取決於勞動力數量與質素、資本存量及科技水平，絕不受名義工資或貨幣供應調整影響。</div>
+          </article>
+
+          <article class="trap-card">
+            <span class="trap-badge">
+              <i data-lucide="alert-octagon" aria-hidden="true" style="width:14px;height:14px;"></i> 陷阱三：傳導跳步
+            </span>
+            <h3>貨幣政策漏寫中間利率頻道</h3>
+            <div class="trap-wrong">常見錯寫：「中央銀行在公開市場買入債券令貨幣供應增加，總需求因而上升。」</div>
+            <div class="trap-right">滿分寫法：必須寫齊中間傳導頻道：「貨幣供應增加 → 利率下跌 → 借貸與投資成本下降，誘發投資及消費上升 → 總需求曲線向右移」。跳過利率即扣邏輯分。</div>
+          </article>
+
+          <article class="trap-card">
+            <span class="trap-badge">
+              <i data-lucide="alert-octagon" aria-hidden="true" style="width:14px;height:14px;"></i> 陷阱四：通脹幻覺
+            </span>
+            <h3>混淆持有貨幣成本與實際實質利率</h3>
+            <div class="trap-wrong">常見錯寫：「預期通脹升至 3% 時，持有貨幣的機會成本就是實際實質利率，而名義回報是負數。」</div>
+            <div class="trap-right">滿分寫法：持有貨幣的機會成本永遠是名義利率，持有貨幣的名義回報為零，實質回報才是負實際通脹率；至於非預期通脹只會令實質利率跌破預期，使固定利率債務人得益而固定收入者受損。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五章：互動評分準則翻轉卡 -->
+    <section id="sec-flashcards" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">第五章 ‧ 實戰記憶檢測</span>
+          <h2>互動評分準則翻轉卡（八題精選實測）</h2>
+          <p>點擊卡片正面翻轉查看考評局評分準則必寫關鍵字及扣分陷阱；點擊「標記已掌握」累積進度，全部掌握即時觸發慶祝禮花！</p>
+        </div>
+
+        <div class="flashcard-toolbar">
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="flipAllCards(true)">全部翻開答案</button>
+            <button type="button" class="btn btn-secondary" onclick="flipAllCards(false)">全部覆回題目</button>
+          </div>
+          <span id="fc-progress-text" style="font-weight:600;color:var(--primary);">已掌握 0 / 8 題</span>
+        </div>
+
+        <div id="flashcard-grid" class="flashcard-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>HKDSE 經濟科應試互動寶典・第二輯</strong><br>
+        <span>內容嚴格依據香港中學文憑試經濟科公開試評分準則及第五冊課程架構編寫，全程採用純正中文官方經濟術語。</span>
+      </div>
+      <div>
+        <span>參考依據：2013 至 2025 年香港中學文憑試經濟科試卷及評分參考架構</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================= 1. 狀態定義與常數數據 ================= */
+    const DIAG_CHECKLISTS = {
+      1: [
+        `雙軸標明「物價水平 P」與「實質本地生產總值 Y」及原點 0`,
+        `長期總供應線 LRAS 垂直繪畫於充分就業產出水平 Yf`,
+        `清楚以雙向箭咀標出 Y0 至 Yf 之「通縮缺口」區間`,
+        `SRAS0 向右平行移至 SRAS1 並以虛線對位 E0（P0, Y0）與 E1（P1, Yf）`
+      ],
+      2: [
+        `雙軸標明「物價水平 P」與「實質本地生產總值 Y」及原點 0`,
+        `長期總供應線 LRAS 垂直繪畫於充分就業產出水平 Yf`,
+        `清楚以雙向箭咀標出 Yf 至 Y0 之「通脹缺口」區間`,
+        `SRAS0 向左平行移至 SRAS1 並以虛線對位 E0（P0, Y0）與 E1（P1, Yf）`
+      ],
+      3: [
+        `雙軸標明「物價水平 P」與「實質本地生產總值 Y」及原點 0`,
+        `長期總供應線 LRAS 垂直繪畫於充分就業產出水平 Yf`,
+        `標明原初 Y0 至 Yf 之「通縮缺口」及 AD0 右移箭咀`,
+        `AD1 與 SRAS0 交於 LRAS 上之 E1，以虛線對位 P0、P1、Y0 及 Yf`
+      ],
+      4: [
+        `雙軸標明「物價水平 P」與「實質本地生產總值 Y」及原點 0`,
+        `長期總供應線 LRAS 垂直繪畫於充分就業產出水平 Yf`,
+        `標示 SRAS0 向左移至 SRAS1 箭咀，並於 Y1 至 Yf 標出「通縮缺口」`,
+        `清楚對位 E0（P0, Yf）至滯脹點 E1（P1, Y1），顯示物價升而產出跌`
+      ]
+    };
+
+    const DIAG_CAPTIONS = {
+      1: [
+        `完整機制：起初經濟交於 E0（Y0 小於 Yf），存在通縮缺口；要素市場超額供應令工資下調，SRAS0 向右移至 SRAS1，物價由 P0 跌至 P1，產出回復 Yf。`,
+        `第一步：於短期均衡點 E0，實質產出 Y0 低於充分就業產出水平 Yf，對應物價為 P0。`,
+        `第二步：由於 Y0 小於 Yf，經濟存在通縮缺口，反映生產要素市場出現超額供應（失業壓力）。`,
+        `第三步：要素價格與工資下調令生產成本下降，SRAS0 向右平移至 SRAS1，物價跌至 P1，產出於 E1 回復至 Yf。`
+      ],
+      2: [
+        `完整機制：起初經濟交於 E0（Y0 大於 Yf），存在通脹缺口；要素市場超額需求推高工資與成本，SRAS0 向左移至 SRAS1，物價升至 P1，產出降回 Yf。`,
+        `第一步：於短期均衡點 E0，實質產出 Y0 高於充分就業產出水平 Yf，對應物價為 P0。`,
+        `第二步：由於 Y0 大於 Yf，經濟存在通脹缺口（經濟過熱），生產要素市場出現超額需求。`,
+        `第三步：工資及投入價格上調推高生產成本，SRAS0 向左平移至 SRAS1，物價升至 P1，產出於 E1 降回至 Yf。`
+      ],
+      3: [
+        `完整機制：擴張性財政政策（減直接稅／增政府開支）或擴張性貨幣政策（公開市場買入債券令貨幣供應升、利率跌、投資升）推高總需求，AD0 右移至 AD1，於 E1 閉合缺口。`,
+        `第一步：起初經濟處於 E0，實質產出 Y0 小於 Yf，出現通縮缺口及周期性失業。`,
+        `第二步：政府或央行推行擴張性需求管理政策，令消費及投資開支上升，總需求曲線 AD0 向右平移至 AD1。`,
+        `第三步：新均衡點 E1 回到充分就業垂直線 LRAS 上，物價由 P0 升至 P1，實質產出回復至 Yf。`
+      ],
+      4: [
+        `完整機制：進口原料或油價上升推高生產成本，SRAS0 向左移至 SRAS1；物價由 P0 升至 P1（通脹），實質產出由 Yf 跌至 Y1（停滯兼失業上升），構成滯脹。`,
+        `第一步：衝擊發生前，經濟原本同時處於短期及長期均衡 E0，物價為 P0，產出處於充分就業水平 Yf。`,
+        `第二步：石油或進口原料價格急升大幅推高廠商邊際生產成本，令短期總供應曲線 SRAS0 向左平移至 SRAS1。`,
+        `第三步：新均衡 E1 出現物價由 P0 急升至 P1 兼產出由 Yf 萎縮至 Y1 之雙重困境，即滯脹與通縮缺口。`
+      ]
+    };
+
+    const LOGIC_CHAINS = {
+      deflationary: {
+        title: `標準評分準則滿分示範段落（通縮缺口自動調節）`,
+        steps: [
+          { num: `第一步`, title: `缺口判定`, desc: `指出目前實質產出低於充分就業產出水平 Yf，存在通縮產出差距。`, kw: `實質產出低於 Yf ／ 通縮缺口` },
+          { num: `第二步`, title: `要素市場狀態`, desc: `通縮缺口意味著生產要素市場出現超額供應（即工人及生產要素過剩）。`, kw: `要素市場出現超額供應` },
+          { num: `第三步`, title: `工資與成本壓力`, desc: `對投入價格構成下行壓力；隨時間工資及投入價格下調，生產成本隨之下降。`, kw: `投入價格下行壓力 ／ 生產成本下降` },
+          { num: `第四步`, title: `供應曲線移動`, desc: `廠商願意在相同物價下增加生產，短期總供應上升，短期總供應曲線向右移動。`, kw: `短期總供應上升 ／ SRAS 向右移` },
+          { num: `第五步`, title: `回復長期均衡`, desc: `一般物價水平隨之下跌，直至實質產出回升並回復至充分就業產出水平 Yf。`, kw: `物價下跌直至產出回復 Yf` }
+        ],
+        modelHtml: `該經濟正面臨<span class="mark-hl">通縮產出差距</span>（實質產出低於充分就業產出水平 Yf）。這意味著生產要素市場出現<span class="mark-hl">超額供應</span>，對投入價格構成<span class="mark-hl">下行壓力</span>。隨著工資及投入價格在長期向下調整，廠商的<span class="mark-hl">生產成本下降</span>，令<span class="mark-hl">短期總供應增加</span>（短期總供應曲線向右移動）。結果一般<span class="mark-hl">物價水平下跌</span>，直至總產出上升並<span class="mark-hl">回復至充分就業產出水平 Yf</span>。`
+      },
+      inflationary: {
+        title: `標準評分準則滿分示範段落（通脹缺口自動調節）`,
+        steps: [
+          { num: `第一步`, title: `缺口判定`, desc: `指出目前實質產出高於充分就業產出水平 Yf，存在通脹產出差距（經濟過熱）。`, kw: `實質產出高於 Yf ／ 通脹缺口` },
+          { num: `第二步`, title: `要素市場狀態`, desc: `通脹缺口意味著生產要素市場出現超額需求（勞工及原料爭奪激烈）。`, kw: `要素市場出現超額需求` },
+          { num: `第三步`, title: `工資與成本壓力`, desc: `對投入價格構成上行壓力；隨時間工資及投入價格上調，生產成本隨之上升。`, kw: `投入價格上行壓力 ／ 生產成本上升` },
+          { num: `第四步`, title: `供應曲線移動`, desc: `廠商生產成本增加令短期總供應下降，短期總供應曲線向左移動。`, kw: `短期總供應減少 ／ SRAS 向左移` },
+          { num: `第五步`, title: `回復長期均衡`, desc: `一般物價水平進一步上升，直至實質產出回落並回復至充分就業產出水平 Yf。`, kw: `物價上升直至產出回復 Yf` }
+        ],
+        modelHtml: `該經濟正面臨<span class="mark-hl">通脹產出差距</span>（實質產出高於充分就業產出水平 Yf）。這意味著生產要素市場出現<span class="mark-hl">超額需求</span>，對要素價格構成<span class="mark-hl">向上調整壓力</span>。隨著工資及其他投入價格在長期上升，廠商的<span class="mark-hl">生產成本上升</span>，導致<span class="mark-hl">短期總供應減少</span>（短期總供應曲線向左移動）。最終一般<span class="mark-hl">物價水平上升</span>，直至實質產出下降並<span class="mark-hl">回復至充分就業產出水平 Yf</span>。`
+      }
+    };
+
+    const FLASHCARDS = [
+      {
+        id: `fc1`,
+        topic: `長期自動調節`,
+        q: `當經濟處於通縮缺口時，若政府採取不干預政策，長期而言物價與實質產出如何自動調整？`,
+        a: `要素市場出現超額供應 → 投入價格及工資面對下行壓力而下調 → 生產成本下降 → 短期總供應上升（曲線右移）→ 物價水平下跌，直至實質產出回復至充分就業水平 Yf。`,
+        trap: `考官陷阱：切勿移動長期總供應曲線 LRAS！自動調節只靠短期總供應曲線移動。`
+      },
+      {
+        id: `fc2`,
+        topic: `貨幣政策傳導`,
+        q: `試解釋中央銀行如何透過公開市場操作，在短期內收窄經濟的通縮產出差距。（4 分）`,
+        a: `央行在公開市場購入政府債券 → 貨幣供應增加 → 利率下跌 → 誘發公司增加投資及住戶增加消費 → 總需求上升 → 短期實質產出上升而 Yf 不變，通縮產出差距收窄。`,
+        trap: `考官陷阱：漏寫「利率下跌」與「投資上升」的中間傳導頻道會被扣減關鍵步驟分。`
+      },
+      {
+        id: `fc3`,
+        topic: `滯脹與供應衝擊`,
+        q: `當主要進口原材料價格急升時，為什麼經濟會同時出現物價上升與失業率上升？`,
+        a: `原材料價格上升推高廠商生產成本 → 短期總供應減少（曲線左移）→ 一般物價水平上升（成本推動型通脹），同時實質產出下跌（出現通縮缺口與周期性失業），形成滯脹。`,
+        trap: `考官陷阱：要同時指出物價升與實質產出跌兩項結果，並用短期總供應左移解釋。`
+      },
+      {
+        id: `fc4`,
+        topic: `費雪方程式`,
+        q: `若名義利率是 5%，而預期通脹率是 3%，則持有貨幣的機會成本、名義回報及預期實質利率分別是多少？`,
+        a: `持有貨幣的機會成本 ＝ 名義利率 ＝ 5%；持有貨幣的名義回報 ＝ 0%；預期實質利率 ＝ 5% − 3% ＝ 2%。`,
+        trap: `考官陷阱：不要誤將實質利率當成持有貨幣的成本，亦不要誤把負預期通脹寫成名義回報。`
+      },
+      {
+        id: `fc5`,
+        topic: `非預期通脹`,
+        q: `當經濟出現非預期通縮（實際通脹率低於預期通脹率）時，銀行固定利率定期存戶與固定名義工資工人誰會得益？`,
+        a: `兩者均得益！因為實際實質利率高於預期實質利率，貨幣購買力高於原本預期；收取固定利息的存戶與收取固定名義工資的工人購買力上升，反之支付定額租金或償還固定利息的債務人受損。`,
+        trap: `考官陷阱：浮息按揭貸款人會隨利率調整而抵銷部分影響，題目若指「浮息」則須看利率有否調整。`
+      },
+      {
+        id: `fc6`,
+        topic: `曲線移動辨析`,
+        q: `若本地一般物價水平上升，為什麼不會令總需求曲線向左平移？`,
+        a: `一般物價水平改變只會透過財富效應、利率效應及匯率效應改變總產出需求量，反映為「沿著同一條總需求曲線向上移動」，而非整條曲線平移。`,
+        trap: `考官陷阱：只有消費、投資、政府開支或淨出口的非物價因素變動才會令總需求曲線整條平移。`
+      },
+      {
+        id: `fc7`,
+        topic: `失業類型分辨`,
+        q: `當經濟從充分就業步入衰退（Y 跌破 Yf）時，哪一類失業會顯著增加？自然失業率會否受長期結構轉變影響？`,
+        a: `短期衰退令「周期性失業」增加；而自然失業率只包含「摩擦性失業」及「結構性失業」，會隨產業技能錯配（結構性因素）或求職配對效率改變而變動。`,
+        trap: `考官陷阱：充分就業並不代表失業率為零，此時仍存在摩擦性與結構性失業。`
+      },
+      {
+        id: `fc8`,
+        topic: `長期總供應特性`,
+        q: `為什麼在長期而言，即使一般物價水平上升或下降，長期總供應曲線仍保持垂直？`,
+        a: `因為在長期，所有投入價格（包括工資）皆可完全調整。當物價上升時，投入價格按相同比例上升，實質生產成本維持不變，廠商無法透過調整產量增加實質利潤，總產出維持在充分就業水平 Yf。`,
+        trap: `考官陷阱：必須點明「投入價格可完全按比例調整」及「實質生產成本不變」。`
+      }
+    ];
+
+    /* ================= 2. 應用程式核心狀態 ================= */
+    const DEFAULT_STATE = {
+      checks: {},
+      masteredCards: {},
+      fisher: { nominal: 5, expected: 3, actual: 6 },
+      logicMode: `deflationary`
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let confettiAnimId = null;
+
+    /* ================= 3. 持久化與初始化 ================= */
+    async function initApp() {
+      renderAllChecklists();
+      renderLogicChain(appState.logicMode);
+      renderFlashcards();
+      updateFisherUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applyLoadedState(saved);
+          }
+        }
+      } catch (err) {
+        console.warn(`載入儲存狀態失敗`, err);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`儲存狀態失敗`, err);
+      }
+    }
+
+    function applyLoadedState(saved) {
+      if (saved.checks && typeof saved.checks === `object`) {
+        appState.checks = saved.checks;
+      }
+      if (saved.masteredCards && typeof saved.masteredCards === `object`) {
+        appState.masteredCards = saved.masteredCards;
+      }
+      if (saved.fisher && typeof saved.fisher === `object`) {
+        appState.fisher = {
+          nominal: Number(saved.fisher.nominal) || 0,
+          expected: Number(saved.fisher.expected) || 0,
+          actual: Number(saved.fisher.actual) || 0
+        };
+      }
+      if (saved.logicMode === `deflationary` || saved.logicMode === `inflationary`) {
+        appState.logicMode = saved.logicMode;
+      }
+
+      renderAllChecklists();
+      renderFlashcards();
+      syncLogicTabsUI();
+      renderLogicChain(appState.logicMode);
+      updateFisherInputsFromState();
+      updateFisherUI();
+      updateOverallProgress(false);
+    }
+
+    /* ================= 4. 一鍵進度碼生成與載入 ================= */
+    function generateProgressCode() {
+      const inputEl = document.getElementById(`progress-code-input`);
+      const feedbackEl = document.getElementById(`code-feedback`);
+      if (!inputEl || !feedbackEl) return;
+
+      const compactPayload = {
+        v: 1,
+        c: Object.keys(appState.checks).filter(k => appState.checks[k]),
+        m: Object.keys(appState.masteredCards).filter(k => appState.masteredCards[k]),
+        f: [appState.fisher.nominal, appState.fisher.expected, appState.fisher.actual],
+        l: appState.logicMode === `inflationary` ? 1 : 0
+      };
+
+      const jsonStr = JSON.stringify(compactPayload);
+      const code = `DSE5-${btoa(unescape(encodeURIComponent(jsonStr)))}`;
+      inputEl.value = code;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(code).then(() => {
+          setCodeFeedback(`已生成進度碼並自動複製到剪貼簿！`, true);
+          showToast(`進度碼已生成並複製`);
+        }).catch(() => {
+          setCodeFeedback(`已生成進度碼，請直接選取上方文字框複製備份。`, true);
+          showToast(`進度碼已生成`);
+        });
+      } else {
+        setCodeFeedback(`已生成進度碼，請直接選取上方文字框複製備份。`, true);
+        showToast(`進度碼已生成`);
+      }
+    }
+
+    function loadProgressCode() {
+      const inputEl = document.getElementById(`progress-code-input`);
+      if (!inputEl) return;
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        setCodeFeedback(`請先貼上有效的進度碼（以 DSE5- 開頭）。`, false);
+        return;
+      }
+
+      try {
+        const clean = raw.startsWith(`DSE5-`) ? raw.slice(5) : raw;
+        const jsonStr = decodeURIComponent(escape(atob(clean)));
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== `object` || !Array.isArray(parsed.c) || !Array.isArray(parsed.m)) {
+          throw new Error(`Invalid format`);
+        }
+
+        const restoredChecks = {};
+        parsed.c.forEach(k => { restoredChecks[k] = true; });
+        const restoredCards = {};
+        parsed.m.forEach(k => { restoredCards[k] = true; });
+
+        const fArr = Array.isArray(parsed.f) && parsed.f.length === 3 ? parsed.f : [5, 3, 6];
+        applyLoadedState({
+          checks: restoredChecks,
+          masteredCards: restoredCards,
+          fisher: {
+            nominal: Number(fArr[0]),
+            expected: Number(fArr[1]),
+            actual: Number(fArr[2])
+          },
+          logicMode: parsed.l === 1 ? `inflationary` : `deflationary`
+        });
+
+        saveAppState();
+        setCodeFeedback(`成功載入進度！已還原 ${parsed.c.length} 項檢核與 ${parsed.m.length} 張翻轉卡。`, true);
+        showToast(`已成功還原溫習進度`);
+        triggerConfetti();
+      } catch (err) {
+        setCodeFeedback(`進度碼格式無效或已損毀，請確認複製完整字串後再試。`, false);
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> 重設進度`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> 重設進度`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const inputEl = document.getElementById(`progress-code-input`);
+      if (inputEl) inputEl.value = ``;
+      applyLoadedState(appState);
+      saveAppState();
+      setCodeFeedback(`全部溫習進度已重設為初始狀態。`, true);
+      showToast(`已重設全部進度`);
+    }
+
+    function setCodeFeedback(msg, isOk) {
+      const el = document.getElementById(`code-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `inline-feedback ${isOk ? `ok` : `err`}`;
+    }
+
+    /* ================= 5. 全局進度條與禮花慶祝 ================= */
+    function updateOverallProgress(allowCelebrate) {
+      const totalChecks = 16;
+      const totalCards = FLASHCARDS.length;
+      const doneChecks = Object.keys(appState.checks).filter(k => appState.checks[k]).length;
+      const doneCards = Object.keys(appState.masteredCards).filter(k => appState.masteredCards[k]).length;
+      const total = totalChecks + totalCards;
+      const completed = doneChecks + doneCards;
+      const pct = Math.round((completed / total) * 100);
+
+      const pctEl = document.getElementById(`overall-pct`);
+      const barEl = document.getElementById(`overall-bar`);
+      const wrapEl = document.getElementById(`progress-bar-wrap`);
+      const statChecksEl = document.getElementById(`stat-checks`);
+      const statCardsEl = document.getElementById(`stat-cards`);
+      const fcProgEl = document.getElementById(`fc-progress-text`);
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.classList.toggle(`complete`, pct === 100);
+      }
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(pct));
+      if (statChecksEl) statChecksEl.textContent = `${doneChecks} / ${totalChecks}`;
+      if (statCardsEl) statCardsEl.textContent = `${doneCards} / ${totalCards}`;
+      if (fcProgEl) fcProgEl.textContent = `已掌握 ${doneCards} / ${totalCards} 題`;
+
+      if (allowCelebrate && pct === 100) {
+        triggerConfetti();
+        showToast(`恭喜達成 100% 大滿貫通關！`);
+      }
+    }
+
+    function triggerConfetti() {
+      if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        return;
+      }
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const rootStyle = getComputedStyle(document.documentElement);
+      const colors = [
+        rootStyle.getPropertyValue(`--primary`).trim(),
+        rootStyle.getPropertyValue(`--secondary`).trim(),
+        rootStyle.getPropertyValue(`--positive`).trim(),
+        rootStyle.getPropertyValue(`--gold-accent`).trim(),
+        rootStyle.getPropertyValue(`--primary-container`).trim()
+      ].filter(Boolean);
+
+      const particles = [];
+      const count = 90;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 13 - 4,
+          size: 6 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+
+      let frame = 0;
+      function step() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = 0;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.vy += 0.38;
+          p.vx *= 0.985;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (frame > 55) {
+            p.alpha -= 0.025;
+          }
+          if (p.alpha > 0 && p.y < canvas.height + 30) {
+            alive++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+            ctx.restore();
+          }
+        }
+
+        if (alive > 0 && frame < 130) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById(`toast-banner`);
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add(`visible`);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove(`visible`);
+      }, 2600);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* ================= 6. 第一章：費雪方程式模擬器 ================= */
+    function syncNominalFromSlider(val) {
+      const num = document.getElementById(`input-nominal`);
+      if (num) num.value = val;
+      appState.fisher.nominal = Number(val);
+      updateFisherUI();
+      saveAppState();
+    }
+    function syncNominalFromNumber(val) {
+      const sld = document.getElementById(`slider-nominal`);
+      const parsed = Math.max(0, Math.min(15, Number(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.fisher.nominal = parsed;
+      updateFisherUI();
+      saveAppState();
+    }
+
+    function syncExpectedFromSlider(val) {
+      const num = document.getElementById(`input-expected`);
+      if (num) num.value = val;
+      appState.fisher.expected = Number(val);
+      updateFisherUI();
+      saveAppState();
+    }
+    function syncExpectedFromNumber(val) {
+      const sld = document.getElementById(`slider-expected`);
+      const parsed = Math.max(-5, Math.min(15, Number(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.fisher.expected = parsed;
+      updateFisherUI();
+      saveAppState();
+    }
+
+    function syncActualFromSlider(val) {
+      const num = document.getElementById(`input-actual`);
+      if (num) num.value = val;
+      appState.fisher.actual = Number(val);
+      updateFisherUI();
+      saveAppState();
+    }
+    function syncActualFromNumber(val) {
+      const sld = document.getElementById(`slider-actual`);
+      const parsed = Math.max(-5, Math.min(15, Number(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.fisher.actual = parsed;
+      updateFisherUI();
+      saveAppState();
+    }
+
+    function applyFisherPreset(nom, exp, act) {
+      appState.fisher = { nominal: nom, expected: exp, actual: act };
+      updateFisherInputsFromState();
+      updateFisherUI();
+      saveAppState();
+      showToast(`已載入預設利率與通脹情景`);
+    }
+
+    function updateFisherInputsFromState() {
+      const pairs = [
+        [`slider-nominal`, `input-nominal`, appState.fisher.nominal],
+        [`slider-expected`, `input-expected`, appState.fisher.expected],
+        [`slider-actual`, `input-actual`, appState.fisher.actual]
+      ];
+      pairs.forEach(([sId, nId, val]) => {
+        const sEl = document.getElementById(sId);
+        const nEl = document.getElementById(nId);
+        if (sEl) sEl.value = val;
+        if (nEl) nEl.value = val;
+      });
+    }
+
+    function updateFisherUI() {
+      const nom = appState.fisher.nominal;
+      const exp = appState.fisher.expected;
+      const act = appState.fisher.actual;
+
+      const expReal = nom - exp;
+      const actReal = nom - act;
+      const diff = act - exp;
+
+      const costEl = document.getElementById(`kpi-money-cost`);
+      const expRealEl = document.getElementById(`kpi-exp-real`);
+      const actRealEl = document.getElementById(`kpi-act-real`);
+      const headEl = document.getElementById(`redist-headline`);
+      const listEl = document.getElementById(`redist-list`);
+
+      if (costEl) costEl.textContent = `${nom.toFixed(1)}%`;
+      if (expRealEl) {
+        expRealEl.textContent = `${expReal.toFixed(1)}%`;
+        expRealEl.className = `kpi-value ${expReal >= 0 ? `pos` : `neg`}`;
+      }
+      if (actRealEl) {
+        actRealEl.textContent = `${actReal.toFixed(1)}%`;
+        actRealEl.className = `kpi-value ${actReal >= 0 ? `pos` : `neg`}`;
+      }
+
+      if (!headEl || !listEl) return;
+
+      if (Math.abs(diff) < 0.01) {
+        headEl.textContent = `完全預期通脹：實際與預期一致（無非預期再分配）`;
+        listEl.innerHTML = `
+          <div class="impact-item">
+            <span class="badge-tag badge-neutral">均衡</span>
+            <span>由於實際通脹率等於預期通脹率，實際實質利率與預期相符，借貸雙方及固定合約人士均無額外財富轉移。</span>
+          </div>
+        `;
+      } else if (diff > 0) {
+        headEl.textContent = `非預期通脹：實際通脹率高於預期（+${diff.toFixed(1)}%）`;
+        listEl.innerHTML = `
+          <div class="impact-item">
+            <span class="badge-tag badge-gain">得益</span>
+            <span><strong>定息按揭債務人 ／ 支付固定名義租金租客：</strong>實質還款負擔與租金購買力下降，債務實際價值縮水。</span>
+          </div>
+          <div class="impact-item">
+            <span class="badge-tag badge-loss">受損</span>
+            <span><strong>領取每月定額長俸退休人士 ／ 固定利息債權人：</strong>貨幣購買力下跌，實際實質回報低於預期。</span>
+          </div>
+          <div class="impact-item">
+            <span class="badge-tag badge-neutral">不變</span>
+            <span><strong>按物價指數自動調整租金的業主：</strong>因名義租金隨物價同步調整，實際收入維持不變。</span>
+          </div>
+        `;
+      } else {
+        headEl.textContent = `非預期通縮：實際通脹率低於預期（${diff.toFixed(1)}%）`;
+        listEl.innerHTML = `
+          <div class="impact-item">
+            <span class="badge-tag badge-gain">得益</span>
+            <span><strong>收取定額利息存戶 ／ 固定名義工資合約僱員：</strong>實際實質回報高於預期，手頭名義收入購買力上升。</span>
+          </div>
+          <div class="impact-item">
+            <span class="badge-tag badge-loss">受損</span>
+            <span><strong>支付定額租金的商戶 ／ 固定利率債務人：</strong>實際實質還款及租金負擔高於原本預期。</span>
+          </div>
+          <div class="impact-item">
+            <span class="badge-tag badge-neutral">留意</span>
+            <span><strong>償還浮息按揭貸款人士：</strong>視乎銀行有否下調按揭利率；若未能同步下調，實質負擔仍然上升。</span>
+          </div>
+        `;
+      }
+    }
+
+    /* ================= 7. 第二章：四大圖解與四點檢核 ================= */
+    function setDiagramStep(diagNum, step, btn) {
+      const card = document.getElementById(`diag-card-${diagNum}`);
+      if (!card) return;
+
+      const btns = card.querySelectorAll(`.step-btn`);
+      btns.forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const layers = card.querySelectorAll(`.svg-layer[data-diag="${diagNum}"]`);
+      layers.forEach(layer => {
+        const layerStep = Number(layer.getAttribute(`data-step`));
+        if (step === 0 || layerStep <= step) {
+          layer.classList.remove(`dimmed`);
+        } else {
+          layer.classList.add(`dimmed`);
+        }
+      });
+
+      const captionEl = document.getElementById(`caption-diag-${diagNum}`);
+      if (captionEl && DIAG_CAPTIONS[diagNum]) {
+        captionEl.textContent = DIAG_CAPTIONS[diagNum][step] || DIAG_CAPTIONS[diagNum][0];
+      }
+    }
+
+    function renderAllChecklists() {
+      [1, 2, 3, 4].forEach(diagNum => {
+        const listEl = document.querySelector(`.check-list[data-diag-list="${diagNum}"]`);
+        if (!listEl) return;
+
+        const items = DIAG_CHECKLISTS[diagNum];
+        let doneCount = 0;
+        listEl.innerHTML = items.map((text, idx) => {
+          const key = `d${diagNum}_${idx}`;
+          const isChecked = Boolean(appState.checks[key]);
+          if (isChecked) doneCount++;
+          return `
+            <label class="check-item ${isChecked ? `checked` : ``}">
+              <input type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleDiagramCheck(${diagNum}, ${idx}, this.checked)">
+              <span>${text}</span>
+            </label>
+          `;
+        }).join(``);
+
+        const badgeEl = document.getElementById(`badge-diag-${diagNum}`);
+        if (badgeEl) {
+          badgeEl.textContent = `${doneCount} / ${items.length}`;
+          badgeEl.classList.toggle(`done`, doneCount === items.length);
+        }
+      });
+      updateOverallProgress(false);
+    }
+
+    function toggleDiagramCheck(diagNum, idx, isChecked) {
+      const key = `d${diagNum}_${idx}`;
+      appState.checks[key] = Boolean(isChecked);
+      renderAllChecklists();
+
+      const items = DIAG_CHECKLISTS[diagNum];
+      const allDoneInCard = items.every((_, i) => Boolean(appState.checks[`d${diagNum}_${i}`]));
+      if (isChecked && allDoneInCard) {
+        triggerConfetti();
+        showToast(`太棒了！圖 ${diagNum} 四點精準對位檢核全數完成`);
+      }
+
+      updateOverallProgress(true);
+      saveAppState();
+    }
+
+    /* ================= 8. 第三章：五步邏輯鏈切換 ================= */
+    function switchLogicChain(mode, btn) {
+      appState.logicMode = mode;
+      const tabs = document.querySelectorAll(`.mode-btn`);
+      tabs.forEach(t => {
+        t.classList.remove(`active`);
+        t.setAttribute(`aria-selected`, `false`);
+      });
+      if (btn) {
+        btn.classList.add(`active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+      renderLogicChain(mode);
+      saveAppState();
+    }
+
+    function syncLogicTabsUI() {
+      const tabs = document.querySelectorAll(`.mode-btn`);
+      tabs.forEach((t, idx) => {
+        const isTarget = (appState.logicMode === `deflationary` && idx === 0) || (appState.logicMode === `inflationary` && idx === 1);
+        t.classList.toggle(`active`, isTarget);
+        t.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+      });
+    }
+
+    function renderLogicChain(mode) {
+      const data = LOGIC_CHAINS[mode] || LOGIC_CHAINS.deflationary;
+      const gridEl = document.getElementById(`logic-chain-grid`);
+      const titleEl = document.getElementById(`model-answer-title`);
+      const textEl = document.getElementById(`model-answer-text`);
+
+      if (gridEl) {
+        gridEl.innerHTML = data.steps.map(s => `
+          <div class="chain-step">
+            <span class="chain-step-num">${s.num}</span>
+            <h4>${s.title}</h4>
+            <p>${s.desc}</p>
+            <span class="keyword-pill">${s.kw}</span>
+          </div>
+        `).join(``);
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.innerHTML = data.modelHtml;
+    }
+
+    /* ================= 9. 第五章：互動評分翻轉卡 ================= */
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcard-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = FLASHCARDS.map((card, index) => {
+        const mastered = Boolean(appState.masteredCards[card.id]);
+        return `
+          <div class="flashcard-wrap" id="wrap-${card.id}" data-card-id="${card.id}">
+            <div class="flashcard-inner" tabindex="0" role="button" aria-label="第 ${index + 1} 題溫習翻轉卡，點擊翻轉查看答案" onclick="toggleCardFlip('${card.id}', event)" onkeydown="handleCardKey(event, '${card.id}')">
+              <div class="flashcard-face flashcard-front">
+                <div>
+                  <div class="fc-top-row">
+                    <span class="fc-topic">${card.topic}</span>
+                    <span class="fc-status-dot ${mastered ? `mastered` : ``}">${mastered ? `已掌握` : `待複習`}</span>
+                  </div>
+                  <p class="fc-question">第 ${index + 1} 題：${card.q}</p>
+                </div>
+                <div class="fc-actions">
+                  <span class="fc-hint">點擊卡片翻轉查看評分準則</span>
+                  <button type="button" class="btn ${mastered ? `btn-success` : `btn-secondary`}" onclick="toggleMastered(event, '${card.id}')">
+                    ${mastered ? `已完全掌握` : `標記已掌握`}
+                  </button>
+                </div>
+              </div>
+
+              <div class="flashcard-face flashcard-back">
+                <div>
+                  <div class="fc-top-row">
+                    <span class="fc-topic">評分準則核心答案</span>
+                    <span class="fc-status-dot ${mastered ? `mastered` : ``}">${mastered ? `已掌握` : `待複習`}</span>
+                  </div>
+                  <p class="fc-answer">${card.a}</p>
+                  <div class="fc-trap">${card.trap}</div>
+                </div>
+                <div class="fc-actions">
+                  <span class="fc-hint">點擊空白處覆回題目</span>
+                  <button type="button" class="btn ${mastered ? `btn-success` : `btn-primary`}" onclick="toggleMastered(event, '${card.id}')">
+                    ${mastered ? `已完全掌握` : `標記已掌握`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      updateOverallProgress(false);
+    }
+
+    function toggleCardFlip(cardId, evt) {
+      if (evt && evt.target && evt.target.closest(`button`)) return;
+      const wrap = document.getElementById(`wrap-${cardId}`);
+      if (wrap) wrap.classList.toggle(`flipped`);
+    }
+
+    function handleCardKey(evt, cardId) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        if (evt.target && evt.target.tagName === `BUTTON`) return;
+        evt.preventDefault();
+        toggleCardFlip(cardId, evt);
+      }
+    }
+
+    function flipAllCards(showBack) {
+      const wraps = document.querySelectorAll(`.flashcard-wrap`);
+      wraps.forEach(w => {
+        w.classList.toggle(`flipped`, Boolean(showBack));
+      });
+    }
+
+    function toggleMastered(evt, cardId) {
+      if (evt) evt.stopPropagation();
+      const wrap = document.getElementById(`wrap-${cardId}`);
+      const wasFlipped = wrap ? wrap.classList.contains(`flipped`) : false;
+
+      appState.masteredCards[cardId] = !appState.masteredCards[cardId];
+      renderFlashcards();
+
+      if (wasFlipped) {
+        const newWrap = document.getElementById(`wrap-${cardId}`);
+        if (newWrap) newWrap.classList.add(`flipped`);
+      }
+
+      const doneCards = Object.keys(appState.masteredCards).filter(k => appState.masteredCards[k]).length;
+      if (appState.masteredCards[cardId] && doneCards === FLASHCARDS.length) {
+        triggerConfetti();
+        showToast(`八張評分翻轉卡全數掌握！`);
+      }
+
+      updateOverallProgress(true);
+      saveAppState();
+    }
+
+    /* ================= 10. 啟動 ================= */
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
