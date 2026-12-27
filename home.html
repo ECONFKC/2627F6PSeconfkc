@@ -986,13 +986,58 @@
   </style>
 </head>
 <body>
+  <!-- 模擬試與文憑試倒數列（可隨時在日期處修改） -->
+<div id="exam-countdown-bar" style="
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 9999;
+">
+  <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);padding:6px 14px;border-radius:999px;">
+    <span style="color:#fde68a;font-weight:700;">模擬試</span>
+    <span id="mock-countdown" style="font-weight:700;font-size:15px;">計算中…</span>
+    <span style="font-size:12px;color:#c7d2fe;">（1月25日）</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);padding:6px 14px;border-radius:999px;">
+    <span style="color:#6ee7b7;font-weight:700;">文憑試</span>
+    <span id="dse-countdown" style="font-weight:700;font-size:15px;">計算中…</span>
+    <span style="font-size:12px;color:#c7d2fe;">（4月22日）</span>
+  </div>
+</div>
+<script>
+  (function () {
+    function getDaysLeft(dateStr) {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var parts = dateStr.split("-");
+      var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    }
+    function formatLabel(days) {
+      if (days > 0) return "倒數 " + days + " 天";
+      if (days === 0) return "就是今天，加油！";
+      return "已完考";
+    }
+    document.getElementById("mock-countdown").textContent = formatLabel(getDaysLeft("2027-01-25"));
+    document.getElementById("dse-countdown").textContent = formatLabel(getDaysLeft("2027-04-22"));
+  })();
+</script>
 
   <!-- Charter Full-Bleed Deep Navy Header Band -->
   <header class="title-band">
     <div class="title-band-inner">
       <div>
         <div class="kicker-row">
-          <span class="kicker-badge">HKDSE ECONOMICS · 2026 應屆戰略</span>
+          <span class="kicker-badge">HKDSE ECONOMICS · 2027 應屆戰略</span>
           <span class="kicker-text">培進（United Prime）《新高中經濟學探索》第三版對照</span>
         </div>
         <h1>HKDSE 經濟科溫習進度與 Level 2 / Level 4 雙軌得分攻防戰總控儀表板</h1>
