@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>HKDSE 經濟科溫習進度與 Level 2 / Level 4 雙軌得分攻防戰總控儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter warm cream & bright leaf) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents (User-requested #003366 Navy + Gold + Emerald) */
+      --primary: #003366;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e8f2;
+      --on-primary-container: #003366;
+      --secondary: #047857;
+      --secondary-container: #e6f4ef;
+      --on-secondary-container: #065f46;
+      --tertiary: #8a5a00;
+      --gold-bright: #f2b705;
+      --gold-soft: #fdf5dc;
+      --gold-on-navy: #f5c84c;
+      --error: #b91c1c;
+      --error-container: #fef2f2;
+      --on-error-container: #991b1b;
+      --on-error: #fffdf8;
+
+      /* Semantic */
+      --positive: #047857;
+      --warning: #b45309;
+      --focus: #003366;
+
+      /* Data series */
+      --data-1: #003366;
+      --data-2: #b45309;
+      --data-3: #047857;
+      --data-4: #b91c1c;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans TC', 'Inter', monospace;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape (Charter 2px-4px architectural corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --navy-rule: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --focus-ring: 0 0 0 3px var(--gold-bright);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Title Band (Charter signature deep navy header) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--navy-rule);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-badge {
+      background-color: var(--gold-bright);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker-text {
+      color: var(--gold-on-navy);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      margin: 0;
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      max-width: 65ch;
+    }
+    .header-meta-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .header-pill {
+      background-color: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, var(--primary));
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 132px;
+    }
+    .header-pill-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--gold-on-navy);
+      font-weight: 500;
+    }
+    .header-pill-val {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Headings (Charter brass section rule) */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+    .section-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* KPI Score Predictor Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .figure-card.hero-kpi {
+      border-top: 3px solid var(--primary);
+    }
+    .figure-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .figure-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.25rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .figure-denom {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--gold-soft);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .grade-badge.grade-star {
+      background-color: var(--primary);
+      color: var(--gold-on-navy);
+      border-color: var(--primary);
+    }
+    .grade-badge.grade-pass {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .progress-track {
+      position: relative;
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .progress-fill.emerald { background-color: var(--secondary); }
+    .progress-fill.gold { background-color: var(--warning); }
+    .threshold-markers {
+      position: relative;
+      height: 16px;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .threshold-tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .threshold-tick::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 5px;
+      background-color: var(--outline);
+      margin: 0 auto 1px;
+    }
+    .figure-foot {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .section-mini-bars {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mini-bar-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .mini-bar-name {
+      color: var(--on-surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mini-bar-pct {
+      font-family: var(--font-label);
+      text-align: right;
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Master Controls Grid (3 Functional Control Panels) */
+    .controls-deck {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.15fr;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .control-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .control-panel-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .tab-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .mode-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.btn-emerald.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn.btn-crimson.active {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+    .btn-emerald-action {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-emerald-action:hover {
+      background-color: var(--on-secondary-container);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background-color: var(--error-container);
+    }
+    .btn-danger-outline.armed {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 140px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .select-input {
+      padding-right: var(--space-lg);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+    }
+    .inline-row-end {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    .status-note {
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+    .status-note.visible { display: block; }
+    .status-note.ok {
+      border-left-color: var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .status-note.err {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* WhatsApp Report Inline Drawer */
+    .whatsapp-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+    }
+    .whatsapp-panel.open {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+    }
+    .wa-preview-box {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* Topic Cards */
+    .topics-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .topic-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-card.is-complete {
+      border-top: 3px solid var(--secondary);
+    }
+    .topic-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .topic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+    .stamp-navy {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .stamp-gold {
+      background-color: var(--gold-bright);
+      color: var(--on-surface);
+      border-color: var(--tertiary);
+    }
+    .stamp-emerald {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .stamp-crimson {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .topic-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .topic-chapters-line {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* 4-Dimension Independent Checkboxes */
+    .four-dim-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(84px, 1fr));
+      gap: var(--space-xs);
+    }
+    .dim-check {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      min-height: 54px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .dim-check:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .dim-check.checked {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+    .dim-check.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background-color: var(--surface-container);
+    }
+    .dim-check input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .dim-box-visual {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+    }
+    .dim-check.checked .dim-box-visual {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .dim-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Dual Track Grid (Level 2 vs Level 4+) */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .tracks-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+    .track-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .track-box.track-l2 {
+      background-color: color-mix(in srgb, var(--secondary-container) 42%, var(--surface-container-low));
+      border-left: 4px solid var(--secondary);
+    }
+    .track-box.track-l4 {
+      background-color: color-mix(in srgb, var(--error-container) 45%, var(--surface-container-low));
+      border-left: 4px solid var(--error);
+    }
+    .track-box.is-hidden {
+      display: none;
+    }
+    .track-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .track-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .track-l2 .track-title { color: var(--on-secondary-container); }
+    .track-l4 .track-title { color: var(--on-error-container); }
+
+    .skill-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .skill-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .skill-item:hover {
+      background-color: color-mix(in srgb, var(--surface-container) 55%, transparent);
+    }
+    .skill-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .skill-text {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      flex: 1;
+    }
+    .skill-item.done .skill-text {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+    .score-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded);
+      margin-left: 0.25rem;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .track-l2 .score-tag {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary);
+    }
+    .track-l4 .score-tag {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+    }
+
+    /* Official Textbook Chapter Drawer & DSE Trap Strip */
+    .topic-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .trap-callout {
+      background-color: var(--gold-soft);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      flex: 1;
+    }
+    .chapter-details-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: none;
+    }
+    .chapter-details-box.open {
+      display: block;
+    }
+    .chapter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .chapter-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      color: var(--primary);
+      border-bottom: var(--brass-rule);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .chapter-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    /* SVG Score Distribution Chart Panel */
+    .chart-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .svg-chart-wrap {
+      width: 100%;
+      min-height: 290px;
+      overflow-x: auto;
+    }
+
+    /* Reference Table & Sources */
+    .summary-table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .summary-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    .summary-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    .summary-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-deck { grid-template-columns: 1fr; }
+      .whatsapp-panel.open { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .title-band-inner { grid-template-columns: 1fr; }
+      .topic-header { grid-template-columns: 1fr; }
+      .tracks-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .tab-group { grid-template-columns: 1fr; }
+      .four-dim-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Full-Bleed Deep Navy Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="kicker-row">
+          <span class="kicker-badge">HKDSE ECONOMICS · 2026 應屆戰略</span>
+          <span class="kicker-text">培進（United Prime）《新高中經濟學探索》第三版對照</span>
+        </div>
+        <h1>HKDSE 經濟科溫習進度與 Level 2 / Level 4 雙軌得分攻防戰總控儀表板</h1>
+        <p class="lede">全卷 165 分實時得分預測（卷一 MC 45 分＋卷二 LQ 120 分），精準拆解 Level 2 必搶保底分與 Level 4+ 摘星進階邏輯鏈。</p>
+      </div>
+      <div class="header-meta-cards">
+        <div class="header-pill">
+          <span class="header-pill-label">全卷配分基準</span>
+          <span class="header-pill-val">165 分 (30% / 70%)</span>
+        </div>
+        <div class="header-pill">
+          <span class="header-pill-label">校內 Mock / 開考</span>
+          <span class="header-pill-val">1月11日 / 4月22日</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. Top 165-Mark Score Predictor Dashboard -->
+    <section aria-label="全卷 165 分得分預測儀表板">
+      <div class="section-head">
+        <h2>全卷 165 分得分預測儀表板</h2>
+        <span class="section-sub">根據已勾選「概念 · MC · LQ · 錯題」及核心得分技能實時計算預測分數與等級</span>
+      </div>
+
+      <div class="kpi-grid">
+        <!-- Hero KPI: Total 165 Marks & Predicted Level -->
+        <article class="figure-card hero-kpi">
+          <div class="figure-top">
+            <span class="figure-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+              全卷預測總分
+            </span>
+            <span id="predicted-grade-badge" class="grade-badge">尚未起步 (Level 1)</span>
+          </div>
+          <div class="figure-value-row">
+            <span id="kpi-total-score" class="figure-value">0</span>
+            <span class="figure-denom">/ 165 分 (<span id="kpi-total-pct">0</span>%)</span>
+          </div>
+          <div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="165" aria-valuenow="0" id="total-progress-bar-wrap">
+              <div id="total-progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="threshold-markers" aria-hidden="true">
+              <span class="threshold-tick" style="left: 46%;">Lv2 (75分)</span>
+              <span class="threshold-tick" style="left: 70%;">Lv4 (115分)</span>
+              <span class="threshold-tick" style="left: 88%;">Lv5* (145分)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paper 1 MC -->
+        <article class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+              卷一 MC（佔全卷 30%）
+            </span>
+            <span class="grade-badge" id="mc-count-badge">0 / 10 課題</span>
+          </div>
+          <div class="figure-value-row">
+            <span id="kpi-mc-score" class="figure-value">0</span>
+            <span class="figure-denom">/ 45 分</span>
+          </div>
+          <div class="progress-track">
+            <div id="mc-progress-fill" class="progress-fill emerald"></div>
+          </div>
+          <div class="figure-foot">
+            <span>達成率 <strong id="kpi-mc-pct">0%</strong></span>
+            <span>選修單元一不設 MC</span>
+          </div>
+        </article>
+
+        <!-- Paper 2 LQ -->
+        <article class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              卷二 LQ（佔全卷 70%）
+            </span>
+            <span class="grade-badge" id="lq-count-badge">0 / 11 課題</span>
+          </div>
+          <div class="figure-value-row">
+            <span id="kpi-lq-score" class="figure-value">0</span>
+            <span class="figure-denom">/ 120 分</span>
+          </div>
+          <div class="progress-track">
+            <div id="lq-progress-fill" class="progress-fill gold"></div>
+          </div>
+          <div class="figure-foot">
+            <span>達成率 <strong id="kpi-lq-pct">0%</strong></span>
+            <span>甲乙部 104＋丙部 16 分</span>
+          </div>
+        </article>
+
+        <!-- Section Breakdown -->
+        <article class="figure-card">
+          <div class="figure-top">
+            <span class="figure-label">三大篇章完成進度</span>
+            <span class="grade-badge" id="overall-checks-badge">0 / 43 項</span>
+          </div>
+          <div class="section-mini-bars">
+            <div class="mini-bar-row">
+              <span class="mini-bar-name">微觀 (68分)</span>
+              <div class="progress-track"><div id="bar-micro" class="progress-fill"></div></div>
+              <span class="mini-bar-pct" id="pct-micro">0%</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-name">宏觀 (81分)</span>
+              <div class="progress-track"><div id="bar-macro" class="progress-fill emerald"></div></div>
+              <span class="mini-bar-pct" id="pct-macro">0%</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-name">選修一 (16分)</span>
+              <div class="progress-track"><div id="bar-elec" class="progress-fill gold"></div></div>
+              <span class="mini-bar-pct" id="pct-elec">0%</span>
+            </div>
+          </div>
+          <div class="figure-foot">
+            <span>核心三強 (C·G·J+選修)</span>
+            <span id="core-power-score">0 / 77 分</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Three Master Control Panels -->
+    <section aria-label="三大總控區域">
+      <div class="controls-deck">
+
+        <!-- Control 1: Section Tabs & Filters -->
+        <div class="control-panel">
+          <div class="control-panel-title">
+            <span>一、篇章快速切換頁籤</span>
+            <span id="visible-count-label">顯示 11 個課題</span>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="篇章篩選">
+            <button type="button" class="btn active" id="tab-all" onclick="setSectionFilter('all')">全部課題 (A–J＋選修 · 165分)</button>
+            <button type="button" class="btn" id="tab-micro" onclick="setSectionFilter('micro')">篇章一：微觀 (A–E · 68分)</button>
+            <button type="button" class="btn" id="tab-macro" onclick="setSectionFilter('macro')">篇章二：宏觀 (F–J · 81分)</button>
+            <button type="button" class="btn" id="tab-elec" onclick="setSectionFilter('elec')">篇章三：選修單元一 (16分)</button>
+          </div>
+          <div class="filter-toolbar">
+            <div class="input-stack">
+              <label for="freq-filter" class="input-label">考頻／完成狀態篩選</label>
+              <select id="freq-filter" class="select-input" onchange="setExtraFilter(this.value)">
+                <option value="all">顯示全部課題</option>
+                <option value="high5">只看 5/5 必考王牌課題</option>
+                <option value="incomplete">只看尚未完成四維勾選課題</option>
+              </select>
+            </div>
+            <div class="inline-row-end">
+              <button type="button" class="btn btn-ghost" onclick="toggleAllChapters(true)">展開課次明細</button>
+              <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="handleResetProgress(this)">重設所有進度</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 2: Level 2 vs Level 4+ Mode Switch -->
+        <div class="control-panel">
+          <div class="control-panel-title">
+            <span>二、Level 2 保底 vs Level 4+ 摘星模式切換</span>
+            <span id="active-mode-label">雙軌對照</span>
+          </div>
+          <div class="mode-group">
+            <button type="button" class="btn active" id="mode-both" onclick="setTrackMode('both')">⚖️ 雙軌對照全覽（同時比較 Lv 2 與 Lv 4+ 得分點）</button>
+            <button type="button" class="btn btn-emerald" id="mode-lv2" onclick="setTrackMode('lv2')">🟢 Level 2 穩陣保底模式（目標 75–90 分｜定義＋公式＋單曲線）</button>
+            <button type="button" class="btn btn-crimson" id="mode-lv4" onclick="setTrackMode('lv4')">🔴 Level 4+ 摘星進階模式（目標 115–145+ 分｜因果鏈＋跨題＋個案）</button>
+          </div>
+        </div>
+
+        <!-- Control 3: Backup Code & WhatsApp Progress Report -->
+        <div class="control-panel">
+          <div class="control-panel-title">
+            <span>三、進度備份還原碼 &amp; WhatsApp 回報</span>
+            <span>即時同步</span>
+          </div>
+
+          <div class="inline-row-end">
+            <div class="input-stack">
+              <label for="backup-code-input" class="input-label">一鍵進度備份／還原碼（貼上即可 1 秒還原）</label>
+              <input type="text" id="backup-code-input" class="text-input" value="Econ-LV4-0000000000" aria-label="進度備份與還原碼">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="generateAndCopyBackupCode()">產生並複製</button>
+            <button type="button" class="btn btn-ghost" onclick="restoreFromBackupCode()">1 秒還原</button>
+          </div>
+
+          <div class="inline-row-end">
+            <div class="input-stack">
+              <label for="student-name-input" class="input-label">學生姓名（用於 WhatsApp 回報）</label>
+              <input type="text" id="student-name-input" class="text-input" value="陳大文" oninput="updateStudentMeta()">
+            </div>
+            <div class="input-stack" style="max-width: 120px;">
+              <label for="target-grade-select" class="input-label">目標等級</label>
+              <select id="target-grade-select" class="select-input" onchange="updateStudentMeta()">
+                <option value="Level 2">Level 2</option>
+                <option value="Level 3">Level 3</option>
+                <option value="Level 4" selected>Level 4</option>
+                <option value="Level 5">Level 5</option>
+                <option value="Level 5*">Level 5*</option>
+                <option value="Level 5**">Level 5**</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-emerald-action" onclick="toggleWhatsAppPanel()">WhatsApp 回報</button>
+          </div>
+
+          <div id="backup-status-note" class="status-note" role="status" aria-live="polite"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WhatsApp Progress Report Panel (toggled inline, no popup) -->
+    <section id="whatsapp-panel" class="whatsapp-panel" aria-label="WhatsApp 進度回報訊息預覽">
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm); justify-content:space-between;">
+        <div>
+          <h3 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); color:var(--secondary);">一鍵 WhatsApp 進度回報訊息生成器</h3>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            系統已自動整合你的姓名、微觀／宏觀／選修完成度百分比、卷一及卷二預估得分、目前等級與目標等級，以及進度還原碼。複製後即可直接貼上至 WhatsApp 傳送給老師或溫習夥伴。
+          </p>
+        </div>
+        <div class="inline-row-end">
+          <button type="button" class="btn btn-emerald-action" onclick="copyWhatsAppMessage()">一鍵複製 WhatsApp 回報訊息</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadProgressReport()">匯出純文字報告 (.txt)</button>
+          <button type="button" class="btn btn-ghost" onclick="toggleWhatsAppPanel(false)">收合</button>
+        </div>
+        <div id="wa-status-note" class="status-note" role="status" aria-live="polite"></div>
+      </div>
+      <div id="wa-preview-box" class="wa-preview-box" aria-label="格式化訊息內容"></div>
+    </section>
+
+    <!-- 3. Topic Cards Deck (27 Chapters Mapped to A-J + Elective 1) -->
+    <section aria-label="各課題溫習攻防與四維追蹤">
+      <div class="section-head">
+        <h2>課題攻防清單與 Level 2 / Level 4+ 得分位置</h2>
+        <span class="section-sub">每課題設有【概念】【MC】【LQ】【錯題】四維獨立勾選框及實戰得分清單</span>
+      </div>
+      <div id="topics-container" class="topics-stack"></div>
+    </section>
+
+    <!-- 4. Visual Distribution Chart (SVG) -->
+    <section aria-label="各課題得分佔比與預測進度圖表">
+      <div class="section-head">
+        <h2>全卷 165 分各課題配分與目前預測得分對比</h2>
+        <span class="section-sub">深藍條代表目前預估取得分數，淺米條代表該課題考評總配分上限</span>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-context);"></span> 課題總配分上限 (滿分 165)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-1);"></span> 微觀預估得分 (A–E)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-3);"></span> 宏觀預估得分 (F–J)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-2);"></span> 選修單元一預估得分</span>
+        </div>
+        <div id="svg-chart-wrap" class="svg-chart-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 5. Master Summary Schedule Table -->
+    <section aria-label="培進第三版課程與配分一覽表">
+      <div class="section-head">
+        <h2>培進（第三版）全冊課程對照與戰略投資回報總表</h2>
+        <span class="section-sub">一覽 27+ 課次、卷一與卷二配分比例及個人完成度</span>
+      </div>
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>課題編號</th>
+              <th>培進（第三版）冊數及課次</th>
+              <th>考頻</th>
+              <th style="text-align:right;">卷一 MC</th>
+              <th style="text-align:right;">卷二 LQ</th>
+              <th style="text-align:right;">總配分</th>
+              <th style="text-align:right;">預估得分</th>
+              <th>四維進度</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <span>資料來源：培進（United Prime）《新高中經濟學探索》（第三版）冊別架構、HKDSE 經濟科歷屆試題及評卷參考（2012–2025 樣本試卷）與高中經濟科評核大綱。</span>
+      <span>提示：歷屆評卷規定若題目列明答案數量（如「列舉兩項」），閱卷員只批閱首兩項答案；選修單元一丙部已無需繪畫 AC 曲線。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Curriculum Data: Grounded in User Prompt & Source Materials (backtick literals only)
+    const TOPICS_DATA = [
+      {
+        id: `A`,
+        section: `micro`,
+        sectionLabel: `篇章一：微觀經濟學`,
+        title: `課題 A：基本經濟概念`,
+        bookRef: `第 1 冊 Ch 1–2`,
+        freq: 3,
+        freqLabel: `3/5 常考`,
+        mcMax: 3,
+        lqMax: 5,
+        chapters: [
+          { ch: `Ch 1`, name: `基本經濟概念：稀少性、選擇與機會成本`, focus: `免費物品 vs 經濟物品、放棄的選項中價值最高者` },
+          { ch: `Ch 2`, name: `三個基本經濟問題、產權與實證／規範經濟學`, focus: `生產甚麼、如何生產、為誰生產；可驗證真偽 vs 價值判斷` }
+        ],
+        lv2Skills: [
+          { text: `寫出「機會成本」定義（放棄的選項中價值最高者）並分辨基本選擇題型`, tag: `定義分 +1–2分` },
+          { text: `分辨「免費物品」與「經濟物品」（是否足夠滿足所有慾望／資源有否其他用途）`, tag: `概念分 +2分` },
+          { text: `判斷「實證性陳述」（可被事實推翻）與「規範性陳述」（含價值判斷）`, tag: `MC 必拿 +1–2分` }
+        ],
+        lv4Skills: [
+          { text: `動態機會成本變動：區分「選擇選項價值下跌」不改機會成本，與「放棄選項價值上升」改變機會成本`, tag: `高難度辨析 +3分` },
+          { text: `計算全部成本＝貨幣成本＋時間／非貨幣成本（剔除沉沒成本及非放棄選項的轉售價值）`, tag: `計算應用 +3分` }
+        ],
+        trapNote: `評卷陷阱：派發免費品或免費投資分析不代表免費物品，只要生產涉及稀少且有其他用途的資源或人們仍偏好更多，即屬經濟物品（2012 Q1 / 2023 Q1c）。`
+      },
+      {
+        id: `C`,
+        section: `micro`,
+        sectionLabel: `篇章一：微觀經濟學`,
+        title: `課題 C：需求與供應`,
+        bookRef: `第 1 冊 Ch 3–7`,
+        freq: 5,
+        freqLabel: `5/5 必考王牌`,
+        mcMax: 7,
+        lqMax: 15,
+        chapters: [
+          { ch: `Ch 3`, name: `需求定律與供應定律`, focus: `沿著曲線移動（價格變動）vs 曲線移動` },
+          { ch: `Ch 4`, name: `需求與供應的變動`, focus: `替代品、輔助品、聯合需求與聯合供應` },
+          { ch: `Ch 5`, name: `需求與供應的價格彈性`, focus: `彈性係數計算、高／低彈性與總收入 TR 關係` },
+          { ch: `Ch 6`, name: `市場干預：價格管制與配額`, focus: `有效價格上限（短缺）、有效價格下限（過剩）與配額` },
+          { ch: `Ch 7`, name: `市場干預：從量稅與從量津貼`, focus: `稅負分配與消費者／生產者總支出收入變化` }
+        ],
+        lv2Skills: [
+          { text: `畫出單一需求或供應曲線移動圖，準確標示原均衡點、新均衡價格與交易量變化`, tag: `基礎單一曲線 +2–3分` },
+          { text: `代入彈性公式 Ed = %ΔQd / %ΔP，判斷高彈性 (Ed > 1) 與低彈性 (Ed < 1)`, tag: `公式代入 +1–2分` },
+          { text: `分辨「有效價格上限」（低於均衡價引致短缺）與「有效價格下限」（高於均衡價引致盈餘）`, tag: `定義與圖表 +2分` }
+        ],
+        lv4Skills: [
+          { text: `價格彈性與總收入雙向推演：畫圖標示「得益矩形」大於「損失矩形」，解釋低彈性加價令 TR 上升（2013 Q9a）`, tag: `圖文雙解 +4–5分` },
+          { text: `從量稅／津貼無彈性數值下，比較價格升幅與稅額以推斷 Ed 與 Es 相對大小及稅負比例`, tag: `進階推論 +4分` },
+          { text: `跨市場最低工資衝擊：由有效價格下限造成盈餘，推導勞工轉行令供應左移大於盈餘而出現最終短缺（2013 Q10c）`, tag: `綜合因果鏈 +5分` }
+        ],
+        trapNote: `評卷陷阱：區分「需求改變」與「需求量改變」；相同固定附加費會降低高價／長途產品的相對價格（艾智仁定律，2025 樣本 Q2）。`
+      },
+      {
+        id: `B`,
+        section: `micro`,
+        sectionLabel: `篇章一：微觀經濟學`,
+        title: `課題 B：廠商與生產`,
+        bookRef: `第 2 冊 Ch 8–12`,
+        freq: 4,
+        freqLabel: `4/5 高頻重點`,
+        mcMax: 5,
+        lqMax: 11,
+        chapters: [
+          { ch: `Ch 8`, name: `企業擁有權形式`, focus: `獨資、合夥、私人及公眾有限公司之責任與集資` },
+          { ch: `Ch 9`, name: `生產與分工／專門化`, focus: `三級生產關係、分工提升生產力四大原因及限制` },
+          { ch: `Ch 10`, name: `生產要素與流動性`, focus: `勞工職業／地理流動性、工資支付制度；資本與折舊` },
+          { ch: `Ch 11`, name: `短期與長期生產`, focus: `邊際回報遞減定律表格計算、內部與外部規模經濟` },
+          { ch: `Ch 12`, name: `廠商的擴張與合併動機`, focus: `橫向、前向／後向縱向、側向與集團擴張動機` }
+        ],
+        lv2Skills: [
+          { text: `背誦「邊際回報遞減定律」完整定義，並從表格正確計算總產量 TP、平均產量 AP 與邊際產量 MP`, tag: `定義＋公式代入 +3–4分` },
+          { text: `比較獨資、合夥、私人與公眾有限公司的債務責任（有限／無限）、法人地位及股票發行權`, tag: `比較分 +2分` },
+          { text: `準確分辨四種擴張方式（橫向、前向／後向縱向、側向、集團合併）及指出一項動機`, tag: `定義配對 +2分` }
+        ],
+        lv4Skills: [
+          { text: `判斷「邊際回報遞減定律」是否成立：留意所有生產要素均屬可變時定律不會適用（2012 Q2）`, tag: `反例判斷 +3分` },
+          { text: `精準區分內部規模經濟（廣告成本攤分、大量採購折扣、精細分工）與集團擴張動機（分散風險、品牌套用）`, tag: `個案論述 +3–4分` },
+          { text: `分析「底薪＋佣金制」如何同時改善工作意欲及穩定收入，並解釋分工提升生產力三大理由`, tag: `工資與生產力 +4分` }
+        ],
+        trapNote: `評卷陷阱：要求列舉三項分工好處或擴張動機時，閱卷員只批閱首三項答案，切勿多寫充數（2012 Q3b / 2013 Q10a）。`
+      },
+      {
+        id: `D`,
+        section: `micro`,
+        sectionLabel: `篇章一：微觀經濟學`,
+        title: `課題 D：競爭與市場結構`,
+        bookRef: `第 3 冊 Ch 13–14`,
+        freq: 2,
+        freqLabel: `2/5 穩定考核`,
+        mcMax: 2,
+        lqMax: 4,
+        chapters: [
+          { ch: `Ch 13`, name: `市場結構`, focus: `完全競爭、壟斷性競爭、寡頭壟斷與壟斷之特徵` },
+          { ch: `Ch 14`, name: `廠商的目標與利潤最大化`, focus: `受價者 MR = P、邊際成本 MC 與產量決定` }
+        ],
+        lv2Skills: [
+          { text: `列出四種市場結構特徵（賣家數目、產品同質／異質、進出難度、價格與非價格競爭）`, tag: `特徵分 +2分` },
+          { text: `運用利潤最大化條件 MR = MC 從成本表找出最佳產量，並計算總利潤 TR − TC`, tag: `公式代入 +2分` }
+        ],
+        lv4Skills: [
+          { text: `對比「固定成本變動」（不影響 MC 與利潤最大化產量，僅改變總利潤）與「邊際成本變動」（改變均衡產量）`, tag: `成本陷阱計算 +3分` },
+          { text: `運用「市場訊息不完全（搜尋成本高昂）」與「產品／服務異質性」解釋同款商品不同售價（2023 Q4）`, tag: `現象解說 +4分` }
+        ],
+        trapNote: `評卷陷阱：描述壟斷性競爭特徵時，必須寫「異質／差異物品」，不可只寫「不同物品」；固定成本減少不會改變 MC 及產出。`
+      },
+      {
+        id: `E`,
+        section: `micro`,
+        sectionLabel: `篇章一：微觀經濟學`,
+        title: `課題 E：效率、公平與政府的角色`,
+        bookRef: `第 3 冊 Ch 15–18`,
+        freq: 4,
+        freqLabel: `4/5 高頻重點`,
+        mcMax: 5,
+        lqMax: 11,
+        chapters: [
+          { ch: `Ch 15`, name: `經濟效率與消費者／生產者盈餘`, focus: `MB = MC 配置效率、總社會盈餘最大化與淨損失` },
+          { ch: `Ch 16`, name: `市場失靈：界外效應與共用品`, focus: `界外成本／效益圖表分歧、非排他性與非競爭性` },
+          { ch: `Ch 17`, name: `市場失靈：訊息不對稱與政府介入`, focus: `逆向選擇（事前）與道德風險（事後）個案分析` },
+          { ch: `Ch 18`, name: `收入不均與收入再分配`, focus: `洛倫茨曲線、堅尼系數與稅收／福利政策對收入差距影響` }
+        ],
+        lv2Skills: [
+          { text: `在標準供需圖正確填畫陰影標示「消費者盈餘 CS」、「生產者盈餘 PS」與「淨損失 DWL」`, tag: `基礎面積標示 +2分` },
+          { text: `寫出「共用品」兩大特徵（非排他性、非競爭性）並辨別日常例子（如街燈、電視廣播訊號）`, tag: `定義分 +2分` },
+          { text: `解讀堅尼系數（0 至 1 之間）與洛倫茨曲線離對角線距離對收入不均的意義`, tag: `圖表判讀 +2分` }
+        ],
+        lv4Skills: [
+          { text: `徒手繪畫 MPC / MSC 或 MPB / MSB 界外效應分歧圖，準確標示 Qp、Qs 及淨損失三角區，並論述徵稅／補貼如何內部化（2019 Q4）`, tag: `高階畫圖＋論述 +4–5分` },
+          { text: `嚴格區分「收入均等化」（縮窄除稅後收入差距）與「機會均等化」（如教育津貼助低收入者增值，2019 Q2b）`, tag: `公平概念辨析 +4分` },
+          { text: `透過比較高低收入組別「收入變動百分比」，判斷統一現金派發或稅項減免令收入差距擴闊或收窄`, tag: `百分比推演 +3分` }
+        ],
+        trapNote: `評卷陷阱：教科書知識雖具共用品特質，但實體教科書屬私用品；減稅／加薪相同金額時，低收入組別的變動百分比通常較高。`
+      },
+      {
+        id: `F`,
+        section: `macro`,
+        sectionLabel: `篇章二：宏觀經濟學`,
+        title: `課題 F：經濟表現的量度`,
+        bookRef: `第 5 冊 Ch 1–3`,
+        freq: 4,
+        freqLabel: `4/5 高頻重點`,
+        mcMax: 4,
+        lqMax: 10,
+        chapters: [
+          { ch: `第 5 冊 Ch 1`, name: `國民收入的量度`, focus: `開支法 C+I+G+X−M、增值法、收入法及 GDP vs GNI` },
+          { ch: `第 5 冊 Ch 2`, name: `名義、實質 GDP 與一般物價水平`, focus: `GDP 平減物價指數變動率、CPI 與生活水準局限` },
+          { ch: `第 5 冊 Ch 3`, name: `失業與就業不足的量度`, focus: `勞動人口定義、失業率與就業不足率計算` }
+        ],
+        lv2Skills: [
+          { text: `運用開支法計算 GDP = C + I + G + X − M，並寫出 GDP（地域概念）與 GNI（居民概念）分別`, tag: `公式代入 +2分` },
+          { text: `計算失業率（失業人數 ÷ 勞動人口 × 100%）與實質 GDP 增長率`, tag: `必考計算 +2分` },
+          { text: `列舉 GDP 作為生活水準指標的兩項局限（如忽略休閒時間、收入分佈、地下經濟或污染）`, tag: `概念分 +2分` }
+        ],
+        lv4Skills: [
+          { text: `GDP 計算排雷：精準剔除二手貨交易、股票債券轉手、政府轉移支付（如綜援）及中間產品，只計地產佣金與存貨變動`, tag: `MC 陷阱排雷 +3–4分` },
+          { text: `逆向換算：利用 %Δ名義GDP ≈ %Δ實質GDP + %Δ物價水平，結合人口變動率推斷人均實質 GDP 升跌`, tag: `綜合推算 +4分` }
+        ],
+        trapNote: `評卷陷阱：計算失業率分母為「勞動人口」（就業人口＋失業人口），不包括學生及料理家務者；二手物業只計經紀佣金。`
+      },
+      {
+        id: `G`,
+        section: `macro`,
+        sectionLabel: `篇章二：宏觀經濟學`,
+        title: `課題 G：國民收入決定及價格水平`,
+        bookRef: `第 5 冊 Ch 4–5`,
+        freq: 5,
+        freqLabel: `5/5 必考王牌`,
+        mcMax: 5,
+        lqMax: 15,
+        chapters: [
+          { ch: `第 5 冊 Ch 4`, name: `總需求與總供應`, focus: `AD 下降斜率原因、SRAS 與 LRAS 之區別及移動因素` },
+          { ch: `第 5 冊 Ch 5`, name: `AD-AS 模型：短期與長期均衡`, focus: `通脹／通縮產出缺口及長期自動調節機制` }
+        ],
+        lv2Skills: [
+          { text: `背誦影響總需求（C, I, G, NX）及短期總供應（投入價格、工資、科技）移動的因素`, tag: `概念記憶 +2分` },
+          { text: `在 AD-AS 圖中畫出單一 AD 或 SRAS 移動，正確標示短期均衡物價水平與實質產出變化`, tag: `基礎曲線畫圖 +2–3分` }
+        ],
+        lv4Skills: [
+          { text: `AD-AS 長期自動調節機制完整因果鏈：「出現通縮缺口 (Y < Yf) → 要素市場超額供應 → 投入價格／工資下調 → 生產成本下降 → SRAS 右移 → 物價下跌至重返長期充分就業產出 Yf」`, tag: `核心因果鏈 +3–5分` },
+          { text: `繪畫雙重移動圖（先畫需求／供應衝擊造成缺口，再畫 SRAS 自動調節重返 LRAS）並標示 P 與 Y 軌跡`, tag: `完整圖文大題 +5分` }
+        ],
+        trapNote: `評卷陷阱：回答自動調節機制必須寫齊「要素市場超額供應／短缺」→「投入價格／工資變動」→「SRAS 移動」→「產出返回 Yf」四步邏輯鏈（DSE PP Q13c）。`
+      },
+      {
+        id: `I`,
+        section: `macro`,
+        sectionLabel: `篇章二：宏觀經濟學`,
+        title: `課題 I：宏觀經濟問題和政策`,
+        bookRef: `第 5 冊 Ch 6–7, 第 6 冊 Ch 11`,
+        freq: 4,
+        freqLabel: `4/5 高頻重點`,
+        mcMax: 4,
+        lqMax: 10,
+        chapters: [
+          { ch: `第 5 冊 Ch 6`, name: `商業周期、通脹與通縮`, focus: `四階段特徵、失業種類及未預期通脹財富再分配` },
+          { ch: `第 5 冊 Ch 7`, name: `財政政策與香港公共財政`, focus: `擴張性／緊縮性財政政策、累進／累退／比例稅與預算案` },
+          { ch: `第 6 冊 Ch 11`, name: `貨幣政策與傳導機制`, focus: `公開市場操作、貼現率與法定儲備比率對 AD 影響` }
+        ],
+        lv2Skills: [
+          { text: `列出商業周期四階段（復甦、繁榮、衰退、蕭條）及分辨摩擦性、結構性、周期性失業`, tag: `定義配對 +2分` },
+          { text: `分辨累進稅、累退稅與比例稅，並配對擴張性／緊縮性財政與貨幣政策工具`, tag: `政策分類 +2分` }
+        ],
+        lv4Skills: [
+          { text: `未預期通脹／通縮財富再分配：逐一判斷固定收入者、實物資產持有者、債權人與債務人（及通脹掛鈎債券）之實質購買力變化`, tag: `再分配分析 +4分` },
+          { text: `完整貨幣政策傳導機制：公開市場買入債券 → 銀行儲備增加 → 貨幣供應增加 → 利率下降 → 投資 I 與消費 C 上升 → AD 右移`, tag: `傳導機制鏈 +4分` },
+          { text: `雙面評議財政政策（如提高入息稅減赤字：比較稅率上升 vs 稅基收窄及工作意欲下降、對通脹或通縮缺口影響，2013 Q8a）`, tag: `正反議論 +4分` }
+        ],
+        trapNote: `評卷陷阱：擴張性貨幣政策相對緊縮性財政政策減赤字的優勢是實質產出與就業水平較高，但代價是物價上升、貨幣購買力下降（2017 MC）。`
+      },
+      {
+        id: `H`,
+        section: `macro`,
+        sectionLabel: `篇章二：宏觀經濟學`,
+        title: `課題 H：貨幣與銀行`,
+        bookRef: `第 6 冊 Ch 8–10`,
+        freq: 4,
+        freqLabel: `4/5 高頻重點`,
+        mcMax: 5,
+        lqMax: 9,
+        chapters: [
+          { ch: `第 6 冊 Ch 8`, name: `貨幣的職能與貨幣供應`, focus: `四大職能、良好貨幣特質、M1 / M2 / M3 定義與三級銀行制` },
+          { ch: `第 6 冊 Ch 9`, name: `銀行體系與存款創造過程`, focus: `法定儲備比率、超額儲備與最大銀行乘數 1/r` },
+          { ch: `第 6 冊 Ch 10`, name: `貨幣需求與利率決定`, focus: `交易需求與資產需求、貨幣市場均衡與貨幣量理論` }
+        ],
+        lv2Skills: [
+          { text: `寫出貨幣四大職能（交易媒介、記帳單位、價值儲藏、延期支付標準）與 M1、M2、M3 組成部分`, tag: `定義分 +2分` },
+          { text: `計算最大銀行乘數 (1 / r)、超額儲備（實際儲備 − 法定儲備）與最大可創造存款額`, tag: `公式代入 +2–3分` }
+        ],
+        lv4Skills: [
+          { text: `秒殺 M1 / M2 / M3 存款調動陷阱：分辨活期轉儲蓄（M1 跌 M2 不變）、接受存款公司轉持牌銀行（M2 升 M3 不變）`, tag: `高頻 MC 陷阱 +3分` },
+          { text: `計算提款或現金漏損下的銀行儲備短缺、最大貸款收縮額與最終貨幣供應 Ms = Cp + D（DSE PP Q14 / 2013 MC Q26）`, tag: `資產負債表計算 +4–5分` },
+          { text: `貨幣市場圖表分辨「名義利率變動（沿 Md 移動）」vs「名義收入變動（整條 Md 移動）」及 MV = PY 長期推論`, tag: `雙圖應用 +3分` }
+        ],
+        trapNote: `評卷陷阱：央行調低法定儲備比率不影響貨幣基礎（儲備＋公眾現金），但會透過借出超額儲備擴大貨幣乘數與存款（DSE PP Q14b）。`
+      },
+      {
+        id: `J`,
+        section: `macro`,
+        sectionLabel: `篇章二：宏觀經濟學`,
+        title: `課題 J：國際貿易和金融`,
+        bookRef: `第 6 冊 Ch 12–14`,
+        freq: 5,
+        freqLabel: `5/5 必考王牌`,
+        mcMax: 5,
+        lqMax: 14,
+        chapters: [
+          { ch: `第 6 冊 Ch 12`, name: `絕對優勢、比較優勢與貿易得益`, focus: `機會成本比較、互利貿易比率範圍與貿易得益計算` },
+          { ch: `第 6 冊 Ch 13`, name: `貿易保護主義`, focus: `從量關稅與有效進口配額對價格、本地產量及進口量影響` },
+          { ch: `第 6 冊 Ch 14`, name: `國際收支平衡與匯率制度`, focus: `經常賬、資本及金融賬與香港聯繫匯率制度外部衝擊` }
+        ],
+        lv2Skills: [
+          { text: `從兩國產出表換算生產一單位物品的機會成本，判定「絕對優勢」與「比較優勢」及互利貿易比率範圍`, tag: `必考計算 +3–4分` },
+          { text: `計算有形貿易差額（物品出口 − 物品進口）及經常賬差額`, tag: `公式代入 +2分` }
+        ],
+        lv4Skills: [
+          { text: `比較優勢進階：計入每單位運輸成本後重新界定貿易比率範圍，及在 PPC / CPF 圖標示 C0、P1、C1 計算總貿易得益（2019 Q14）`, tag: `大題核心 +5分` },
+          { text: `在世界價格線 Pw 畫圖分析從量關稅或進口配額後的本地產量、本地消費量、進口量、政府關稅收入及生產者總收入變化`, tag: `貿易圖表 +4分` },
+          { text: `聯繫匯率連鎖反應：美元兌歐元貶值時，港元隨美元貶值對歐洲遊客赴港、港貨歐元價格及歐洲進口汽車港元支出的影響`, tag: `聯繫匯率推演 +3–4分` }
+        ],
+        trapNote: `評卷陷阱：若兩國投入同一物品的資源比例不同（如甲國用 1/2 而乙國用 1/3），必須先還原「全數資源產出」才可比較絕對優勢（DSE PP）。`
+      },
+      {
+        id: `E1`,
+        section: `elec`,
+        sectionLabel: `篇章三：選修單元一`,
+        title: `選修單元一：壟斷定價與反競爭行為`,
+        bookRef: `選修單元一分冊 Ch 19–20`,
+        freq: 5,
+        freqLabel: `5/5 丙部 16 分固定大題`,
+        mcMax: 0,
+        lqMax: 16,
+        noMc: true,
+        chapters: [
+          { ch: `Ch 19`, name: `簡單壟斷定價與價格分歧`, focus: `MR = MC 定價、一級／二級／三級價格分歧與效率比較（完全無需畫 AC 曲線）` },
+          { ch: `Ch 20`, name: `反競爭行為與香港《競爭條例》`, focus: `第一行為守則（合謀協議）與第二行為守則（濫用市場權勢）個案分析` }
+        ],
+        lv2Skills: [
+          { text: `在簡單壟斷圖中根據 MR = MC 找出產量 Qm，並對應需求曲線 D 定出價格 Pm（完全無需畫 AC 曲線）`, tag: `基礎定價圖 +3分` },
+          { text: `寫出「價格分歧」定義及三大條件（具市場權勢、市場可分割、不同組別需求彈性不同，2019 Q13c）`, tag: `定義與條件 +3–4分` },
+          { text: `辨別基本反競爭行為定義（合謀定價、市場瓜分、掠奪性定價、搭售／綑綁銷售、轉售價格維持）`, tag: `概念配對 +2分` }
+        ],
+        lv4Skills: [
+          { text: `比較「單一定價壟斷」與「完全（一級）價格分歧」下的消費者盈餘（降至零）、生產者盈餘與淨損失消除，解釋如何達致配置效率`, tag: `效率滿分比較 +5分` },
+          { text: `《競爭條例》16 分個案實戰：精準套用第一行為守則（橫向／縱向合謀）或第二行為守則（濫用相當程度市場權勢），論述對消費者價格與選擇的影響（2019 Q13d）`, tag: `選修16分個案滿分` }
+        ],
+        trapNote: `課程核心提示：HKDSE 選修單元一已簡化圖表要求，繪畫壟斷定價圖時「完全無需畫 AC 曲線」，只需準確標示 D、MR、MC 及淨損失面積即可。`
+      }
+    ];
+
+    // State Object
+    const APP_STATE = {
+      sectionFilter: `all`,
+      extraFilter: `all`,
+      trackMode: `both`,
+      studentName: `陳大文`,
+      targetGrade: `Level 4`,
+      whatsappOpen: false,
+      expandedChapters: {},
+      checks: {},     // key: topicId -> { concept, mc, lq, mistakes }
+      subChecks: {}   // key: `${topicId}-l2-${idx}` or `${topicId}-l4-${idx}` -> boolean
+    };
+
+    // Initialize empty checks safely
+    function ensureTopicStateDefaults() {
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        if (!APP_STATE.checks[t.id]) {
+          APP_STATE.checks[t.id] = { concept: false, mc: false, lq: false, mistakes: false };
+        }
+        if (t.noMc) {
+          APP_STATE.checks[t.id].mc = false;
+        }
+      }
+    }
+
+    // Score Calculation Engine (Total 165 = 45 MC + 120 LQ)
+    function computeMetrics() {
+      let mcEarned = 0;
+      let lqEarned = 0;
+      let mcTopicsDone = 0;
+      let lqTopicsDone = 0;
+      let totalBoxesChecked = 0;
+      const totalBoxesPossible = 43; // 10*4 + 1*3 (E1 has no MC)
+
+      let microEarned = 0, microMax = 0;
+      let macroEarned = 0, macroMax = 0;
+      let elecEarned = 0, elecMax = 0;
+      let corePowerEarned = 0; // C + G + J + E1 = 22 + 20 + 19 + 16 = 77
+
+      const topicScores = [];
+
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        const c = APP_STATE.checks[t.id] || { concept: false, mc: false, lq: false, mistakes: false };
+
+        if (c.concept) totalBoxesChecked++;
+        if (!t.noMc && c.mc) totalBoxesChecked++;
+        if (c.lq) totalBoxesChecked++;
+        if (c.mistakes) totalBoxesChecked++;
+
+        if (!t.noMc && c.mc) mcTopicsDone++;
+        if (c.lq) lqTopicsDone++;
+
+        // Sub-skills completion ratio (bonus precision up to 15% of LQ, or main boxes cover up to 100%)
+        let l2Done = 0;
+        for (let j = 0; j < t.lv2Skills.length; j++) {
+          if (APP_STATE.subChecks[`${t.id}-l2-${j}`]) l2Done++;
+        }
+        let l4Done = 0;
+        for (let j = 0; j < t.lv4Skills.length; j++) {
+          if (APP_STATE.subChecks[`${t.id}-l4-${j}`]) l4Done++;
+        }
+        const subTotal = t.lv2Skills.length + t.lv4Skills.length;
+        const subRatio = subTotal > 0 ? (l2Done + l4Done) / subTotal : 0;
+
+        // MC calculation
+        let tMc = 0;
+        if (!t.noMc) {
+          let mcFactor = 0;
+          if (c.concept) mcFactor += 0.20;
+          if (c.mc) mcFactor += 0.60;
+          if (c.mistakes) mcFactor += 0.20;
+          if (!c.mc && subRatio > 0) mcFactor = Math.min(1, mcFactor + subRatio * 0.15);
+          tMc = t.mcMax * Math.min(1, mcFactor);
+        }
+
+        // LQ calculation
+        let lqFactor = 0;
+        if (c.concept) lqFactor += 0.15;
+        if (c.lq) lqFactor += 0.55;
+        if (c.mistakes) lqFactor += 0.20;
+        lqFactor += subRatio * 0.10;
+        // If all main checkboxes for this topic are checked, ensure 100%
+        if (c.concept && (t.noMc || c.mc) && c.lq && c.mistakes) {
+          lqFactor = 1;
+        }
+        const tLq = t.lqMax * Math.min(1, lqFactor);
+
+        const tEarned = tMc + tLq;
+        const tMax = t.mcMax + t.lqMax;
+
+        mcEarned += tMc;
+        lqEarned += tLq;
+
+        if (t.section === `micro`) {
+          microEarned += tEarned;
+          microMax += tMax;
+        } else if (t.section === `macro`) {
+          macroEarned += tEarned;
+          macroMax += tMax;
+        } else {
+          elecEarned += tEarned;
+          elecMax += tMax;
+        }
+
+        if (t.id === `C` || t.id === `G` || t.id === `J` || t.id === `E1`) {
+          corePowerEarned += tEarned;
+        }
+
+        topicScores.push({
+          id: t.id,
+          section: t.section,
+          max: tMax,
+          earned: tEarned,
+          mcEarned: tMc,
+          lqEarned: tLq
+        });
+      }
+
+      const totalEarned = Math.min(165, mcEarned + lqEarned);
+      const totalPct = Math.round((totalEarned / 165) * 100);
+
+      let gradeLabel = `Level 1 (基礎重整)`;
+      let gradeClass = ``;
+      if (totalEarned >= 154) {
+        gradeLabel = `Level 5** (頂尖奪星)`;
+        gradeClass = `grade-star`;
+      } else if (totalEarned >= 145) {
+        gradeLabel = `Level 5* (高階奪星)`;
+        gradeClass = `grade-star`;
+      } else if (totalEarned >= 132) {
+        gradeLabel = `Level 5 (穩奪佳績)`;
+        gradeClass = `grade-star`;
+      } else if (totalEarned >= 115) {
+        gradeLabel = `Level 4 (穩陣摘星)`;
+        gradeClass = `grade-star`;
+      } else if (totalEarned >= 91) {
+        gradeLabel = `Level 3 (中上水平)`;
+        gradeClass = `grade-pass`;
+      } else if (totalEarned >= 75) {
+        gradeLabel = `Level 2 (穩陣保底)`;
+        gradeClass = `grade-pass`;
+      } else if (totalEarned >= 50) {
+        gradeLabel = `Level 2 邊緣`;
+        gradeClass = ``;
+      }
+
+      return {
+        mcEarned: Math.round(mcEarned * 10) / 10,
+        lqEarned: Math.round(lqEarned * 10) / 10,
+        totalEarned: Math.round(totalEarned * 10) / 10,
+        totalPct: totalPct,
+        mcPct: Math.round((mcEarned / 45) * 100),
+        lqPct: Math.round((lqEarned / 120) * 100),
+        mcTopicsDone: mcTopicsDone,
+        lqTopicsDone: lqTopicsDone,
+        totalBoxesChecked: totalBoxesChecked,
+        totalBoxesPossible: totalBoxesPossible,
+        microPct: microMax > 0 ? Math.round((microEarned / microMax) * 100) : 0,
+        macroPct: macroMax > 0 ? Math.round((macroEarned / macroMax) * 100) : 0,
+        elecPct: elecMax > 0 ? Math.round((elecEarned / elecMax) * 100) : 0,
+        corePowerEarned: Math.round(corePowerEarned * 10) / 10,
+        gradeLabel: gradeLabel,
+        gradeClass: gradeClass,
+        topicScores: topicScores
+      };
+    }
+
+    // Update KPI Dashboard & Tables & Chart
+    function updateDashboard() {
+      const m = computeMetrics();
+
+      const elTotal = document.getElementById(`kpi-total-score`);
+      const elTotalPct = document.getElementById(`kpi-total-pct`);
+      const elTotalFill = document.getElementById(`total-progress-fill`);
+      const elTotalWrap = document.getElementById(`total-progress-bar-wrap`);
+      const elGrade = document.getElementById(`predicted-grade-badge`);
+
+      if (elTotal) elTotal.textContent = m.totalEarned.toFixed(1).replace(/\.0$/, ``);
+      if (elTotalPct) elTotalPct.textContent = String(m.totalPct);
+      if (elTotalFill) elTotalFill.style.width = `${m.totalPct}%`;
+      if (elTotalWrap) elTotalWrap.setAttribute(`aria-valuenow`, String(Math.round(m.totalEarned)));
+      if (elGrade) {
+        elGrade.textContent = m.gradeLabel;
+        elGrade.className = `grade-badge ${m.gradeClass}`;
+      }
+
+      const elMc = document.getElementById(`kpi-mc-score`);
+      const elMcPct = document.getElementById(`kpi-mc-pct`);
+      const elMcFill = document.getElementById(`mc-progress-fill`);
+      const elMcCount = document.getElementById(`mc-count-badge`);
+      if (elMc) elMc.textContent = m.mcEarned.toFixed(1).replace(/\.0$/, ``);
+      if (elMcPct) elMcPct.textContent = `${m.mcPct}%`;
+      if (elMcFill) elMcFill.style.width = `${m.mcPct}%`;
+      if (elMcCount) elMcCount.textContent = `${m.mcTopicsDone} / 10 課題`;
+
+      const elLq = document.getElementById(`kpi-lq-score`);
+      const elLqPct = document.getElementById(`kpi-lq-pct`);
+      const elLqFill = document.getElementById(`lq-progress-fill`);
+      const elLqCount = document.getElementById(`lq-count-badge`);
+      if (elLq) elLq.textContent = m.lqEarned.toFixed(1).replace(/\.0$/, ``);
+      if (elLqPct) elLqPct.textContent = `${m.lqPct}%`;
+      if (elLqFill) elLqFill.style.width = `${m.lqPct}%`;
+      if (elLqCount) elLqCount.textContent = `${m.lqTopicsDone} / 11 課題`;
+
+      const elChecks = document.getElementById(`overall-checks-badge`);
+      if (elChecks) elChecks.textContent = `${m.totalBoxesChecked} / ${m.totalBoxesPossible} 項`;
+
+      const elBarMicro = document.getElementById(`bar-micro`);
+      const elPctMicro = document.getElementById(`pct-micro`);
+      if (elBarMicro) elBarMicro.style.width = `${m.microPct}%`;
+      if (elPctMicro) elPctMicro.textContent = `${m.microPct}%`;
+
+      const elBarMacro = document.getElementById(`bar-macro`);
+      const elPctMacro = document.getElementById(`pct-macro`);
+      if (elBarMacro) elBarMacro.style.width = `${m.macroPct}%`;
+      if (elPctMacro) elPctMacro.textContent = `${m.macroPct}%`;
+
+      const elBarElec = document.getElementById(`bar-elec`);
+      const elPctElec = document.getElementById(`pct-elec`);
+      if (elBarElec) elBarElec.style.width = `${m.elecPct}%`;
+      if (elPctElec) elPctElec.textContent = `${m.elecPct}%`;
+
+      const elCorePower = document.getElementById(`core-power-score`);
+      if (elCorePower) elCorePower.textContent = `${m.corePowerEarned.toFixed(1).replace(/\.0$/, ``)} / 77 分`;
+
+      // Update live backup code preview without overwriting user typing if focused
+      const codeInput = document.getElementById(`backup-code-input`);
+      if (codeInput && document.activeElement !== codeInput) {
+        codeInput.value = encodeProgressCode();
+      }
+
+      renderSummaryTable(m);
+      renderSvgChart(m);
+      refreshWhatsAppMessage(m);
+    }
+
+    // Render Topics List
+    function renderTopics() {
+      const container = document.getElementById(`topics-container`);
+      if (!container) return;
+
+      const filtered = [];
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        if (APP_STATE.sectionFilter !== `all` && t.section !== APP_STATE.sectionFilter) continue;
+        if (APP_STATE.extraFilter === `high5` && t.freq < 5) continue;
+        if (APP_STATE.extraFilter === `incomplete`) {
+          const c = APP_STATE.checks[t.id];
+          const allDone = c.concept && (t.noMc || c.mc) && c.lq && c.mistakes;
+          if (allDone) continue;
+        }
+        filtered.push(t);
+      }
+
+      const countLbl = document.getElementById(`visible-count-label`);
+      if (countLbl) countLbl.textContent = `顯示 ${filtered.length} 個課題`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p style="margin:0; font-weight:600;">目前篩選條件下沒有未完成課題 — 恭喜你已全部完成！</p><button type="button" class="btn btn-primary" style="align-self:flex-start;" onclick="setExtraFilter('all'); document.getElementById('freq-filter').value='all';">顯示全部課題</button></div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const t = filtered[i];
+        const c = APP_STATE.checks[t.id];
+        const isAllChecked = c.concept && (t.noMc || c.mc) && c.lq && c.mistakes;
+        const isExpanded = Boolean(APP_STATE.expandedChapters[t.id]);
+
+        const trackGridClass = APP_STATE.trackMode === `both` ? `tracks-grid` : `tracks-grid single-col`;
+        const l2Hidden = APP_STATE.trackMode === `lv4` ? `is-hidden` : ``;
+        const l4Hidden = APP_STATE.trackMode === `lv2` ? `is-hidden` : ``;
+
+        const freqStampClass = t.freq === 5 ? `stamp stamp-gold` : `stamp`;
+        const totalTopicMarks = t.mcMax + t.lqMax;
+
+        // Build chapter summary line
+        const chNames = [];
+        for (let k = 0; k < t.chapters.length; k++) {
+          chNames.push(`${t.chapters[k].ch} ${t.chapters[k].name}`);
+        }
+
+        // Build LV2 list
+        let lv2Html = ``;
+        for (let j = 0; j < t.lv2Skills.length; j++) {
+          const sk = t.lv2Skills[j];
+          const skKey = `${t.id}-l2-${j}`;
+          const checked = Boolean(APP_STATE.subChecks[skKey]);
+          lv2Html += `
+            <li class="skill-item ${checked ? `done` : ``}">
+              <input type="checkbox" id="chk-${skKey}" ${checked ? `checked` : ``} onchange="toggleSubSkill('${t.id}', 'l2', ${j})">
+              <label for="chk-${skKey}" class="skill-text">${sk.text}<span class="score-tag">${sk.tag}</span></label>
+            </li>`;
+        }
+
+        // Build LV4 list
+        let lv4Html = ``;
+        for (let j = 0; j < t.lv4Skills.length; j++) {
+          const sk = t.lv4Skills[j];
+          const skKey = `${t.id}-l4-${j}`;
+          const checked = Boolean(APP_STATE.subChecks[skKey]);
+          lv4Html += `
+            <li class="skill-item ${checked ? `done` : ``}">
+              <input type="checkbox" id="chk-${skKey}" ${checked ? `checked` : ``} onchange="toggleSubSkill('${t.id}', 'l4', ${j})">
+              <label for="chk-${skKey}" class="skill-text">${sk.text}<span class="score-tag">${sk.tag}</span></label>
+            </li>`;
+        }
+
+        // Build chapter detail rows
+        let chRows = ``;
+        for (let k = 0; k < t.chapters.length; k++) {
+          const ch = t.chapters[k];
+          chRows += `<tr><td style="font-family:var(--font-label); font-weight:600; white-space:nowrap;">${ch.ch}</td><td style="font-weight:600;">${ch.name}</td><td>${ch.focus}</td></tr>`;
+        }
+
+        const checkSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+        html += `
+          <article class="topic-card ${isAllChecked ? `is-complete` : ``}" id="card-${t.id}">
+            <div class="topic-header">
+              <div>
+                <div class="topic-badges">
+                  <span class="stamp stamp-navy">${t.sectionLabel}</span>
+                  <span class="stamp">${t.bookRef}</span>
+                  <span class="${freqStampClass}">${t.freqLabel}</span>
+                  <span class="stamp stamp-emerald">約 ${totalTopicMarks} 分（MC ${t.mcMax}＋LQ ${t.lqMax}）</span>
+                </div>
+                <h3 class="topic-title">${t.title}</h3>
+                <p class="topic-chapters-line"><strong>培進對應課次：</strong>${chNames.join(` ｜ `)}</p>
+              </div>
+
+              <div class="four-dim-bar" role="group" aria-label="${t.title} 四維進度勾選">
+                <label class="dim-check ${c.concept ? `checked` : ``}" for="dim-${t.id}-concept">
+                  <input type="checkbox" id="dim-${t.id}-concept" ${c.concept ? `checked` : ``} onchange="toggleDimCheck('${t.id}', 'concept')">
+                  <span class="dim-box-visual">${c.concept ? checkSvg : ``}</span>
+                  <span class="dim-label">概念</span>
+                </label>
+
+                <label class="dim-check ${t.noMc ? `disabled` : (c.mc ? `checked` : ``)}" for="dim-${t.id}-mc">
+                  <input type="checkbox" id="dim-${t.id}-mc" ${c.mc ? `checked` : ``} ${t.noMc ? `disabled` : ``} onchange="toggleDimCheck('${t.id}', 'mc')">
+                  <span class="dim-box-visual">${c.mc ? checkSvg : ``}</span>
+                  <span class="dim-label">${t.noMc ? `無 MC` : `MC`}</span>
+                </label>
+
+                <label class="dim-check ${c.lq ? `checked` : ``}" for="dim-${t.id}-lq">
+                  <input type="checkbox" id="dim-${t.id}-lq" ${c.lq ? `checked` : ``} onchange="toggleDimCheck('${t.id}', 'lq')">
+                  <span class="dim-box-visual">${c.lq ? checkSvg : ``}</span>
+                  <span class="dim-label">LQ</span>
+                </label>
+
+                <label class="dim-check ${c.mistakes ? `checked` : ``}" for="dim-${t.id}-mistakes">
+                  <input type="checkbox" id="dim-${t.id}-mistakes" ${c.mistakes ? `checked` : ``} onchange="toggleDimCheck('${t.id}', 'mistakes')">
+                  <span class="dim-box-visual">${c.mistakes ? checkSvg : ``}</span>
+                  <span class="dim-label">錯題</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="${trackGridClass}">
+              <div class="track-box track-l2 ${l2Hidden}">
+                <div class="track-title-row">
+                  <span class="track-title">🟢 Level 2 應溫習內容 &amp; 得分位置</span>
+                  <span class="stamp stamp-emerald">穩陣保底線</span>
+                </div>
+                <ul class="skill-list">${lv2Html}</ul>
+              </div>
+
+              <div class="track-box track-l4 ${l4Hidden}">
+                <div class="track-title-row">
+                  <span class="track-title">🔴 Level 4+ 應溫習內容 &amp; 得分位置</span>
+                  <span class="stamp stamp-crimson">摘星進階線</span>
+                </div>
+                <ul class="skill-list">${lv4Html}</ul>
+              </div>
+            </div>
+
+            <div class="topic-footer-meta">
+              <div class="trap-callout">
+                <strong>考評關鍵提點：</strong>${t.trapNote}
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="toggleChapterDetails('${t.id}')" aria-expanded="${isExpanded}">
+                ${isExpanded ? `收合課次細目` : `展開課次細目 (${t.chapters.length} 課)`}
+              </button>
+            </div>
+
+            <div class="chapter-details-box ${isExpanded ? `open` : ``}" id="details-${t.id}">
+              <table class="chapter-table">
+                <thead>
+                  <tr><th>章節</th><th>培進官方課名</th><th>核心考核概念</th></tr>
+                </thead>
+                <tbody>${chRows}</tbody>
+              </table>
+            </div>
+          </article>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Render SVG Chart comparing Topic Max Marks vs Earned Marks
+    function renderSvgChart(metrics) {
+      const wrap = document.getElementById(`svg-chart-wrap`);
+      if (!wrap) return;
+
+      const scores = metrics.topicScores;
+      const w = 960;
+      const h = 285;
+      const padL = 44;
+      const padR = 20;
+      const padT = 24;
+      const padB = 54;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = 25;
+      const barGroupW = plotW / scores.length;
+      const barW = Math.min(44, barGroupW * 0.58);
+
+      let svgParts = [];
+      svgParts.push(`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="11 個課題配分上限與目前預測得分對比柱狀圖" xmlns="http://www.w3.org/2000/svg">`);
+
+      // Horizontal gridlines (0, 5, 10, 15, 20, 25)
+      for (let v = 0; v <= 25; v += 5) {
+        const y = padT + plotH - (v / maxVal) * plotH;
+        const strokeCol = v === 0 ? `var(--outline)` : `var(--outline-variant)`;
+        const strokeW = v === 0 ? `2` : `1`;
+        svgParts.push(`<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${strokeCol}" stroke-width="${strokeW}" />`);
+        svgParts.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${v}</text>`);
+      }
+
+      // Bars for each topic
+      for (let i = 0; i < scores.length; i++) {
+        const s = scores[i];
+        const cx = padL + barGroupW * i + barGroupW / 2;
+        const bx = cx - barW / 2;
+
+        const maxH = (s.max / maxVal) * plotH;
+        const maxY = padT + plotH - maxH;
+
+        const earnH = (s.earned / maxVal) * plotH;
+        const earnY = padT + plotH - earnH;
+
+        let fillCol = `var(--data-1)`;
+        if (s.section === `macro`) fillCol = `var(--data-3)`;
+        if (s.section === `elec`) fillCol = `var(--data-2)`;
+
+        // Context bar (Max)
+        svgParts.push(`<rect x="${bx}" y="${maxY}" width="${barW}" height="${maxH}" fill="var(--data-context)" opacity="0.45" rx="2" />`);
+        // Earned bar
+        if (earnH > 0.5) {
+          svgParts.push(`<rect x="${bx}" y="${earnY}" width="${barW}" height="${earnH}" fill="${fillCol}" rx="2" />`);
+        }
+
+        // Value label above max bar
+        const earnTxt = s.earned.toFixed(1).replace(/\.0$/, ``);
+        svgParts.push(`<text x="${cx}" y="${maxY - 6}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">${earnTxt}/${s.max}</text>`);
+
+        // X axis topic label
+        const label = s.id === `E1` ? `選修一` : `課題 ${s.id}`;
+        svgParts.push(`<text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--primary)">${label}</text>`);
+        const pct = Math.round((s.earned / s.max) * 100);
+        svgParts.push(`<text x="${cx}" y="${padT + plotH + 36}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${pct}%</text>`);
+      }
+
+      svgParts.push(`</svg>`);
+      wrap.innerHTML = svgParts.join(``);
+    }
+
+    // Render Summary Table
+    function renderSummaryTable(metrics) {
+      const tbody = document.getElementById(`summary-table-body`);
+      if (!tbody) return;
+
+      let rows = ``;
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        const s = metrics.topicScores[i];
+        const c = APP_STATE.checks[t.id];
+        const totalM = t.mcMax + t.lqMax;
+
+        const tags = [];
+        if (c.concept) tags.push(`概念✓`);
+        if (!t.noMc && c.mc) tags.push(`MC✓`);
+        if (c.lq) tags.push(`LQ✓`);
+        if (c.mistakes) tags.push(`錯題✓`);
+        const statusStr = tags.length > 0 ? tags.join(` · `) : `尚未開始`;
+
+        rows += `
+          <tr>
+            <td style="font-weight:700; color:var(--primary); white-space:nowrap;">${t.title}</td>
+            <td>${t.bookRef}</td>
+            <td style="white-space:nowrap;">${t.freq}/5</td>
+            <td class="num-cell">${t.noMc ? `—` : `${t.mcMax} 分`}</td>
+            <td class="num-cell">${t.lqMax} 分</td>
+            <td class="num-cell" style="font-weight:700;">${totalM} 分</td>
+            <td class="num-cell" style="color:var(--secondary); font-weight:700;">${s.earned.toFixed(1).replace(/\.0$/, ``)} 分</td>
+            <td style="font-size:0.8125rem; color:${tags.length >= 3 ? `var(--secondary)` : `var(--on-surface-variant)`}; font-weight:600;">${statusStr}</td>
+          </tr>`;
+      }
+
+      rows += `
+        <tr style="background-color:var(--surface-container-high); font-weight:700;">
+          <td colspan="3" style="border-top:var(--brass-rule);">全卷合計（滿分 165 分｜卷一 30%＋卷二 70%）</td>
+          <td class="num-cell" style="border-top:var(--brass-rule);">45 分</td>
+          <td class="num-cell" style="border-top:var(--brass-rule);">120 分</td>
+          <td class="num-cell" style="border-top:var(--brass-rule);">165 分</td>
+          <td class="num-cell" style="border-top:var(--brass-rule); color:var(--primary);">${metrics.totalEarned.toFixed(1).replace(/\.0$/, ``)} 分</td>
+          <td style="border-top:var(--brass-rule); color:var(--primary);">${metrics.gradeLabel}</td>
+        </tr>`;
+
+      tbody.innerHTML = rows;
+    }
+
+    // Interactive Handlers (Hoisted function declarations!)
+    function setSectionFilter(sec) {
+      APP_STATE.sectionFilter = sec;
+      const tabs = [`all`, `micro`, `macro`, `elec`];
+      for (let i = 0; i < tabs.length; i++) {
+        const el = document.getElementById(`tab-${tabs[i]}`);
+        if (el) {
+          if (tabs[i] === sec) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      }
+      renderTopics();
+      saveStateToShim();
+    }
+
+    function setExtraFilter(val) {
+      APP_STATE.extraFilter = val;
+      renderTopics();
+      saveStateToShim();
+    }
+
+    function setTrackMode(mode) {
+      APP_STATE.trackMode = mode;
+      const modes = [`both`, `lv2`, `lv4`];
+      for (let i = 0; i < modes.length; i++) {
+        const el = document.getElementById(`mode-${modes[i]}`);
+        if (el) {
+          if (modes[i] === mode) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      }
+      const lbl = document.getElementById(`active-mode-label`);
+      if (lbl) {
+        if (mode === `lv2`) lbl.textContent = `Level 2 保底模式`;
+        else if (mode === `lv4`) lbl.textContent = `Level 4+ 摘星模式`;
+        else lbl.textContent = `雙軌對照`;
+      }
+      renderTopics();
+      updateDashboard();
+      saveStateToShim();
+    }
+
+    function toggleDimCheck(topicId, dim) {
+      const t = findTopic(topicId);
+      if (!t) return;
+      if (dim === `mc` && t.noMc) return;
+
+      APP_STATE.checks[topicId][dim] = !APP_STATE.checks[topicId][dim];
+      renderTopics();
+      updateDashboard();
+      saveStateToShim();
+    }
+
+    function toggleSubSkill(topicId, track, idx) {
+      const key = `${topicId}-${track}-${idx}`;
+      APP_STATE.subChecks[key] = !APP_STATE.subChecks[key];
+      renderTopics();
+      updateDashboard();
+      saveStateToShim();
+    }
+
+    function toggleChapterDetails(topicId) {
+      APP_STATE.expandedChapters[topicId] = !APP_STATE.expandedChapters[topicId];
+      renderTopics();
+      saveStateToShim();
+    }
+
+    function toggleAllChapters(openAll) {
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        APP_STATE.expandedChapters[TOPICS_DATA[i].id] = openAll;
+      }
+      renderTopics();
+      saveStateToShim();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        btn.textContent = `再按確認清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            btn.textContent = `重設所有進度`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      btn.textContent = `重設所有進度`;
+
+      APP_STATE.checks = {};
+      APP_STATE.subChecks = {};
+      ensureTopicStateDefaults();
+      renderTopics();
+      updateDashboard();
+      saveStateToShim();
+      showStatus(`backup-status-note`, `已重設所有課題及得分進度勾選。`, `ok`);
+    }
+
+    function updateStudentMeta() {
+      const nameEl = document.getElementById(`student-name-input`);
+      const targetEl = document.getElementById(`target-grade-select`);
+      if (nameEl) APP_STATE.studentName = nameEl.value;
+      if (targetEl) APP_STATE.targetGrade = targetEl.value;
+      refreshWhatsAppMessage(computeMetrics());
+      saveStateToShim();
+    }
+
+    // Progress Backup Code Encoder & Decoder (Bit-packed BigInt -> Base36 + Checksum)
+    function encodeProgressCode() {
+      let bits = 0n;
+      let bitPos = 0n;
+
+      // 11 topics * 4 main checks = 44 bits
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        const c = APP_STATE.checks[t.id];
+        const arr = [c.concept, c.mc, c.lq, c.mistakes];
+        for (let j = 0; j < 4; j++) {
+          if (arr[j]) bits |= (1n << bitPos);
+          bitPos++;
+        }
+      }
+
+      // All sub-skills across 11 topics
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        for (let j = 0; j < t.lv2Skills.length; j++) {
+          if (APP_STATE.subChecks[`${t.id}-l2-${j}`]) bits |= (1n << bitPos);
+          bitPos++;
+        }
+        for (let j = 0; j < t.lv4Skills.length; j++) {
+          if (APP_STATE.subChecks[`${t.id}-l4-${j}`]) bits |= (1n << bitPos);
+          bitPos++;
+        }
+      }
+
+      const payload = bits.toString(36).toUpperCase();
+      const checksum = computeChecksum(payload);
+      const modeTag = APP_STATE.trackMode === `lv2` ? `LV2` : (APP_STATE.trackMode === `lv4` ? `LV4` : `DUO`);
+      return `Econ-${modeTag}-${payload}-${checksum}`;
+    }
+
+    function computeChecksum(str) {
+      let sum = 17;
+      for (let i = 0; i < str.length; i++) {
+        sum = (sum * 31 + str.charCodeAt(i)) % 1296;
+      }
+      return sum.toString(36).toUpperCase().padStart(2, `0`);
+    }
+
+    function generateAndCopyBackupCode() {
+      const code = encodeProgressCode();
+      const input = document.getElementById(`backup-code-input`);
+      if (input) input.value = code;
+
+      copyTextToClipboard(code, function (ok) {
+        if (ok) {
+          showStatus(`backup-status-note`, `已產生並複製還原碼：${code}`, `ok`);
+        } else {
+          showStatus(`backup-status-note`, `已產生還原碼（請手動複製上方欄內字串）：${code}`, `ok`);
+        }
+      });
+    }
+
+    function restoreFromBackupCode() {
+      const input = document.getElementById(`backup-code-input`);
+      if (!input) return;
+      const raw = input.value.trim();
+      const parts = raw.split(`-`);
+
+      if (parts.length !== 4 || parts[0].toUpperCase() !== `ECON`) {
+        showStatus(`backup-status-note`, `還原碼格式不正確：應為 Econ-LV4-XXXXXX-XX 格式，請重新貼上完整字串。`, `err`);
+        return;
+      }
+
+      const modePart = parts[1].toUpperCase();
+      const payload = parts[2].toUpperCase();
+      const chk = parts[3].toUpperCase();
+
+      if (computeChecksum(payload) !== chk) {
+        showStatus(`backup-status-note`, `還原碼校驗失敗（字元可能不完整或有誤），請確認完整複製後再試。`, `err`);
+        return;
+      }
+
+      let bits;
+      try {
+        bits = parseBase36BigInt(payload);
+      } catch (e) {
+        showStatus(`backup-status-note`, `還原碼解碼失敗：含有無效字元。`, `err`);
+        return;
+      }
+
+      let bitPos = 0n;
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        const concept = Boolean((bits >> bitPos++) & 1n);
+        const mc = Boolean((bits >> bitPos++) & 1n);
+        const lq = Boolean((bits >> bitPos++) & 1n);
+        const mistakes = Boolean((bits >> bitPos++) & 1n);
+        APP_STATE.checks[t.id] = {
+          concept: concept,
+          mc: t.noMc ? false : mc,
+          lq: lq,
+          mistakes: mistakes
+        };
+      }
+
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        const t = TOPICS_DATA[i];
+        for (let j = 0; j < t.lv2Skills.length; j++) {
+          APP_STATE.subChecks[`${t.id}-l2-${j}`] = Boolean((bits >> bitPos++) & 1n);
+        }
+        for (let j = 0; j < t.lv4Skills.length; j++) {
+          APP_STATE.subChecks[`${t.id}-l4-${j}`] = Boolean((bits >> bitPos++) & 1n);
+        }
+      }
+
+      if (modePart === `LV2`) setTrackMode(`lv2`);
+      else if (modePart === `LV4`) setTrackMode(`lv4`);
+      else setTrackMode(`both`);
+
+      showStatus(`backup-status-note`, `成功 1 秒還原所有課題及細項進度！`, `ok`);
+    }
+
+    function parseBase36BigInt(str) {
+      const digits = `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ`;
+      let res = 0n;
+      for (let i = 0; i < str.length; i++) {
+        const idx = digits.indexOf(str[i]);
+        if (idx === -1) throw new Error(`Invalid base36 char`);
+        res = res * 36n + BigInt(idx);
+      }
+      return res;
+    }
+
+    // WhatsApp Progress Report Builder
+    function buildWhatsAppText(m) {
+      const student = (APP_STATE.studentName || `同學`).trim();
+      const target = APP_STATE.targetGrade || `Level 4`;
+      const code = encodeProgressCode();
+      const today = new Date().toISOString().slice(0, 10);
+
+      return [
+        `📊 【HKDSE 經濟科溫習進度回報】`,
+        `👤 學生：${student} ｜ 📅 日期：${today}`,
+        `🎯 目標等級：${target}`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📈 全卷預估得分：${m.totalEarned.toFixed(1).replace(/\.0$/, ``)} / 165 分 (${m.totalPct}%)`,
+        `🏅 目前預測等級：${m.gradeLabel}`,
+        `• 卷一 MC：${m.mcEarned.toFixed(1).replace(/\.0$/, ``)} / 45 分 (${m.mcPct}%)`,
+        `• 卷二 LQ：${m.lqEarned.toFixed(1).replace(/\.0$/, ``)} / 120 分 (${m.lqPct}%)`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📚 三大篇章完成度：`,
+        `• 篇章一 微觀經濟學 (A–E)：${m.microPct}%`,
+        `• 篇章二 宏觀經濟學 (F–J)：${m.macroPct}%`,
+        `• 篇章三 選修單元一 (16分大題)：${m.elecPct}%`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `🔑 進度還原碼：${code}`,
+        `（貼上還原碼到儀表板即可同步進度）`
+      ].join(`\n`);
+    }
+
+    function refreshWhatsAppMessage(m) {
+      const box = document.getElementById(`wa-preview-box`);
+      if (box) box.textContent = buildWhatsAppText(m);
+    }
+
+    function toggleWhatsAppPanel(forceState) {
+      const panel = document.getElementById(`whatsapp-panel`);
+      if (!panel) return;
+      if (typeof forceState === `boolean`) {
+        APP_STATE.whatsappOpen = forceState;
+      } else {
+        APP_STATE.whatsappOpen = !APP_STATE.whatsappOpen;
+      }
+      if (APP_STATE.whatsappOpen) {
+        panel.classList.add(`open`);
+        refreshWhatsAppMessage(computeMetrics());
+      } else {
+        panel.classList.remove(`open`);
+      }
+      saveStateToShim();
+    }
+
+    function copyWhatsAppMessage() {
+      const text = buildWhatsAppText(computeMetrics());
+      copyTextToClipboard(text, function (ok) {
+        if (ok) {
+          showStatus(`wa-status-note`, `已複製完整 WhatsApp 進度訊息！現在可直接貼上至 WhatsApp 傳送。`, `ok`);
+        } else {
+          showStatus(`wa-status-note`, `請手動選取右側文字複製，或按「匯出純文字報告 (.txt)」。`, `ok`);
+        }
+      });
+    }
+
+    function downloadProgressReport() {
+      const text = buildWhatsAppText(computeMetrics());
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `HKDSE_Econ_Progress_Report.txt`
+        });
+        showStatus(`wa-status-note`, `已開始下載純文字報告 HKDSE_Econ_Progress_Report.txt。`, `ok`);
+      } else {
+        showStatus(`wa-status-note`, `目前環境未能觸發檔案下載，請直接複製右側訊息。`, `err`);
+      }
+    }
+
+    // Helpers
+    function findTopic(id) {
+      for (let i = 0; i < TOPICS_DATA.length; i++) {
+        if (TOPICS_DATA[i].id === id) return TOPICS_DATA[i];
+      }
+      return null;
+    }
+
+    function showStatus(elId, msg, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `status-note visible ${type || ``}`;
+    }
+
+    function copyTextToClipboard(text, cb) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          cb(true);
+        }).catch(function () {
+          cb(false);
+        });
+      } else {
+        cb(false);
+      }
+    }
+
+    // State Persistence via notebookAppApi
+    async function saveStateToShim() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            sectionFilter: APP_STATE.sectionFilter,
+            extraFilter: APP_STATE.extraFilter,
+            trackMode: APP_STATE.trackMode,
+            studentName: APP_STATE.studentName,
+            targetGrade: APP_STATE.targetGrade,
+            whatsappOpen: APP_STATE.whatsappOpen,
+            expandedChapters: APP_STATE.expandedChapters,
+            checks: APP_STATE.checks,
+            subChecks: APP_STATE.subChecks
+          });
+        } catch (e) {
+          // Graceful no-op if host rejects
+        }
+      }
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.sectionFilter) APP_STATE.sectionFilter = saved.sectionFilter;
+      if (saved.extraFilter) APP_STATE.extraFilter = saved.extraFilter;
+      if (saved.trackMode) APP_STATE.trackMode = saved.trackMode;
+      if (typeof saved.studentName === `string`) APP_STATE.studentName = saved.studentName;
+      if (saved.targetGrade) APP_STATE.targetGrade = saved.targetGrade;
+      if (typeof saved.whatsappOpen === `boolean`) APP_STATE.whatsappOpen = saved.whatsappOpen;
+      if (saved.expandedChapters && typeof saved.expandedChapters === `object`) APP_STATE.expandedChapters = saved.expandedChapters;
+      if (saved.checks && typeof saved.checks === `object`) APP_STATE.checks = saved.checks;
+      if (saved.subChecks && typeof saved.subChecks === `object`) APP_STATE.subChecks = saved.subChecks;
+    }
+
+    async function initApp() {
+      ensureTopicStateDefaults();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            applyRestoredState(saved);
+            ensureTopicStateDefaults();
+          }
+        } catch (e) {
+          // Start clean on error
+        }
+      }
+
+      // Sync UI inputs to restored state
+      const nameEl = document.getElementById(`student-name-input`);
+      if (nameEl) nameEl.value = APP_STATE.studentName;
+      const targetEl = document.getElementById(`target-grade-select`);
+      if (targetEl) targetEl.value = APP_STATE.targetGrade;
+      const freqEl = document.getElementById(`freq-filter`);
+      if (freqEl) freqEl.value = APP_STATE.extraFilter;
+
+      // Sync tab & mode active classes
+      const tabs = [`all`, `micro`, `macro`, `elec`];
+      for (let i = 0; i < tabs.length; i++) {
+        const el = document.getElementById(`tab-${tabs[i]}`);
+        if (el) {
+          if (tabs[i] === APP_STATE.sectionFilter) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      }
+
+      const modes = [`both`, `lv2`, `lv4`];
+      for (let i = 0; i < modes.length; i++) {
+        const el = document.getElementById(`mode-${modes[i]}`);
+        if (el) {
+          if (modes[i] === APP_STATE.trackMode) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      }
+      const modeLbl = document.getElementById(`active-mode-label`);
+      if (modeLbl) {
+        if (APP_STATE.trackMode === `lv2`) modeLbl.textContent = `Level 2 保底模式`;
+        else if (APP_STATE.trackMode === `lv4`) modeLbl.textContent = `Level 4+ 摘星模式`;
+        else modeLbl.textContent = `雙軌對照`;
+      }
+
+      const waPanel = document.getElementById(`whatsapp-panel`);
+      if (waPanel) {
+        if (APP_STATE.whatsappOpen) waPanel.classList.add(`open`);
+        else waPanel.classList.remove(`open`);
+      }
+
+      renderTopics();
+      updateDashboard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
