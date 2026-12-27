@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSE 經濟每日溫習總站</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .sidebar-transition {
+      transition: transform 0.25s ease, width 0.25s ease;
+    }
+    .content-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen overflow-hidden flex flex-col">
+
+  <!-- 手機版頂部選單列（只喺細螢幕顯示） -->
+  <header class="md:hidden flex items-center justify-between px-4 py-3 bg-indigo-950 text-white shrink-0 z-30">
+    <button id="mobileMenuBtn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>DSE 經濟溫習總站</span>
+    </button>
+    <span id="mobileCurrentTitle" class="text-xs text-indigo-200 truncate max-w-[140px]">溫習進度儀表板</span>
+  </header>
+
+  <div class="flex flex-1 min-h-0 relative overflow-hidden">
+    <!-- 手機版半透明遮罩 -->
+    <div id="sidebarOverlay" class="hidden fixed inset-0 bg-slate-900/50 z-30 md:hidden"></div>
+
+    <!-- 左側可收合導覽欄 -->
+    <aside
+      id="sidebar"
+      class="sidebar-transition fixed md:static inset-y-0 left-0 z-40 w-72 bg-indigo-950 text-slate-100 flex flex-col shrink-0 -translate-x-full md:translate-x-0 shadow-xl md:shadow-none"
+    >
+      <!-- 網站標題與電腦版收合按鈕 -->
+      <div class="flex items-center justify-between px-4 py-4 border-b border-indigo-900/80 shrink-0">
+        <div class="min-w-0">
+          <h1 class="text-base font-bold text-white truncate">DSE 經濟溫習總站</h1>
+          <p class="text-[11px] text-indigo-300 mt-0.5 truncate">每日一點累積，考場從容應對</p>
+        </div>
+        <button
+          id="closeSidebarBtn"
+          type="button"
+          title="收合選單"
+          class="p-1.5 rounded-lg text-indigo-300 hover:text-white hover:bg-indigo-900 transition shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 動態生成的四大分類選單 -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-2"></nav>
+
+      <!-- 側邊欄底部進度小卡 -->
+      <div class="p-3 border-t border-indigo-900/80 shrink-0">
+        <div class="bg-indigo-900/60 rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-indigo-200 font-medium">已掌握單元</span>
+            <span id="sidebarProgressText" class="text-white font-bold">0 / 0</span>
+          </div>
+          <div class="w-full h-1.5 bg-indigo-950 rounded-full overflow-hidden">
+            <div id="sidebarProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 展開側邊欄浮動按鈕（收合後顯示） -->
+    <button
+      id="expandSidebarBtn"
+      type="button"
+      title="展開選單"
+      class="hidden fixed top-3 left-3 z-30 md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/90 text-white text-xs font-semibold shadow-lg hover:bg-indigo-900 transition"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+      <span>目錄</span>
+    </button>
+
+    <!-- 右側 100% 滿版主內容區 -->
+    <main class="flex-1 min-w-0 min-h-0 flex flex-col bg-slate-50 relative">
+      <!-- 內頁控制列（只在載入課題網頁／PDF／影片時顯示） -->
+      <div id="viewerTopBar" class="hidden items-center justify-between gap-2 px-4 py-2 bg-white border-b border-slate-200 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <button
+            id="backToDashboardBtn"
+            type="button"
+            class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0"
+          >
+            ← 返回儀表板
+          </button>
+          <span id="viewerTitle" class="text-sm font-bold text-slate-800 truncate"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="toggleCompleteBtn"
+            type="button"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg border transition"
+          >
+            標記已完成
+          </button>
+          <a
+            id="openNewTabLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"
+          >
+            新分頁打開 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 視圖一：溫習進度儀表板（首頁預設畫面） -->
+      <section id="dashboardView" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <div class="max-w-5xl mx-auto space-y-6">
+          <!-- 歡迎與鼓勵橫幅 -->
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-700 text-white p-6 sm:p-8 shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-100">
+                  香港中學文憑試經濟科
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">溫習進度儀表板</h2>
+                <p id="encouragementText" class="text-sm sm:text-base text-indigo-100 max-w-2xl leading-relaxed">
+                  每日踏實完成一個小單元，穩打穩紮把圖表與關鍵詞變成本能，考場自然表現穩定。
+                </p>
+              </div>
+              <div class="bg-white/10 border border-white/20 rounded-2xl px-5 py-4 text-center shrink-0 min-w-[140px]">
+                <div class="text-xs text-indigo-200 mb-1">目標日期倒數</div>
+                <div id="countdownDays" class="text-3xl font-bold text-white">--</div>
+                <div class="text-[11px] text-indigo-200 mt-1">天</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 數據卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">整體完成度</p>
+              <div class="flex items-end justify-between mt-2">
+                <span id="dashOverallPct" class="text-3xl font-bold text-indigo-700">0%</span>
+                <span id="dashOverallCount" class="text-xs text-slate-500">0 / 0 個項目</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div id="dashOverallBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">宏觀經濟進度</p>
+              <div class="flex items-end justify-between mt-2">
+                <span id="dashMacroCount" class="text-3xl font-bold text-emerald-600">0 / 0</span>
+                <span class="text-xs text-slate-500">已上線課題</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div id="dashMacroBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">自訂考試日期</p>
+              <p class="text-xs text-slate-400 mt-1">設定後自動儲存在你的裝置</p>
+              <input
+                id="targetDateInput"
+                type="date"
+                class="mt-3 w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+              />
+            </div>
+          </div>
+
+          <!-- 課題快速入口與進度清單 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">溫習單元與資源清單</h3>
+                <p class="text-xs text-slate-500 mt-0.5">點擊卡片即可在右側滿版開啟，勾選可紀錄你的溫習進度。</p>
+              </div>
+              <button
+                id="resetProgressBtn"
+                type="button"
+                class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
+              >
+                重設進度
+              </button>
+            </div>
+
+            <div id="dashboardCards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 視圖二：網頁／PDF 滿版載入區 -->
+      <div id="iframeView" class="hidden flex-1 min-h-0">
+        <iframe id="contentFrame" class="content-frame" title="課程內容" allowfullscreen></iframe>
+      </div>
+
+      <!-- 視圖三：尚未上載內容時的提示頁 -->
+      <section id="placeholderView" class="hidden flex-1 overflow-y-auto p-6 flex items-center justify-center">
+        <div class="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+            📄
+          </div>
+          <h3 id="placeholderTitle" class="text-lg font-bold text-slate-900">內容準備中</h3>
+          <p id="placeholderDesc" class="text-sm text-slate-500 leading-relaxed">
+            這個單元目前尚未加入檔案連結，請稍後回來查看最新溫習內容。
+          </p>
+          <button
+            id="placeholderBackBtn"
+            type="button"
+            class="mt-2 px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition"
+          >
+            返回溫習進度儀表板
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       【老師專用修改區】日後想新增課題網頁、PDF 講義或教學影片，只需要在下面
+       NAV_SECTIONS 陣列的 items 裡面「複製貼上一行」即可，完全不用動其他程式碼！
+
+       支援的 type（類型）只有四種：
+       1. "dashboard"   ：內建溫習進度儀表板（首頁專用）
+       2. "html"        ：互動網頁（例如 "bk5-ch1.html"，記得把檔案放喺同一個 GitHub 倉庫）
+       3. "pdf"         ：講義檔案（例如 "notes-ch1.pdf"，同樣直接放上同一個 GitHub 倉庫）
+       4. "youtube"     ：教學影片（填入 YouTube 影片嵌入代碼 ID，例如網址是
+                          https://www.youtube.com/watch?v=ABC123xyz，就填 "ABC123xyz"）
+       5. "placeholder" ：先佔位、遲啲先上載檔案的單元（顯示「內容準備中」）
+       ===================================================================== */
+    const NAV_SECTIONS = [
+      {
+        id: "overview",
+        title: "溫習進度儀表板",
+        defaultOpen: true,
+        items: [
+          {
+            id: "home-page",
+            title: "首頁主畫面",
+            type: "html",
+            url: "home.html",
+            note: "網站預設打開的主網頁"
+          },
+          {
+            id: "dash-home",
+            title: "總覽與倒數進度",
+            type: "dashboard",
+            url: "",
+            note: "查看整體完成度與考試倒數"
+          }
+        ]
+      },
+      {
+        id: "macro",
+        title: "宏觀經濟",
+        defaultOpen: true,
+        items: [
+          {
+            id: "macro-bk5-ch1",
+            title: "第五冊 第 1 課（BK5 CH1）",
+            type: "html",
+            url: "bk5-ch1.html",
+            note: "國民收入與核心指標互動網頁"
+          },
+          {
+            id: "macro-bk5-ch3-4",
+            title: "第五冊 第 3–4 課（BK5 CH3-4）",
+            type: "html",
+            url: "bk5-ch3-4.html",
+            note: "通脹、失業與總需求總供應模型"
+          }
+          /* 日後加新宏觀課，照下面格式刪去註解符號即可：
+          ,{
+            id: "macro-bk5-ch5",
+            title: "第五冊 第 5 課（財政與貨幣政策）",
+            type: "html",
+            url: "bk5-ch5.html",
+            note: "政策傳導機制與練習"
+          }
+          */
+        ]
+      },
+      {
+        id: "micro",
+        title: "微觀經濟",
+        defaultOpen: false,
+        items: [
+          {
+            id: "micro-coming-1",
+            title: "基本經濟概念與機會成本",
+            type: "placeholder",
+            url: "",
+            note: "將於完成宏觀單元後陸續開放"
+          },
+          {
+            id: "micro-coming-2",
+            title: "需求、供應與價格干預",
+            type: "placeholder",
+            url: "",
+            note: "將於完成宏觀單元後陸續開放"
+          }
+          /* 日後加新微觀網頁，把 type 改做 "html" 並填入檔名即可，例如：
+          ,{
+            id: "micro-ch1",
+            title: "第一冊 第 1 課",
+            type: "html",
+            url: "micro-ch1.html",
+            note: "微觀互動練習"
+          }
+          */
+        ]
+      },
+      {
+        id: "resources",
+        title: "教學影片與講義資源",
+        defaultOpen: false,
+        items: [
+          {
+            id: "res-video-sample",
+            title: "教學影片示範位置",
+            type: "placeholder",
+            url: "",
+            note: "把 type 改成 \"youtube\" 並填入影片編號即可在右側直接播放"
+          },
+          {
+            id: "res-pdf-sample",
+            title: "講義下載示範位置",
+            type: "placeholder",
+            url: "",
+            note: "把 type 改成 \"pdf\" 並填入 PDF 檔名（例如 notes.pdf）即可直接閱讀"
+          }
+          /* 教學影片範例（記得刪走外層斜線與星號）：
+          ,{
+            id: "res-video-1",
+            title: "AD-AS 模型畫圖重點解說",
+            type: "youtube",
+            url: "這裡貼上YouTube影片編號",
+            note: "YouTube 教學影片"
+          }
+          */
+          /* PDF 講義範例：
+          ,{
+            id: "res-pdf-1",
+            title: "宏觀經濟核心公式總表（PDF）",
+            type: "pdf",
+            url: "macro-formulas.pdf",
+            note: "可直接閱讀或另存列印"
+          }
+          */
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "dse_econ_portal_progress_v2";
+    const ENCOURAGEMENTS = [
+      "每日踏實完成一個小單元，穩打穩紮把圖表與關鍵詞變成本能，考場自然表現穩定。",
+      "不必一次讀完一整本課本，今日肯打開溫習一個概念，已經比昨日更接近目標。",
+      "遇上畫錯或答漏的題目不要緊，每次發現盲點，就是正式考試多拿一分的機會。"
+    ];
+
+    function loadState() {
+      const defaults = {
+        completed: {},
+        targetDate: "2027-04-15",
+        openSections: {},
+        activeItemId: "home-page"
+      };
+      NAV_SECTIONS.forEach(sec => {
+        defaults.openSections[sec.id] = Boolean(sec.defaultOpen);
+      });
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaults,
+          ...parsed,
+          openSections: { ...defaults.openSections, ...(parsed.openSections || {}) },
+          completed: parsed.completed || {}
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    let desktopCollapsed = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function getAllItems() {
+      const list = [];
+      NAV_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          list.push({ ...item, sectionId: sec.id, sectionTitle: sec.title });
+        });
+      });
+      return list;
+    }
+
+    function getTrackableItems() {
+      return getAllItems().filter(i => i.type === "html" || i.type === "pdf" || i.type === "youtube");
+    }
+
+    function findItem(id) {
+      return getAllItems().find(i => i.id === id) || getAllItems()[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function typeLabel(type) {
+      if (type === "html") return "互動網頁";
+      if (type === "pdf") return "講義 PDF";
+      if (type === "youtube") return "教學影片";
+      if (type === "dashboard") return "儀表板";
+      return "待開放";
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById("sidebarNav");
+      nav.innerHTML = NAV_SECTIONS.map(sec => {
+        const isOpen = Boolean(state.openSections[sec.id]);
+        return `
+          <div class="space-y-1">
+            <button
+              type="button"
+              data-section-toggle="${escapeHtml(sec.id)}"
+              class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold tracking-wide text-indigo-200 hover:bg-indigo-900/70 hover:text-white transition"
+            >
+              <span>${escapeHtml(sec.title)}</span>
+              <svg class="w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-90" : ""}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="space-y-1 pl-2 ${isOpen ? "" : "hidden"}">
+              ${sec.items.map(item => {
+                const isActive = state.activeItemId === item.id;
+                const isDone = Boolean(state.completed[item.id]);
+                const badge = item.type === "placeholder"
+                  ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-900 text-indigo-300 shrink-0">預留</span>`
+                  : isDone
+                    ? `<span class="text-emerald-400 text-xs font-bold shrink-0">✓</span>`
+                    : "";
+                return `
+                  <button
+                    type="button"
+                    data-item-id="${escapeHtml(item.id)}"
+                    class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-sm transition ${
+                      isActive
+                        ? "bg-indigo-600 text-white font-semibold shadow-sm"
+                        : "text-indigo-100/90 hover:bg-indigo-900/60"
+                    }"
+                  >
+                    <span class="truncate">${escapeHtml(item.title)}</span>
+                    ${badge}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const trackable = getTrackableItems();
+      const doneCount = trackable.filter(i => state.completed[i.id]).length;
+      const totalCount = trackable.length;
+      const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      document.getElementById("sidebarProgressText").textContent = `${doneCount} / ${totalCount}`;
+      document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
+
+      document.getElementById("dashOverallPct").textContent = `${pct}%`;
+      document.getElementById("dashOverallCount").textContent = `${doneCount} / ${totalCount} 個項目`;
+      document.getElementById("dashOverallBar").style.width = `${pct}%`;
+
+      const macroItems = trackable.filter(i => i.sectionId === "macro");
+      const macroDone = macroItems.filter(i => state.completed[i.id]).length;
+      const macroPct = macroItems.length > 0 ? Math.round((macroDone / macroItems.length) * 100) : 0;
+      document.getElementById("dashMacroCount").textContent = `${macroDone} / ${macroItems.length}`;
+      document.getElementById("dashMacroBar").style.width = `${macroPct}%`;
+    }
+
+    function updateCountdown() {
+      const input = document.getElementById("targetDateInput");
+      input.value = state.targetDate || "2027-04-15";
+      const target = new Date(input.value + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (isNaN(target.getTime())) {
+        document.getElementById("countdownDays").textContent = "--";
+        return;
+      }
+      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      document.getElementById("countdownDays").textContent = diff >= 0 ? String(diff) : "0";
+    }
+
+    function renderDashboardCards() {
+      const container = document.getElementById("dashboardCards");
+      const items = getAllItems().filter(i => i.type !== "dashboard");
+      container.innerHTML = items.map(item => {
+        const isDone = Boolean(state.completed[item.id]);
+        const isPlaceholder = item.type === "placeholder";
+        return `
+          <div class="flex items-start justify-between gap-3 p-4 rounded-xl border ${
+            isDone ? "border-emerald-200 bg-emerald-50/40" : "border-slate-200 bg-slate-50/60"
+          } hover:border-indigo-300 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-100 text-indigo-700">${escapeHtml(item.sectionTitle)}</span>
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-white border border-slate-200 text-slate-600">${escapeHtml(typeLabel(item.type))}</span>
+              </div>
+              <button
+                type="button"
+                data-open-item="${escapeHtml(item.id)}"
+                class="text-sm font-bold text-slate-900 hover:text-indigo-700 text-left transition"
+              >
+                ${escapeHtml(item.title)}
+              </button>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.note || "")}</p>
+            </div>
+            ${isPlaceholder ? `
+              <span class="text-[11px] text-slate-400 shrink-0 mt-1">準備中</span>
+            ` : `
+              <label class="inline-flex items-center gap-1.5 cursor-pointer shrink-0 mt-1">
+                <input
+                  type="checkbox"
+                  data-complete-check="${escapeHtml(item.id)}"
+                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                  ${isDone ? "checked" : ""}
+                />
+                <span class="text-xs font-medium ${isDone ? "text-emerald-700" : "text-slate-500"}">${isDone ? "已完成" : "完成"}</span>
+              </label>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openItem(id) {
+      const item = findItem(id);
+      if (!item) return;
+      state.activeItemId = item.id;
+      state.openSections[item.sectionId] = true;
+      saveState();
+
+      const dashboardView = document.getElementById("dashboardView");
+      const iframeView = document.getElementById("iframeView");
+      const placeholderView = document.getElementById("placeholderView");
+      const topBar = document.getElementById("viewerTopBar");
+      const frame = document.getElementById("contentFrame");
+      const newTabLink = document.getElementById("openNewTabLink");
+      const toggleBtn = document.getElementById("toggleCompleteBtn");
+
+      document.getElementById("mobileCurrentTitle").textContent = item.title;
+
+      if (item.type === "dashboard") {
+        dashboardView.classList.remove("hidden");
+        iframeView.classList.add("hidden");
+        placeholderView.classList.add("hidden");
+        topBar.classList.add("hidden");
+        topBar.classList.remove("flex");
+        frame.src = "about:blank";
+        renderDashboardCards();
+        updateCountdown();
+      } else if (item.type === "placeholder" || !item.url) {
+        dashboardView.classList.add("hidden");
+        iframeView.classList.add("hidden");
+        placeholderView.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        topBar.classList.add("flex");
+        document.getElementById("viewerTitle").textContent = item.title;
+        document.getElementById("placeholderTitle").textContent = item.title;
+        document.getElementById("placeholderDesc").textContent = item.note || "這個單元目前尚未加入檔案連結，請稍後回來查看最新溫習內容。";
+        newTabLink.classList.add("hidden");
+        toggleBtn.classList.add("hidden");
+      } else {
+        dashboardView.classList.add("hidden");
+        placeholderView.classList.add("hidden");
+        iframeView.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        topBar.classList.add("flex");
+        document.getElementById("viewerTitle").textContent = item.title;
+        toggleBtn.classList.remove("hidden");
+
+        let targetSrc = item.url;
+        if (item.type === "youtube") {
+          targetSrc = `https://www.youtube.com/embed/${encodeURIComponent(item.url)}?rel=0`;
+          newTabLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(item.url)}`;
+        } else {
+          newTabLink.href = item.url;
+        }
+        newTabLink.classList.remove("hidden");
+        frame.src = targetSrc;
+        updateViewerCompleteBtn(item.id);
+      }
+
+      closeMobileSidebar();
+      renderSidebar();
+    }
+
+    function updateViewerCompleteBtn(id) {
+      const btn = document.getElementById("toggleCompleteBtn");
+      const isDone = Boolean(state.completed[id]);
+      btn.textContent = isDone ? "已完成 ✓" : "標記已完成";
+      btn.className = isDone
+        ? "px-2.5 py-1 text-xs font-semibold rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition"
+        : "px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition";
+    }
+
+    function openMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("-translate-x-full");
+      document.getElementById("sidebarOverlay").classList.remove("hidden");
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.add("-translate-x-full");
+      document.getElementById("sidebarOverlay").classList.add("hidden");
+    }
+
+    function collapseDesktopSidebar() {
+      desktopCollapsed = true;
+      const sb = document.getElementById("sidebar");
+      sb.classList.add("md:hidden");
+      document.getElementById("expandSidebarBtn").classList.remove("hidden");
+    }
+
+    function expandDesktopSidebar() {
+      desktopCollapsed = false;
+      const sb = document.getElementById("sidebar");
+      sb.classList.remove("md:hidden");
+      document.getElementById("expandSidebarBtn").classList.add("hidden");
+    }
+
+    // 事件綁定
+    document.getElementById("sidebarNav").addEventListener("click", e => {
+      const secBtn = e.target.closest("[data-section-toggle]");
+      if (secBtn) {
+        const secId = secBtn.dataset.sectionToggle;
+        state.openSections[secId] = !state.openSections[secId];
+        saveState();
+        renderSidebar();
+        return;
+      }
+      const itemBtn = e.target.closest("[data-item-id]");
+      if (itemBtn) {
+        openItem(itemBtn.dataset.itemId);
+      }
+    });
+
+    document.getElementById("dashboardCards").addEventListener("click", e => {
+      const openBtn = e.target.closest("[data-open-item]");
+      if (openBtn) {
+        openItem(openBtn.dataset.openItem);
+      }
+    });
+
+    document.getElementById("dashboardCards").addEventListener("change", e => {
+      if (!e.target.matches("[data-complete-check]")) return;
+      const id = e.target.dataset.completeCheck;
+      state.completed[id] = e.target.checked;
+      saveState();
+      renderDashboardCards();
+      renderSidebar();
+    });
+
+    document.getElementById("toggleCompleteBtn").addEventListener("click", () => {
+      const id = state.activeItemId;
+      state.completed[id] = !state.completed[id];
+      saveState();
+      updateViewerCompleteBtn(id);
+      renderSidebar();
+    });
+
+    document.getElementById("backToDashboardBtn").addEventListener("click", () => openItem("dash-home"));
+    document.getElementById("placeholderBackBtn").addEventListener("click", () => openItem("dash-home"));
+
+    document.getElementById("targetDateInput").addEventListener("change", e => {
+      state.targetDate = e.target.value;
+      saveState();
+      updateCountdown();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state.completed = {};
+      saveState();
+      renderDashboardCards();
+      renderSidebar();
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", openMobileSidebar);
+    document.getElementById("sidebarOverlay").addEventListener("click", closeMobileSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", () => {
+      if (window.innerWidth < 768) {
+        closeMobileSidebar();
+      } else {
+        collapseDesktopSidebar();
+      }
+    });
+    document.getElementById("expandSidebarBtn").addEventListener("click", expandDesktopSidebar);
+
+    // 每日隨機顯示一句鼓勵語
+    const dayIndex = new Date().getDate() % ENCOURAGEMENTS.length;
+    document.getElementById("encouragementText").textContent = ENCOURAGEMENTS[dayIndex];
+
+    // 初始化
+    openItem(state.activeItemId || "home-page");
+  </script>
+</body>
+</html>
