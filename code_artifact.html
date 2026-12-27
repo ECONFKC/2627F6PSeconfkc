@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日溫習任務｜單元一：國民收入與國內生產總值</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- 浮動提示訊息 -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- 頂部橫幅 -->
+  <header class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-800 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="stageBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-100">宏觀經濟階段</span>
+            <span id="courseProgressBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">課程進度 1 / 13</span>
+          </div>
+          <h1 id="unitTitle" class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">單元一：國民收入與國內生產總值</h1>
+          <p id="encouragementText" class="text-sm sm:text-base text-indigo-100/95 max-w-2xl leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button
+            id="copyStudentBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white text-indigo-950 text-xs sm:text-sm font-bold shadow-sm hover:bg-indigo-50 transition"
+          >
+            一鍵複製學生版
+          </button>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white/10 text-white border border-white/25 text-xs sm:text-sm font-medium hover:bg-white/20 transition"
+          >
+            重設本頁進度
+          </button>
+        </div>
+      </div>
+
+      <!-- 整體進度條卡片 -->
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div>
+            <span class="text-xs font-semibold text-indigo-200">今日任務完成度</span>
+            <p id="overallSummary" class="text-sm font-bold text-white mt-0.5">已完成 0 / 0 項</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-indigo-100">
+            <span>畫圖自檢：<strong id="statDrawing" class="text-white">0/4</strong></span>
+            <span>提示卡：<strong id="statCards" class="text-white">0/4</strong></span>
+            <span>選擇題：<strong id="statMcq" class="text-white">0/5</strong></span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-indigo-950/60 rounded-full overflow-hidden">
+          <div id="overallBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 單元切換列（日後新增單元 2、3…會自動出現） -->
+      <div id="unitSwitcher" class="hidden flex-wrap gap-2 pt-1"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-8">
+    <!-- 一、每日 5 分鐘畫圖練習 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">一、每日 5 分鐘畫圖練習</span>
+          <h2 id="drawingTitle" class="text-lg font-bold text-slate-900 mt-1.5"></h2>
+        </div>
+        <span id="drawingProgress" class="text-xs font-semibold text-slate-500">已檢核 0 / 4 項</span>
+      </div>
+      <p id="drawingPrompt" class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-4"></p>
+      <div class="space-y-2.5">
+        <p class="text-xs font-bold text-slate-500">畫圖必標檢核表（完成後逐項打勾）：</p>
+        <div id="drawingChecklist" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 二、高頻關鍵詞提示卡 -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">二、高頻關鍵詞提示卡</span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1.5">點擊卡片翻面，檢查標準評分關鍵字與失分陷阱</h2>
+        </div>
+        <span id="cardsProgress" class="text-xs font-semibold text-slate-500">已掌握 0 / 4 張</span>
+      </div>
+      <div id="flashcardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 三、卷一程度選擇題操練 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">三、卷一程度選擇題操練</span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1.5">共 5 題｜支援即批即改與簡明解析</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="mcqScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">得分：尚未批改</span>
+          <button
+            id="gradeAllBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition"
+          >
+            全部批改
+          </button>
+        </div>
+      </div>
+      <div id="mcqList" class="space-y-5"></div>
+    </section>
+
+    <!-- 四、卷二甲部短題 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">四、卷二甲部短題</span>
+          <h2 id="shortQHeading" class="text-lg font-bold text-slate-900 mt-1.5"></h2>
+        </div>
+        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">
+          <input id="shortQDoneCheck" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-semibold text-slate-700">已完成此題</span>
+        </label>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm leading-relaxed">
+        <p id="shortQScenario" class="text-slate-700"></p>
+        <p id="shortQQuestion" class="font-bold text-slate-900"></p>
+      </div>
+
+      <button
+        id="toggleMarkingBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-semibold hover:bg-indigo-100 transition"
+      >
+        <span>展開參考答案與評分重點</span>
+        <span id="markingArrow">▼</span>
+      </button>
+
+      <div id="markingPanel" class="hidden space-y-4 pt-1">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-emerald-900">參考答案與逐分關鍵點</h3>
+          <ol id="shortQPoints" class="space-y-2 text-sm text-slate-800 list-decimal pl-5 leading-relaxed"></ol>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-1.5">
+          <h3 class="text-sm font-bold text-amber-900">考官失分提示（四級升五級關鍵）</h3>
+          <ul id="shortQTraps" class="space-y-1.5 text-sm text-amber-950/90 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五、必考題型作答框架 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full">五、必考題型作答框架</span>
+          <h2 id="frameworkTitle" class="text-lg font-bold text-slate-900 mt-1.5"></h2>
+        </div>
+        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">
+          <input id="frameworkDoneCheck" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-semibold text-slate-700">已熟記框架</span>
+        </label>
+      </div>
+      <div id="frameworkSteps" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-center text-xs text-slate-400">
+    完成後可按頂部「一鍵複製學生版」分享給同學；所有進度會自動保存在你的裝置瀏覽器內。
+  </footer>
+
+  <script>
+    /* =================================================================
+       【老師專用資料區】日後只要在下面 UNITS 陣列加多一組單元資料，
+       網頁頂部就會自動出現「單元切換按鈕」，不用另開新檔！
+       ================================================================= */
+    const UNITS = [
+      {
+        id: "macro-u1",
+        step: "1 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元一：國民收入與國內生產總值",
+        encouragement: "備戰文憑試唔使一口氣追晒全部課題，最緊要每日穩穩陣陣食透一個單元。今日由宏觀第一站開始，將基本概念同常見陷阱一次過清零，你就已經贏咗一大步！",
+        drawing: {
+          title: "封閉經濟且包含政府的國民收入循環流程圖",
+          prompt: "請繪畫一幅封閉經濟且包含政府的國民收入循環流程圖（經濟只有住戶、廠商與政府，沒有對外貿易），並清楚顯示實體流量、貨幣流量、漏出項目及注入項目。",
+          checklist: [
+            "主體與市場方框：清楚標出「住戶」、「廠商」、「政府」，以及「產品市場」與「生產要素市場」兩個環節。",
+            "兩條流向箭咀方向正確：實線標示「貨幣流量」（消費開支、要素收入）；虛線標示「實體流量」（生產要素服務、最終物品及服務），兩者方向相反。",
+            "漏出與注入位置準確：標明「儲蓄」與「稅項」為漏出項目；「投資」與「政府消費開支」為注入項目。",
+            "恆等式重點標註：在圖旁空白處清楚列出消費支出 C、投資支出 I、政府消費支出 G 及總產出 Y 的對應關係。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "fc1",
+            front: "國內生產總值（以常住生產單位計算）",
+            keywords: "特定時期內（通常為一年）、在經濟體地理境內、所有常住生產單位、所生產的最終物品及服務的市場價值總和。",
+            trap: "忘記寫明「最終」或誤以為「由本國居民在世界各地生產」——那其實是國民總收入的計算基礎。"
+          },
+          {
+            id: "fc2",
+            front: "雙重計算與中間物品",
+            keywords: "只計算最終物品或各生產階段的附加價值總和；排除轉售用的中間物品，避免重複計算同一價值。",
+            trap: "以為「同一件貨只要有人買過就全部計入」，忽略麵粉賣給餅店做麵包時屬中間物品，不可與麵包售價相加。"
+          },
+          {
+            id: "fc3",
+            front: "資本投資與金融投資",
+            keywords: "投資支出只包括實體資本投資（購置新機器、興建新廠房、商業存貨淨變動），不包括股票、債券或二手物業的轉讓價值。",
+            trap: "誤將二手樓價或股票成交額計入投資支出；其實只有該宗交易產生的當期經紀佣金與法律服務費才可計入。"
+          },
+          {
+            id: "fc4",
+            front: "本地旅客消費與轉移支付",
+            keywords: "外籍旅客在本地的消費屬服務出口（計入淨出口），而非私人消費支出；綜援、長者津貼及救濟金屬轉移支付，不計入政府消費支出。",
+            trap: "看到「政府派錢」就歸入政府消費支出，或看到「有人在餐廳食飯」就全部當成私人消費支出，忽略消費者居民身分。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "q1",
+            stem: "下列哪一項交易會直接增加本年度香港的本地生產總值？",
+            options: [
+              "市民透過網上銀行向好友轉帳 5,000 元生日禮金",
+              "地產代理成功促成一宗價值 800 萬元的二手住宅買賣，並收取 8 萬元佣金",
+              "本地家長為子女購買一部由日本前年製造的二手鋼琴",
+              "政府向合資格長者發放額外一個月的長者生活津貼"
+            ],
+            answer: 1,
+            explanation: "轉帳禮金（A）與長者津貼（D）屬轉移支付，沒有當期生產；二手鋼琴（C）非當期生產；二手樓價本身不計入，但當期地產代理提供的中介服務佣金 8 萬元必須計入。"
+          },
+          {
+            id: "q2",
+            stem: "某咖啡店在 2026 年初購入價值 10 萬元的未賣出咖啡豆作為存貨，年底盤點時該批咖啡豆價值 6 萬元。假設全年其他項目不變，單就該批咖啡豆存貨變動而言，對 2026 年支出面本地生產總值的影響是：",
+            options: [
+              "增加 10 萬元",
+              "增加 6 萬元",
+              "減少 4 萬元",
+              "沒有影響，因為咖啡豆屬於中間物品"
+            ],
+            answer: 2,
+            explanation: "存貨投資變動 = 年終存貨價值減年初存貨價值 = 6 萬元減 10 萬元 = 減少 4 萬元。當年未使用的存貨變動須計入投資支出。"
+          },
+          {
+            id: "q3",
+            stem: "一名來自新加坡的遊客在尖沙咀某餐廳消費 1,200 元，而一名香港居民則在東京某酒店支付 3,000 港元住宿費。在支出面計算本地生產總值時，下列哪項分類正確？",
+            options: [
+              "1,200 元計入私人消費支出；3,000 元計入進口",
+              "1,200 元計入服務出口；3,000 元同時計入私人消費支出及服務進口",
+              "1,200 元計入服務出口；3,000 元只從淨出口中扣除，不影響私人消費支出",
+              "兩筆消費皆不計入香港的本地生產總值"
+            ],
+            answer: 1,
+            explanation: "遊客在港消費屬服務出口；港人在海外酒店消費已計入私人消費支出，為免高估本地產出，計算淨出口時必須同時計入服務進口予以抵銷，淨影響為零。"
+          },
+          {
+            id: "q4",
+            stem: "假設某經濟體的國內生產總值為 5,000 億元，本國居民在海外賺取的要素收入為 600 億元，外國居民在本地賺取的要素收入為 950 億元。該經濟體的國民總收入是多少？",
+            options: [
+              "3,450 億元",
+              "4,650 億元",
+              "5,350 億元",
+              "6,550 億元"
+            ],
+            answer: 1,
+            explanation: "國民總收入 = 國內生產總值 + 海外要素收入淨值 = 5,000 + (600 − 950) = 4,650 億元。"
+          },
+          {
+            id: "q5",
+            stem: "某麵粉廠以 40 萬元將麵粉賣給麵包店，麵包店製成麵包後以 95 萬元售予消費者；同時，該麵包店額外保留價值 5 萬元的新烘焙原料於年終仍未動用。就上述活動，透過附加價值法計算所創造的本地生產總值是：",
+            options: [
+              "95 萬元",
+              "100 萬元",
+              "135 萬元",
+              "140 萬元"
+            ],
+            answer: 1,
+            explanation: "總附加價值 = 麵粉廠附加價值 40 萬元 + 麵包店附加價值 [(95 + 5) − 40] 萬元 = 40 + 60 = 100 萬元（年終剩餘新原料屬存貨增加，須計入最終產出）。"
+          }
+        ],
+        shortQuestion: {
+          heading: "裝修工程與海外顧問酬金（4 分）",
+          scenario: "本年度，香港一家本地裝修公司在旺角完成一宗住宅翻新工程，收費 30 萬港元，當中包含向內地訂購價值 8 萬港元的木地板；同年，該公司邀請一名居於台灣、僅來港停留五天的設計師擔任顧問，並向其支付 2 萬港元酬金。",
+          question: "解釋上述兩項活動（使用內地木地板及支付台灣設計師酬金）會分別如何影響香港本年度的本地生產總值及國民總收入。（4 分）",
+          points: [
+            "裝修工程向客戶收取 30 萬港元屬當期本地服務產出，計入本地生產總值；但價值 8 萬港元的內地木地板屬進口中間物品，計算本地生產總值時必須從中扣除（或只計算本地附加價值），因此裝修工程為香港本地生產總值淨增加 22 萬港元。[1]",
+            "該名台灣設計師並非香港常住居民，但在香港境內提供五天顧問服務，所創造的 2 萬港元服務價值計入香港本年度的本地生產總值。[1]",
+            "然而，支付給該名非本地居民設計師的 2 萬港元酬金屬於對外要素收益流出（海外要素收入淨值減少 2 萬港元）。[1]",
+            "因此，計算香港國民總收入時須把該 2 萬港元從本地生產總值中扣除，該筆顧問酬金對香港國民總收入的淨影響為零。[1]"
+          ],
+          traps: [
+            "不少考生誤以為「只要人不在香港長住，他的產值就不計入本地生產總值」，忽略了本地生產總值看「地理境內」，國民總收入才看「居民身分」。",
+            "扣分重災區：誤寫「2 萬港元會令國民總收入減少 2 萬港元」——正確說法是「相比本地生產總值少 2 萬港元；就單一顧問服務而言，對國民總收入的淨影響為零（+2 萬減 2 萬）」。"
+          ]
+        },
+        framework: {
+          title: "「判斷某項目是否計入本地生產總值／國民總收入」作答框架",
+          steps: [
+            {
+              step: "步驟 1｜先判時間與產出性",
+              body: "假設其他條件不變，先檢查該項目是否屬於當期生產的物品或服務。若為二手轉售、股票債券買賣或政府轉移支付，立即排除價值本體。"
+            },
+            {
+              step: "步驟 2｜再判最終或中間屬性",
+              body: "運用連接詞「由於該項目屬於……，因此……」，確認是否為最終物品、當期經紀佣金或存貨淨變動，避免雙重計算。"
+            },
+            {
+              step: "步驟 3｜三判境內與居民歸屬",
+              body: "本地生產總值看「境內」（含遊客消費與短期外來人員服務，扣除進口成分）；國民總收入看「居民」（加上本地居民海外收入，減去外來居民本地收入）。"
+            },
+            {
+              step: "步驟 4｜必寫假設與結論句",
+              body: "結尾務必落實結論：「故此，本地生產總值將增加／減少／不變，而國民總收入則……」，並清楚標明貨幣單位與年份。"
+            }
+          ]
+        }
+      }
+    ];
+
+    const STORAGE_KEY = "dse_econ_daily_task_v1";
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    function loadState() {
+      const defaults = { activeUnitId: UNITS[0].id, units: {} };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return { ...defaults, ...parsed, units: parsed.units || {} };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    const flippedMap = {};
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function getCurrentUnit() {
+      return UNITS.find(u => u.id === state.activeUnitId) || UNITS[0];
+    }
+
+    function getUnitProgress(unitId) {
+      if (!state.units[unitId]) {
+        state.units[unitId] = {
+          drawingChecks: {},
+          cardsMastered: {},
+          mcqSelected: {},
+          mcqGraded: {},
+          shortQDone: false,
+          frameworkDone: false,
+          markingOpen: false
+        };
+      }
+      return state.units[unitId];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2400);
+    }
+
+    function renderUnitSwitcher() {
+      const switcher = document.getElementById("unitSwitcher");
+      if (UNITS.length <= 1) {
+        switcher.classList.add("hidden");
+        switcher.classList.remove("flex");
+        return;
+      }
+      switcher.classList.remove("hidden");
+      switcher.classList.add("flex");
+      switcher.innerHTML = UNITS.map(u => {
+        const active = u.id === state.activeUnitId;
+        return `
+          <button
+            type="button"
+            data-unit-id="${escapeHtml(u.id)}"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              active
+                ? "bg-white text-indigo-950 shadow-sm"
+                : "bg-white/10 text-indigo-100 hover:bg-white/20"
+            }"
+          >
+            ${escapeHtml(u.step)}｜${escapeHtml(u.title)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateProgressBar() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+
+      const dTotal = unit.drawing.checklist.length;
+      const dDone = unit.drawing.checklist.filter((_, idx) => Boolean(prog.drawingChecks[idx])).length;
+
+      const cTotal = unit.flashcards.length;
+      const cDone = unit.flashcards.filter(fc => Boolean(prog.cardsMastered[fc.id])).length;
+
+      const qTotal = unit.mcqs.length;
+      const qDone = unit.mcqs.filter(q => prog.mcqGraded[q.id]).length;
+      const qCorrect = unit.mcqs.filter(q => prog.mcqGraded[q.id] && prog.mcqSelected[q.id] === q.answer).length;
+
+      const totalItems = dTotal + cTotal + qTotal + 2;
+      const doneItems = dDone + cDone + qDone + (prog.shortQDone ? 1 : 0) + (prog.frameworkDone ? 1 : 0);
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      document.getElementById("statDrawing").textContent = `${dDone}/${dTotal}`;
+      document.getElementById("statCards").textContent = `${cDone}/${cTotal}`;
+      document.getElementById("statMcq").textContent = `${qDone}/${qTotal}`;
+      document.getElementById("drawingProgress").textContent = `已檢核 ${dDone} / ${dTotal} 項`;
+      document.getElementById("cardsProgress").textContent = `已掌握 ${cDone} / ${cTotal} 張`;
+      document.getElementById("overallSummary").textContent = `已完成 ${doneItems} / ${totalItems} 項（${pct}%）`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+
+      const scoreBadge = document.getElementById("mcqScoreBadge");
+      if (qDone === 0) {
+        scoreBadge.textContent = "得分：尚未批改";
+        scoreBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
+      } else {
+        scoreBadge.textContent = `得分：${qCorrect} / ${qTotal}`;
+        scoreBadge.className = qCorrect === qTotal
+          ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+          : "px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800";
+      }
+    }
+
+    function renderDrawing() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("drawingTitle").textContent = unit.drawing.title;
+      document.getElementById("drawingPrompt").textContent = unit.drawing.prompt;
+      document.getElementById("drawingChecklist").innerHTML = unit.drawing.checklist.map((text, idx) => {
+        const checked = Boolean(prog.drawingChecks[idx]);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+            checked ? "border-emerald-200 bg-emerald-50/50" : "border-slate-200 hover:bg-slate-50"
+          }">
+            <input
+              type="checkbox"
+              data-drawing-idx="${idx}"
+              class="mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0"
+              ${checked ? "checked" : ""}
+            />
+            <span class="text-sm leading-snug ${checked ? "line-through text-slate-400" : "text-slate-700"}">${escapeHtml(text)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function renderFlashcards() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("flashcardsGrid").innerHTML = unit.flashcards.map(card => {
+        const isFlipped = Boolean(flippedMap[card.id]);
+        const isMastered = Boolean(prog.cardsMastered[card.id]);
+        return `
+          <div class="flex flex-col gap-2">
+            <div class="perspective-1000 h-48 cursor-pointer flip-card ${isFlipped ? "flipped" : ""}" data-card-id="${escapeHtml(card.id)}">
+              <div class="flip-inner relative w-full h-full">
+                <!-- 正面 -->
+                <div class="flip-face absolute inset-0 bg-white rounded-2xl border ${
+                  isMastered ? "border-amber-300 bg-amber-50/20" : "border-slate-200"
+                } p-5 shadow-sm flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">提示卡</span>
+                    <span>點擊翻面</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 text-center leading-snug px-2">${escapeHtml(card.front)}</h3>
+                  <p class="text-center text-xs text-indigo-600 font-medium">查看評分關鍵字與失分陷阱 →</p>
+                </div>
+                <!-- 背面 -->
+                <div class="flip-face flip-back absolute inset-0 bg-indigo-950 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between overflow-y-auto">
+                  <div class="space-y-2.5">
+                    <div>
+                      <p class="text-[11px] font-bold text-emerald-300 mb-0.5">標準評分關鍵字</p>
+                      <p class="text-xs sm:text-sm leading-snug text-white">${escapeHtml(card.keywords)}</p>
+                    </div>
+                    <div class="border-t border-indigo-800/80 pt-2">
+                      <p class="text-[11px] font-bold text-amber-300 mb-0.5">最常見失分陷阱</p>
+                      <p class="text-xs leading-snug text-indigo-100">${escapeHtml(card.trap)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-master-card="${escapeHtml(card.id)}"
+              class="py-1.5 px-3 text-xs font-semibold rounded-xl border transition ${
+                isMastered
+                  ? "bg-amber-100 border-amber-300 text-amber-900"
+                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100"
+              }"
+            >
+              ${isMastered ? "已掌握此卡 ✓" : "標記為已掌握"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMcqs() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("mcqList").innerHTML = unit.mcqs.map((q, qIdx) => {
+        const selected = prog.mcqSelected[q.id];
+        const graded = Boolean(prog.mcqGraded[q.id]);
+        const isCorrect = graded && selected === q.answer;
+        return `
+          <article class="rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 bg-slate-50/40">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-bold text-slate-900 leading-relaxed">第 ${qIdx + 1} 題：${escapeHtml(q.stem)}</p>
+              ${graded ? `
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                }">${isCorrect ? "答對 ✓" : "答錯 ✕"}</span>
+              ` : ""}
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              ${q.options.map((opt, optIdx) => {
+                const isSelected = selected === optIdx;
+                let cls = "border-slate-200 bg-white hover:border-indigo-300 text-slate-700";
+                if (graded) {
+                  if (optIdx === q.answer) {
+                    cls = "border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold";
+                  } else if (isSelected && optIdx !== q.answer) {
+                    cls = "border-rose-400 bg-rose-50 text-rose-900";
+                  } else {
+                    cls = "border-slate-200 bg-white text-slate-500";
+                  }
+                } else if (isSelected) {
+                  cls = "border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold";
+                }
+                return `
+                  <button
+                    type="button"
+                    data-mcq-id="${escapeHtml(q.id)}"
+                    data-opt-idx="${optIdx}"
+                    class="w-full text-left flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}"
+                  >
+                    <span class="font-bold shrink-0">${OPTION_LETTERS[optIdx]}.</span>
+                    <span class="leading-snug">${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                data-grade-mcq="${escapeHtml(q.id)}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50 transition"
+              >
+                ${graded ? "已批改" : "批改此題"}
+              </button>
+            </div>
+
+            ${graded ? `
+              <div class="rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed border ${
+                isCorrect ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"
+              }">
+                <strong class="font-bold">正確答案：${OPTION_LETTERS[q.answer]}。</strong>
+                ${escapeHtml(q.explanation)}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderShortAndFramework() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+
+      document.getElementById("shortQHeading").textContent = unit.shortQuestion.heading;
+      document.getElementById("shortQScenario").textContent = unit.shortQuestion.scenario;
+      document.getElementById("shortQQuestion").textContent = `問題：${unit.shortQuestion.question}`;
+      document.getElementById("shortQDoneCheck").checked = Boolean(prog.shortQDone);
+
+      document.getElementById("shortQPoints").innerHTML = unit.shortQuestion.points
+        .map(p => `<li>${escapeHtml(p)}</li>`)
+        .join("");
+      document.getElementById("shortQTraps").innerHTML = unit.shortQuestion.traps
+        .map(t => `<li>${escapeHtml(t)}</li>`)
+        .join("");
+
+      const panel = document.getElementById("markingPanel");
+      const arrow = document.getElementById("markingArrow");
+      const btnText = document.querySelector("#toggleMarkingBtn span");
+      panel.classList.toggle("hidden", !prog.markingOpen);
+      arrow.textContent = prog.markingOpen ? "▲" : "▼";
+      btnText.textContent = prog.markingOpen ? "收起參考答案與評分重點" : "展開參考答案與評分重點";
+
+      document.getElementById("frameworkTitle").textContent = unit.framework.title;
+      document.getElementById("frameworkDoneCheck").checked = Boolean(prog.frameworkDone);
+      document.getElementById("frameworkSteps").innerHTML = unit.framework.steps
+        .map(s => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-violet-900">${escapeHtml(s.step)}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(s.body)}</p>
+          </div>
+        `).join("");
+    }
+
+    function renderAll() {
+      const unit = getCurrentUnit();
+      document.getElementById("stageBadge").textContent = unit.stage;
+      document.getElementById("courseProgressBadge").textContent = `課程進度 ${unit.step}`;
+      document.getElementById("unitTitle").textContent = unit.title;
+      document.getElementById("encouragementText").textContent = unit.encouragement;
+
+      renderUnitSwitcher();
+      renderDrawing();
+      renderFlashcards();
+      renderMcqs();
+      renderShortAndFramework();
+      updateProgressBar();
+    }
+
+    function buildStudentCopyText() {
+      const unit = getCurrentUnit();
+      const lines = [
+        `【DSE 經濟每日溫習任務｜進度 ${unit.step}】`,
+        `階段：${unit.stage}`,
+        unit.title,
+        "",
+        "給同學的一句話：",
+        unit.encouragement,
+        "",
+        "今日任務清單：",
+        "[ ] 完成 5 分鐘畫圖練習",
+        "[ ] 溫習 4 張高頻關鍵詞提示卡",
+        "[ ] 完成 5 題卷一程度選擇題",
+        "[ ] 完成 1 題卷二甲部短題",
+        "",
+        "━━━━━━━━━━━━━━",
+        "一、每日 5 分鐘畫圖練習",
+        "━━━━━━━━━━━━━━",
+        `題目：${unit.drawing.prompt}`,
+        "自檢 4 點：",
+        ...unit.drawing.checklist.map(c => `[ ] ${c}`),
+        "",
+        "━━━━━━━━━━━━━━",
+        "二、高頻關鍵詞提示卡",
+        "━━━━━━━━━━━━━━",
+        ...unit.flashcards.map((f, i) => `${i + 1}. ${f.front}：${f.keywords}`),
+        "",
+        "━━━━━━━━━━━━━━",
+        "三、卷一程度選擇題（5 題）",
+        "━━━━━━━━━━━━━━",
+        ...unit.mcqs.flatMap((q, i) => [
+          `${i + 1}. ${q.stem}`,
+          ...q.options.map((opt, oi) => `${OPTION_LETTERS[oi]}. ${opt}`),
+          ""
+        ]),
+        "━━━━━━━━━━━━━━",
+        "四、卷二甲部短題",
+        "━━━━━━━━━━━━━━",
+        unit.shortQuestion.scenario,
+        `問題：${unit.shortQuestion.question}`
+      ];
+      return lines.join("\n");
+    }
+
+    // 事件綁定
+    document.getElementById("unitSwitcher").addEventListener("click", e => {
+      const btn = e.target.closest("[data-unit-id]");
+      if (!btn) return;
+      state.activeUnitId = btn.dataset.unitId;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("drawingChecklist").addEventListener("change", e => {
+      if (!e.target.matches("[data-drawing-idx]")) return;
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.drawingChecks[e.target.dataset.drawingIdx] = e.target.checked;
+      saveState();
+      renderDrawing();
+      updateProgressBar();
+    });
+
+    document.getElementById("flashcardsGrid").addEventListener("click", e => {
+      const masterBtn = e.target.closest("[data-master-card]");
+      if (masterBtn) {
+        const id = masterBtn.dataset.masterCard;
+        const prog = getUnitProgress(getCurrentUnit().id);
+        prog.cardsMastered[id] = !prog.cardsMastered[id];
+        saveState();
+        renderFlashcards();
+        updateProgressBar();
+        return;
+      }
+      const card = e.target.closest(".flip-card");
+      if (card) {
+        const id = card.dataset.cardId;
+        flippedMap[id] = !flippedMap[id];
+        card.classList.toggle("flipped", flippedMap[id]);
+      }
+    });
+
+    document.getElementById("mcqList").addEventListener("click", e => {
+      const optBtn = e.target.closest("[data-mcq-id]");
+      if (optBtn) {
+        const qId = optBtn.dataset.mcqId;
+        const optIdx = Number(optBtn.dataset.optIdx);
+        const prog = getUnitProgress(getCurrentUnit().id);
+        prog.mcqSelected[qId] = optIdx;
+        prog.mcqGraded[qId] = false;
+        saveState();
+        renderMcqs();
+        updateProgressBar();
+        return;
+      }
+      const gradeBtn = e.target.closest("[data-grade-mcq]");
+      if (gradeBtn) {
+        const qId = gradeBtn.dataset.gradeMcq;
+        const prog = getUnitProgress(getCurrentUnit().id);
+        if (typeof prog.mcqSelected[qId] !== "number") {
+          showToast("請先選擇一個答案（A–D）");
+          return;
+        }
+        prog.mcqGraded[qId] = true;
+        saveState();
+        renderMcqs();
+        updateProgressBar();
+      }
+    });
+
+    document.getElementById("gradeAllBtn").addEventListener("click", () => {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      let gradedCount = 0;
+      unit.mcqs.forEach(q => {
+        if (typeof prog.mcqSelected[q.id] === "number") {
+          prog.mcqGraded[q.id] = true;
+          gradedCount += 1;
+        }
+      });
+      if (gradedCount === 0) {
+        showToast("請先作答最少一題選擇題");
+        return;
+      }
+      saveState();
+      renderMcqs();
+      updateProgressBar();
+      showToast(`已批改 ${gradedCount} 題選擇題`);
+    });
+
+    document.getElementById("toggleMarkingBtn").addEventListener("click", () => {
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.markingOpen = !prog.markingOpen;
+      saveState();
+      renderShortAndFramework();
+    });
+
+    document.getElementById("shortQDoneCheck").addEventListener("change", e => {
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.shortQDone = e.target.checked;
+      saveState();
+      updateProgressBar();
+    });
+
+    document.getElementById("frameworkDoneCheck").addEventListener("change", e => {
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.frameworkDone = e.target.checked;
+      saveState();
+      updateProgressBar();
+    });
+
+    document.getElementById("copyStudentBtn").addEventListener("click", async () => {
+      const text = buildStudentCopyText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製學生版純文字，可直接貼上發放");
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已複製學生版純文字，可直接貼上發放");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const unitId = getCurrentUnit().id;
+      delete state.units[unitId];
+      saveState();
+      renderAll();
+      showToast("已重設本單元進度");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
