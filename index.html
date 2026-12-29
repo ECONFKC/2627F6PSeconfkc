@@ -166,18 +166,8 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500">宏觀經濟進度</p>
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-  <p class="text-xs font-medium text-slate-500">微觀經濟進度</p>
-  <div class="flex items-end justify-between mt-2">
-    <span id="dashMicroCount" class="text-3xl font-bold text-sky-600">0 / 0</span>
-    <span class="text-xs text-slate-500">已上線課題</span>
-  </div>
-  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
-    <div id="dashMicroBar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-  </div>
-</div>
               <div class="flex items-end justify-between mt-2">
                 <span id="dashMacroCount" class="text-3xl font-bold text-emerald-600">0 / 0</span>
                 <span class="text-xs text-slate-500">已上線課題</span>
@@ -185,11 +175,18 @@
               <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
                 <div id="dashMacroBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
-const microItems = trackable.filter(i => i.sectionId === "micro");
-const microDone = microItems.filter(i => state.completed[i.id]).length;
-const microPct = microItems.length > 0 ? Math.round((microDone / microItems.length) * 100) : 0;
-document.getElementById("dashMicroCount").textContent = `${microDone} / ${microItems.length}`;
-document.getElementById("dashMicroBar").style.width = `${microPct}%`;
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">微觀經濟進度</p>
+              <div class="flex items-end justify-between mt-2">
+                <span id="dashMicroCount" class="text-3xl font-bold text-sky-600">0 / 0</span>
+                <span class="text-xs text-slate-500">已上線課題</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div id="dashMicroBar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500">自訂考試日期</p>
               <p class="text-xs text-slate-400 mt-1">設定後自動儲存在你的裝置</p>
