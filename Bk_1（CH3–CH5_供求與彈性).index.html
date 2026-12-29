@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>DSE 經濟科 Day 2（CH3–CH5 供求與彈性）互動特訓營</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Modern Ocean Blue & Emerald Teal Dual-Tone Palette */
+      --background: #f4f9fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #e6f2f6;
+      --surface-container-high: #d2e8ef;
+
+      /* Text */
+      --on-surface: #0f2532;
+      --on-surface-variant: #3f5c6b;
+
+      /* Borders */
+      --outline: #5d8294;
+      --outline-variant: #cde0e8;
+
+      /* Primary (Deep Ocean Blue) & Tertiary (Emerald Teal) */
+      --primary: #0b4f6c;
+      --primary-hover: #083c52;
+      --on-primary: #ffffff;
+      --primary-container: #dff0f7;
+      --on-primary-container: #07384d;
+
+      --secondary: #065f46;
+      --tertiary: #0f766e;
+      --tertiary-bright: #10b981;
+      --tertiary-container: #d9f4ee;
+      --on-tertiary-container: #064e47;
+
+      /* Semantic */
+      --positive: #0f766e;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --error: #be123c;
+      --error-container: #ffe4e6;
+      --on-error: #ffffff;
+      --focus: #0b4f6c;
+
+      /* Data & SVG Diagram Series */
+      --data-1: #0b4f6c;
+      --data-2: #0f766e;
+      --data-3: #d97706;
+      --data-4: #be123c;
+      --data-context: #9ab3bf;
+      --gain-fill: rgba(15, 118, 110, 0.22);
+      --loss-fill: rgba(190, 18, 60, 0.18);
+      --base-fill: rgba(11, 79, 108, 0.08);
+      --accent-gold: #f59e0b;
+      --accent-sky: #0284c7;
+      --glass-bg: rgba(255, 255, 255, 0.16);
+      --glass-bg-hover: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-border-strong: rgba(255, 255, 255, 0.55);
+      --on-primary-muted: rgba(255, 255, 255, 0.92);
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type Scale (Narrative with structured labs) */
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.975rem, 0.94rem + 0.15vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(15, 37, 50, 0.05), 0 10px 24px rgba(11, 79, 108, 0.07);
+      --hero-gradient: linear-gradient(135deg, var(--primary) 0%, var(--tertiary) 100%);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header & Prominent Name Input */
+    .hero-banner {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1px solid var(--glass-border);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-primary);
+    }
+
+    .hero-lede {
+      margin: var(--space-sm) 0 0;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-muted);
+      max-width: 65ch;
+      font-weight: 400;
+    }
+
+    /* Name Input Panel right at the top */
+    .student-gate-card {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 6px solid var(--tertiary-bright);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .name-input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 3px var(--tertiary-container);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-teal {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-teal:hover { background: var(--secondary); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-container); }
+
+    .btn-ghost-light {
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      border-color: var(--glass-border);
+    }
+    .btn-ghost-light:hover { background: var(--glass-bg-hover); }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .hud-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hud-tile-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .hud-tile-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Status Cards (Vitals Treatment) */
+    .status-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-accent="teal"] { border-left-color: var(--tertiary); }
+    .status-card[data-accent="warn"] { border-left-color: var(--warning); }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Diagram Labs */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+
+    .lab-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .lab-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      display: block;
+    }
+
+    .scenario-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .scenario-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .scenario-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .scenario-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .lab-analysis-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+    }
+
+    .lab-analysis-box h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .slider-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--tertiary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .te-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-mini {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .metric-mini .m-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .metric-mini .m-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Official HKEAA Terminology Reference Table */
+    .ref-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 620px;
+    }
+
+    .ref-table th {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .ref-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip-teal {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .chip-warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .chip-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* MC Quiz Section */
+    .quiz-progress-bar-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--hero-gradient);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .mc-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .mc-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+
+    .mc-card.is-correct { border-left-color: var(--tertiary); }
+    .mc-card.is-wrong { border-left-color: var(--error); }
+
+    .mc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .mc-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    .mc-stem {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .mc-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .mc-data-table th, .mc-data-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mc-data-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mc-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .mc-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .mc-opt-btn:disabled { cursor: default; }
+
+    .mc-opt-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      min-width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+
+    .mc-opt-btn.opt-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .mc-opt-btn.opt-correct .mc-opt-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .mc-opt-btn.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .mc-opt-btn.opt-wrong .mc-opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .mc-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .mc-feedback.fb-correct {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .mc-feedback.fb-wrong {
+      background: var(--error-container);
+      border: 1px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .fb-cheer {
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .fb-trap {
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--warning);
+      font-size: 0.94rem;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Paper 2 Structured Essay Section */
+    .essay-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .essay-accordion {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+
+    .essay-acc-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      color: var(--primary);
+      border: none;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .essay-acc-btn:hover { background: var(--surface-container-high); }
+
+    .essay-acc-panel {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+      gap: var(--space-md);
+    }
+
+    .essay-acc-panel.open {
+      display: grid;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .essay-rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .rubric-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .rubric-lv2 {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+    }
+
+    .rubric-lv4 {
+      background: var(--tertiary-container);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .rubric-box h5 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .rubric-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .rubric-box li + li { margin-top: var(--space-xs); }
+
+    .essay-draft-area {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+
+    /* Completion, Badge, Score Card & Leaderboard */
+    .completion-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .badge-showcase {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-showcase.locked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 2px dashed var(--outline);
+    }
+
+    .badge-emblem {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-full);
+      background: var(--glass-bg);
+      border: 3px solid var(--glass-border-strong);
+    }
+
+    .badge-showcase.locked .badge-emblem {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .scorecard-preview {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .scorecard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .giant-copy-btn {
+      width: 100%;
+      min-height: 60px;
+      font-size: 1.15rem;
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      padding: var(--space-md) var(--space-xl);
+      transition: transform var(--dur-micro) var(--ease-out), filter var(--dur-short) var(--ease-out);
+    }
+
+    .giant-copy-btn:hover { filter: brightness(1.06); }
+    .giant-copy-btn:active { transform: scale(0.99); }
+
+    .copy-toast {
+      min-height: 28px;
+      font-weight: 700;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leaderboard-table th {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-size: var(--label-size);
+    }
+
+    .leaderboard-table tr.is-me {
+      background: var(--tertiary-container);
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+    }
+
+    .rank-medal {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .rank-1 { background: var(--accent-gold); color: var(--on-surface); }
+
+    /* Fireworks & Confetti Overlay Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+    #celebration-canvas.active { display: block; }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 768px) {
+      .student-gate-card { grid-template-columns: 1fr; }
+      .mc-options { grid-template-columns: 1fr; }
+      .essay-rubric-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-banner { padding: var(--space-lg); }
+      .hud-grid { grid-template-columns: 1fr; }
+      .name-input-row { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #celebration-canvas { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. HERO & PROMINENT STUDENT NAME INPUT -->
+      <header class="hero-banner">
+        <div class="hero-top-row">
+          <span class="badge-pill">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            DSE 經濟科 Day 2 特訓｜免登入即戰版
+          </span>
+          <span class="badge-pill">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            CH3–CH5 供求均衡、相對價格與彈性分析
+          </span>
+        </div>
+
+        <div>
+          <h1 class="hero-title">供求定律與彈性解碼特訓營</h1>
+          <p class="hero-lede">
+            專為香港中學文憑試（HKDSE）經濟科打造：從「需求量變動 vs 需求變動」、相對價格 <i>P</i><sub>X</sub> / <i>P</i><sub>Y</sub> 選擇效應，到總支出 <i>TE</i> = <i>P</i> × <i>Q</i> 矩形面積法與 15 條考評局陷阱實戰，一站鎖定 Level 4+ 奪星邏輯。
+          </p>
+        </div>
+
+        <section class="student-gate-card" aria-label="學員登記與即時戰況">
+          <div class="input-group">
+            <label class="input-label" for="student-name-input">
+              <i data-lucide="user-check" aria-hidden="true"></i>
+              特訓學員姓名／暱稱（即時寫入成績卡及全班龍虎榜）
+            </label>
+            <div class="name-input-row">
+              <input
+                type="text"
+                id="student-name-input"
+                class="text-input"
+                maxlength="24"
+                placeholder="例如：陳大文 / 5A_Chloe"
+                oninput="handleNameInput(this.value)"
+              >
+              <button type="button" class="btn btn-teal" onclick="confirmStudentName()">
+                <i data-lucide="check-circle" aria-hidden="true"></i>
+                確認登記
+              </button>
+            </div>
+            <span id="name-status-msg" class="hud-tile-label">請輸入你的姓名或班別暱稱，開始作答即自動計時及保存進度。</span>
+          </div>
+
+          <div class="hud-grid">
+            <div class="hud-tile">
+              <span class="hud-tile-label">MC 進度</span>
+              <span class="hud-tile-val" id="hud-progress">0 / 15</span>
+            </div>
+            <div class="hud-tile">
+              <span class="hud-tile-label">即時得分</span>
+              <span class="hud-tile-val" id="hud-score">0 分</span>
+            </div>
+            <div class="hud-tile">
+              <span class="hud-tile-label">特訓用時</span>
+              <span class="hud-tile-val" id="hud-timer">00:00</span>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <!-- 2. INTERACTIVE VISUAL LABS (CH3-CH5) -->
+      <section class="section-block" aria-labelledby="lab-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MODULE 01｜核心圖解實驗室</span>
+            <h2 class="section-title" id="lab-heading">供需比較靜態與總支出矩形面積互動推演</h2>
+            <p class="section-desc">先用互動圖解確立考評局視覺直覺：分辨「沿線移動 vs 整條移動」，再親手驗證彈性如何決定總支出 <i>TE</i> = <i>P</i> × <i>Q</i> 的升降。</p>
+          </div>
+        </div>
+
+        <!-- Lab A: Supply & Demand Comparative Statics -->
+        <article class="status-card lab-wrapper">
+          <div class="lab-inner">
+            <div class="svg-stage">
+              <svg id="sd-svg" viewBox="0 0 480 340" role="img" aria-label="供求均衡與曲線移動互動圖表">
+                <!-- Axes -->
+                <line x1="56" y1="28" x2="56" y2="292" stroke="var(--on-surface)" stroke-width="2.5" />
+                <line x1="56" y1="292" x2="446" y2="292" stroke="var(--on-surface)" stroke-width="2.5" />
+                <text x="20" y="24" fill="var(--on-surface)" font-size="13" font-weight="700">價格 ($)</text>
+                <text x="390" y="320" fill="var(--on-surface)" font-size="13" font-weight="700">數量 (單位)</text>
+                <text x="40" y="308" fill="var(--on-surface)" font-size="13" font-weight="700">0</text>
+
+                <!-- Gridlines -->
+                <line x1="56" y1="160" x2="430" y2="160" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+                <line x1="250" y1="38" x2="250" y2="292" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+
+                <!-- Original Demand D1 and Supply S1 -->
+                <line id="svg-d1" x1="110" y1="55" x2="390" y2="265" stroke="var(--data-context)" stroke-width="2.5" />
+                <text id="lbl-d1" x="395" y="268" fill="var(--on-surface-variant)" font-size="13" font-weight="700">D₁</text>
+
+                <line id="svg-s1" x1="110" y1="265" x2="390" y2="55" stroke="var(--data-context)" stroke-width="2.5" />
+                <text id="lbl-s1" x="395" y="58" fill="var(--on-surface-variant)" font-size="13" font-weight="700">S₁</text>
+
+                <!-- Dynamic Shifted Demand D2 & Supply S2 -->
+                <line id="svg-d2" x1="110" y1="55" x2="390" y2="265" stroke="var(--data-1)" stroke-width="3.2" opacity="0" />
+                <text id="lbl-d2" x="425" y="245" fill="var(--data-1)" font-size="14" font-weight="900" opacity="0">D₂</text>
+
+                <line id="svg-s2" x1="110" y1="265" x2="390" y2="55" stroke="var(--data-2)" stroke-width="3.2" opacity="0" />
+                <text id="lbl-s2" x="425" y="80" fill="var(--data-2)" font-size="14" font-weight="900" opacity="0">S₂</text>
+
+                <!-- Dashed Projection Lines for New Equilibrium -->
+                <line id="proj-p" x1="56" y1="160" x2="250" y2="160" stroke="var(--data-1)" stroke-width="1.8" stroke-dasharray="5 4" />
+                <line id="proj-q" x1="250" y1="160" x2="250" y2="292" stroke="var(--data-1)" stroke-width="1.8" stroke-dasharray="5 4" />
+
+                <!-- Axis Labels -->
+                <text x="30" y="164" fill="var(--on-surface-variant)" font-size="12" font-weight="700">P₁</text>
+                <text x="244" y="312" fill="var(--on-surface-variant)" font-size="12" font-weight="700">Q₁</text>
+                <text id="lbl-p2" x="28" y="164" fill="var(--data-1)" font-size="13" font-weight="900" opacity="0">P₂</text>
+                <text id="lbl-q2" x="244" y="312" fill="var(--data-1)" font-size="13" font-weight="900" opacity="0">Q₂</text>
+
+                <!-- Equilibrium Dots -->
+                <circle cx="250" cy="160" r="6" fill="var(--data-context)" />
+                <text x="258" y="152" fill="var(--on-surface-variant)" font-size="12" font-weight="700">E₁</text>
+
+                <circle id="dot-e2" cx="250" cy="160" r="7" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2" />
+                <text id="lbl-e2" x="260" y="152" fill="var(--data-2)" font-size="13" font-weight="900" opacity="0">E₂</text>
+
+                <!-- Movement Arrow along curve for Scenario 1 -->
+                <path id="move-arrow" d="M 244 166 L 288 198" stroke="var(--data-3)" stroke-width="3" fill="none" opacity="0" />
+              </svg>
+            </div>
+
+            <div style="display:grid; gap:var(--space-md);">
+              <div class="scenario-btn-grid" role="group" aria-label="供求模擬情境切換">
+                <button type="button" class="scenario-btn active" id="sc-btn-0" onclick="setSDScenario(0)">
+                  <span>1. 原初市場均衡 (<i>E</i><sub>1</sub>)</span>
+                  <span class="chip">基準點</span>
+                </button>
+                <button type="button" class="scenario-btn" id="sc-btn-1" onclick="setSDScenario(1)">
+                  <span>2. 自身價格下跌（需求量變動）</span>
+                  <span class="chip chip-warn">沿線移動</span>
+                </button>
+                <button type="button" class="scenario-btn" id="sc-btn-2" onclick="setSDScenario(2)">
+                  <span>3. 替代品加價／收入增（需求增加）</span>
+                  <span class="chip chip-teal"><i>D</i><sub>1</sub> → <i>D</i><sub>2</sub></span>
+                </button>
+                <button type="button" class="scenario-btn" id="sc-btn-3" onclick="setSDScenario(3)">
+                  <span>4. 高科技產品演進（<i>S</i> 增幅 &gt; <i>D</i> 增幅）</span>
+                  <span class="chip chip-teal">同時右移</span>
+                </button>
+              </div>
+
+              <div class="lab-analysis-box" id="sd-analysis-box">
+                <h4>原初市場均衡：無變動傾向</h4>
+                <p style="margin:0;">在均衡價格 <i>P</i><sub>1</sub> 下，市場需求量等於供應量（<i>Q</i><sub>d</sub> = <i>Q</i><sub>s</sub> = <i>Q</i><sub>1</sub>），既無超額需求亦無超額供應，市場達成結清。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab B: Total Expenditure Rectangle Method & Arc Elasticity -->
+        <article class="status-card lab-wrapper" data-accent="teal">
+          <div class="lab-inner">
+            <div class="svg-stage">
+              <svg id="te-svg" viewBox="0 0 480 340" role="img" aria-label="總支出矩形面積法與需求價格彈性互動圖表">
+                <!-- Axes -->
+                <line x1="56" y1="26" x2="56" y2="292" stroke="var(--on-surface)" stroke-width="2.5" />
+                <line x1="56" y1="292" x2="446" y2="292" stroke="var(--on-surface)" stroke-width="2.5" />
+                <text x="16" y="22" fill="var(--on-surface)" font-size="13" font-weight="700">價格 ($)</text>
+                <text x="390" y="320" fill="var(--on-surface)" font-size="13" font-weight="700">數量 (單位)</text>
+                <text x="40" y="308" fill="var(--on-surface)" font-size="13" font-weight="700">0</text>
+
+                <!-- Rectangles: Common Base + Gain + Loss -->
+                <rect id="rect-common" x="56" y="160" width="140" height="132" fill="var(--base-fill)" />
+                <rect id="rect-gain" x="56" y="100" width="140" height="60" fill="var(--gain-fill)" stroke="var(--data-2)" stroke-width="1.5" />
+                <rect id="rect-loss" x="196" y="160" width="60" height="132" fill="var(--loss-fill)" stroke="var(--data-4)" stroke-width="1.5" />
+
+                <!-- Demand Line -->
+                <line id="te-demand-line" x1="110" y1="45" x2="380" y2="275" stroke="var(--data-1)" stroke-width="3.2" />
+                <text id="te-demand-lbl" x="385" y="278" fill="var(--data-1)" font-size="14" font-weight="900">D</text>
+
+                <!-- Dashed lines & Points -->
+                <line id="te-p1-line" x1="56" y1="160" x2="256" y2="160" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" />
+                <line id="te-q1-line" x1="256" y1="160" x2="256" y2="292" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" />
+                <line id="te-p2-line" x1="56" y1="100" x2="196" y2="100" stroke="var(--data-2)" stroke-dasharray="4 4" />
+                <line id="te-q2-line" x1="196" y1="100" x2="196" y2="292" stroke="var(--data-2)" stroke-dasharray="4 4" />
+
+                <circle id="te-pt1" cx="256" cy="160" r="5.5" fill="var(--data-1)" />
+                <circle id="te-pt2" cx="196" cy="100" r="6" fill="var(--data-2)" />
+
+                <!-- Text Annotations -->
+                <text id="te-lbl-p1" x="22" y="164" fill="var(--on-surface-variant)" font-size="12" font-weight="700">P₁</text>
+                <text id="te-lbl-p2" x="22" y="104" fill="var(--data-2)" font-size="13" font-weight="900">P₂</text>
+                <text id="te-lbl-q1" x="250" y="312" fill="var(--on-surface-variant)" font-size="12" font-weight="700">Q₁</text>
+                <text id="te-lbl-q2" x="190" y="312" fill="var(--data-2)" font-size="13" font-weight="900">Q₂</text>
+
+                <text id="te-lbl-gain" x="106" y="134" fill="var(--data-2)" font-size="13" font-weight="900">得益</text>
+                <text id="te-lbl-loss" x="212" y="228" fill="var(--data-4)" font-size="13" font-weight="900">損失</text>
+              </svg>
+            </div>
+
+            <div class="slider-panel">
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                <button type="button" class="btn btn-outline" style="min-height:40px; padding:var(--space-xs) var(--space-md);" onclick="setTEPreset('inelastic')">低彈性 (<i>E</i><sub>d</sub> &lt; 1)</button>
+                <button type="button" class="btn btn-outline" style="min-height:40px; padding:var(--space-xs) var(--space-md);" onclick="setTEPreset('unitary')">單一彈性 (<i>E</i><sub>d</sub> = 1)</button>
+                <button type="button" class="btn btn-outline" style="min-height:40px; padding:var(--space-xs) var(--space-md);" onclick="setTEPreset('elastic')">高彈性 (<i>E</i><sub>d</sub> &gt; 1)</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-header">
+                  <label for="slider-p2">新價格 <i>P</i><sub>2</sub>（原價 <i>P</i><sub>1</sub> = $20）</label>
+                  <span id="val-p2" style="font-family:var(--font-mono); color:var(--primary);">$30</span>
+                </div>
+                <input type="range" id="slider-p2" class="range-input" min="22" max="36" step="2" value="30" oninput="updateTELab()">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-header">
+                  <label for="slider-ed">設定需求價格弧彈性結構（坡度）</label>
+                  <span id="val-ed-type" style="color:var(--tertiary);">低彈性 (<i>E</i><sub>d</sub> &lt; 1)</span>
+                </div>
+                <input type="range" id="slider-ed" class="range-input" min="0.4" max="2.2" step="0.1" value="0.5" oninput="updateTELab()">
+              </div>
+
+              <div class="te-metrics-grid">
+                <div class="metric-mini">
+                  <div class="m-label">需求價格弧彈性 <i>E</i><sub>d</sub></div>
+                  <div class="m-val" id="out-ed">0.50</div>
+                </div>
+                <div class="metric-mini">
+                  <div class="m-label">總支出變化 (Δ<i>TE</i>)</div>
+                  <div class="m-val" id="out-dte">+$160</div>
+                </div>
+                <div class="metric-mini">
+                  <div class="m-label">加價得益面積</div>
+                  <div class="m-val" id="out-gain" style="color:var(--data-2);">$400</div>
+                </div>
+                <div class="metric-mini">
+                  <div class="m-label">減量損失面積</div>
+                  <div class="m-val" id="out-loss" style="color:var(--data-4);">$240</div>
+                </div>
+              </div>
+
+              <div class="lab-analysis-box" id="te-conclusion" style="background:var(--surface-container-low); border-left-color:var(--tertiary);">
+                <p style="margin:0; font-weight:700;">由於 <i>E</i><sub>d</sub> &lt; 1（低彈性），價格上升帶來的「得益面積」大於售出數量減少帶來的「損失面積」，因此總支出 <i>TE</i> 上升。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Official Terminology Matrix -->
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>考評局官方定名對照</th>
+                <th>核心定義與成因</th>
+                <th>圖像／數學表現</th>
+                <th>DSE 常見高危陷阱</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>需求量變動</strong> vs <strong>需求變動</strong></td>
+                <td>前者由「物品自身價格」引起；後者由「外生變數」（收入、相關物品價格、預期價格等）引起。</td>
+                <td>沿同一條 <i>D</i> 曲線移動 vs 整條 <i>D</i> 曲線左右移動。</td>
+                <td>將「自身減價引致銷量升」誤寫成「需求增加」。</td>
+              </tr>
+              <tr>
+                <td><strong>相對價格選擇效應</strong> (<i>P</i><sub>X</sub> / <i>P</i><sub>Y</sub>)</td>
+                <td>對兩款同類物品徵收固定金額附加費或從量稅，會壓低高價品相對於低價品的相對價格。</td>
+                <td>(<i>P</i><sub>H</sub> + <i>T</i>) / (<i>P</i><sub>L</sub> + <i>T</i>) &lt; <i>P</i><sub>H</sub> / <i>P</i><sub>L</sub>，高價品消費比例上升。</td>
+                <td>誤以為高價品與低價品的消費「絕對數量」都會上升，忽略「相對比例」用詞。</td>
+              </tr>
+              <tr>
+                <td><strong>聯合供應</strong> vs <strong>競爭性供應</strong></td>
+                <td>聯合供應：同時產出（如牛肉與皮革）；競爭性供應：爭奪相同生產要素（如商業樓宇與住宅）。</td>
+                <td><i>P</i><sub>A</sub> ↑ ⇒ <i>S</i><sub>B</sub> ↑（聯合）vs <i>S</i><sub>B</sub> ↓（競爭）。</td>
+                <td>把「農地種小麥與玉米」誤當成輔助品或聯合供應。</td>
+              </tr>
+              <tr>
+                <td><strong>需求價格彈性</strong> (<i>E</i><sub>d</sub>) 與 <strong>總支出</strong> (<i>TE</i>)</td>
+                <td><i>E</i><sub>d</sub> = |%Δ<i>Q</i><sub>d</sub> ÷ %Δ<i>P</i>|（必須用中點公式計弧彈性）。</td>
+                <td><i>E</i><sub>d</sub> &gt; 1：<i>P</i> 與 <i>TE</i> 反向；<i>E</i><sub>d</sub> &lt; 1：<i>P</i> 與 <i>TE</i> 同向。</td>
+                <td>忘記除「平均價格」及「平均數量」；或混淆價格下限無效時仍須以原均衡計 <i>TE</i>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 15 DSE PAPER 1 MC QUESTIONS -->
+      <section class="section-block" aria-labelledby="mc-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MODULE 02｜卷一 MC 實戰特訓（15 題）</span>
+            <h2 class="section-title" id="mc-heading">15 條考評局陷阱實戰題庫</h2>
+            <p class="section-desc">每題即時批改並附正面教練激勵與誘答陷阱剖析。全部完成後自動觸發滿屏通關慶典、解鎖大師徽章並生成成績卡！</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="reset-mc-btn" onclick="handleResetMC(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重做全部 MC
+          </button>
+        </div>
+
+        <div class="quiz-progress-bar-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700;">
+            <span id="mc-bar-label">作答進度：0 / 15 題</span>
+            <span id="mc-bar-pct" style="font-family:var(--font-mono); color:var(--tertiary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="mc-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="mc-list" id="mc-container"></div>
+      </section>
+
+      <!-- 4. PAPER 2 STRUCTURED QUESTIONS -->
+      <section class="section-block" aria-labelledby="essay-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MODULE 03｜卷二結構大題實戰</span>
+            <h2 class="section-title" id="essay-heading">分題折疊精解：Level 2 保底 vs Level 4+ 摘星傳導鏈</h2>
+            <p class="section-desc">點擊展開各分題，先寫下關鍵詞草稿，再對照考評局得分字眼及滿分邏輯推導。</p>
+          </div>
+        </div>
+
+        <div id="essay-container" style="display:grid; gap:var(--space-lg);"></div>
+      </section>
+
+      <!-- 5. COMPLETION, BADGE, ONE-CLICK SCORECARD & LEADERBOARD -->
+      <section class="section-block" aria-labelledby="summary-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MODULE 04｜結算、成就與龍虎榜</span>
+            <h2 class="section-title" id="summary-heading">特訓成績卡與全班匿名龍虎榜</h2>
+            <p class="section-desc">完成 15 題後即解鎖成就徽章；若已登記姓名，可直接點擊「登錄龍虎榜」及「一鍵複製成績卡」交功課。</p>
+          </div>
+        </div>
+
+        <div class="completion-card">
+          <!-- Achievement Badge -->
+          <div class="badge-showcase locked" id="mastery-badge-box">
+            <div class="badge-emblem" aria-hidden="true">
+              <i id="badge-icon" data-lucide="lock" style="width:44px; height:44px;"></i>
+            </div>
+            <div style="flex:1; min-width:220px;">
+              <div class="chip" id="badge-status-chip" style="margin-bottom:var(--space-xs);">尚未解鎖（需完成全部 15 題 MC）</div>
+              <h3 id="badge-title" style="margin:0 0 var(--space-xs); font-size:var(--headline-size);">成就徽章：供求與彈性解碼大師</h3>
+              <p id="badge-desc" style="margin:0; opacity:0.9;">完成所有 15 條 MC 特訓題後，將自動觸發通關煙花慶典並頒發專屬電子徽章！</p>
+            </div>
+            <button type="button" class="btn btn-ghost-light" id="replay-fx-btn" style="display:none;" onclick="launchCelebration()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              重播通關煙花
+            </button>
+          </div>
+
+          <!-- Score Card Preview & Giant Copy Button -->
+          <div class="scorecard-preview" id="scorecard-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h3 style="margin:0; color:var(--primary);">個人特訓成績卡預覽</h3>
+              <span class="chip chip-teal" id="card-grade-badge">評級：待完成特訓</span>
+            </div>
+
+            <div class="scorecard-stats">
+              <div class="metric-mini">
+                <div class="m-label">學員姓名／暱稱</div>
+                <div class="m-val" id="card-name">未命名學員</div>
+              </div>
+              <div class="metric-mini">
+                <div class="m-label">總得分（15 題）</div>
+                <div class="m-val" id="card-score">0 / 15 (0%)</div>
+              </div>
+              <div class="metric-mini">
+                <div class="m-label">完成用時</div>
+                <div class="m-val" id="card-time">00:00</div>
+              </div>
+              <div class="metric-mini">
+                <div class="m-label">DSE 達標評估</div>
+                <div class="m-val" id="card-level">作答中</div>
+              </div>
+            </div>
+
+            <div class="lab-analysis-box" style="background:var(--surface-container-low); border-left-color:var(--warning);">
+              <h4 style="color:var(--on-surface); margin-bottom:var(--space-xs);">弱題自動剖析與溫習建議</h4>
+              <p id="card-weakness" style="margin:0; color:var(--on-surface-variant);">完成 MC 題目後，系統會在此自動標記失分課題及對應卷二必背折疊單元。</p>
+            </div>
+
+            <button type="button" class="giant-copy-btn" onclick="copyScoreCard()">
+              <i data-lucide="clipboard-copy" aria-hidden="true"></i>
+              一鍵複製成績卡（含姓名、得分、用時、評級及弱題剖析）
+            </button>
+            <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Leaderboard -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <h3 style="margin:0; color:var(--primary);">全班匿名龍虎榜 (Leaderboard)</h3>
+                <p style="margin:var(--space-xs) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);">
+                  對照同級匿名基準紀錄及你的本地保存戰績（按得分高低與用時快慢排序）。
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="submitToLeaderboard()">
+                <i data-lucide="trophy" aria-hidden="true"></i>
+                將目前成績登錄龍虎榜
+              </button>
+            </div>
+
+            <div class="ref-table-wrap">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>名次</th>
+                    <th>學員代號／暱稱</th>
+                    <th>得分</th>
+                    <th>完成用時</th>
+                    <th>DSE 評級</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-tbody"></tbody>
+              </table>
+            </div>
+            <div id="lb-feedback" class="copy-toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <span>內容依據香港課程發展議會及考評局《經濟課程及評估指引（中四至中六）》（2025 年更新版）、HKDSE 2012／2015／2020／2022 歷屆試題及教學參考編製。</span>
+        <span>Day 2｜CH3–CH5 供求與彈性互動特訓系統</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Backtick Template Literals Only)
+       ========================================================================= */
+    const MC_QUESTIONS = [
+      {
+        id: 1,
+        topic: `需求定律：需求量變動 vs 需求變動`,
+        stem: `某連鎖茶飲店將招牌珍珠奶茶的售價下調 20%，結果其每日銷量由 300 杯上升至 420 杯。在其他因素不變下，下列哪項描述最為準確？`,
+        options: [
+          `該珍珠奶茶的需求增加。`,
+          `該珍珠奶茶的需求量增加。`,
+          `消費者對該珍珠奶茶的偏好有所增強。`,
+          `該珍珠奶茶的替代品價格必定上升。`
+        ],
+        correct: 1,
+        cheer: `概念通透！你精準分辨了「內生變數（自身價格）」只會引致需求量沿線移動！`,
+        trap: `DSE 最高頻陷阱：看到「銷量上升」便誤選「需求增加」。緊記「自身價格變動」只能改變「需求量」（Quantity Demanded），不會令整條需求曲線移動。`,
+        explain: `根據需求定律，物品自身價格下降導致購買數量上升，屬「需求量增加」（沿同一條需求曲線向右下方移動）。選項 A、C、D 均誤將現象歸因於需求變動。`
+      },
+      {
+        id: 2,
+        topic: `相對價格 (<i>P</i><sub>X</sub> / <i>P</i><sub>Y</sub>) 選擇效應`,
+        stem: `假設香港機場對所有離境旅客劃一徵收固定金額（每程 $200）的機場離境稅。根據需求定律，這項措施會導致：`,
+        options: [
+          `旅客平均飛行旅程縮短。`,
+          `長途機票相對於短途機票的價格上升。`,
+          `長途航班的乘客佔總離境旅客的比例上升。`,
+          `短途航班的絕對乘客人數必定上升。`
+        ],
+        correct: 2,
+        cheer: `摘星級思維！你完全掌握了固定附加費壓低高價品相對價格的選擇效應！`,
+        trap: `考生常受「徵稅令物品更貴」直覺誤導而選 B，或將「比例上升」錯當「絕對人數上升」（選 D）。`,
+        explain: `設長途機票原價為 <i>P</i><sub>L</sub>，短途為 <i>P</i><sub>S</sub>（<i>P</i><sub>L</sub> &gt; <i>P</i><sub>S</sub>）。加上固定稅額 <i>T</i> = $200 後，長途相對於短途的價格由 <i>P</i><sub>L</sub> / <i>P</i><sub>S</sub> 跌至 (<i>P</i><sub>L</sub> + 200) / (<i>P</i><sub>S</sub> + 200)，長途機票相對變便宜，故長途客佔總旅客比例會上升。`
+      },
+      {
+        id: 3,
+        topic: `外生變數與需求曲線移動`,
+        stem: `假設香港私人住宅樓宇的需求曲線由 <i>D</i><sub>1</sub> 向左移至 <i>D</i><sub>2</sub>。下列哪項最能解釋這個變動？`,
+        options: [
+          `私人住宅樓宇的當前售價急劇上升。`,
+          `建築工人及水泥鋼材成本大幅上升。`,
+          `市民普遍預期未來一年私人住宅樓價將會下跌。`,
+          `政府宣布大幅調低首次置業的印花稅率。`
+        ],
+        correct: 2,
+        cheer: `準確無誤！你清楚分辨了需求外生變數與供應成本因素！`,
+        trap: `選項 A 屬自身價格變動（只引致沿線移動，非曲線左移）；選項 B 影響供應（令供應曲線左移而非需求曲線）。`,
+        explain: `預期未來價格下跌會令買家推遲買樓，當前對私人住宅的需求減少，需求曲線由 <i>D</i><sub>1</sub> 向左移至 <i>D</i><sub>2</sub>。選項 D 減印花稅會增加買樓需求（右移）。`
+      },
+      {
+        id: 4,
+        topic: `高檔物品 vs 劣等物品`,
+        stem: `在經濟衰退期間，市民平均可支配收入下跌 12%，同期市場上「超市急凍水餃」的均衡價格及均衡交易量雙雙上升。假設急凍水餃的供應維持不變，這顯示急凍水餃對該經濟體的消費者而言是：`,
+        options: [
+          `高檔物品（Superior good）`,
+          `劣等物品（Inferior good）`,
+          `高價品的輔助品（Complement）`,
+          `完全無需求彈性的物品`
+        ],
+        correct: 1,
+        cheer: `邏輯嚴密！收入下跌反而令需求上升，正正是劣等物品的定義！`,
+        trap: `看到價量齊升便條件反射選「高檔物品」，忽略了題目開首「收入下跌 12%」這關鍵前提！`,
+        explain: `供應不變下均衡價格與交易量同升，代表需求增加（需求曲線右移）。由於需求增加是在「收入下跌」下發生，收入與需求呈反向關係，故為劣等物品。`
+      },
+      {
+        id: 5,
+        topic: `相關物品：替代品與輔助品`,
+        stem: `若電動車電池技術突破令電動車價格大幅下降，這對「傳統燃油私家車」及「家用電動車充電樁」的市場有何影響？（假設兩者的供應維持不變）`,
+        options: [
+          `傳統燃油私家車需求減少；家用充電樁需求增加。`,
+          `傳統燃油私家車需求增加；家用充電樁需求減少。`,
+          `傳統燃油私家車需求量減少；家用充電樁需求量增加。`,
+          `兩者的需求均會減少。`
+        ],
+        correct: 0,
+        cheer: `漂亮！對相關物品而言，這屬於外生價格變動，必用「需求」而非「需求量」！`,
+        trap: `選項 C 是語言偽術陷阱：電動車減價對燃油車與充電樁均屬「相關物品價格變動」，應該引起「需求」變動而非「需求量」變動。`,
+        explain: `電動車與傳統燃油車屬替代品（Substitutes），電動車減價使燃油車需求減少；電動車與充電樁屬輔助品（Complements），電動車減價使充電樁需求增加。`
+      },
+      {
+        id: 6,
+        topic: `聯合供應 vs 競爭性供應`,
+        stem: `若________的價格上升，________的供應會下降。\n(1) 麵粉 …… 麵包\n(2) 牛肉 …… 皮革\n(3) 商業樓宇 …… 私人住宅（共用有限市區土地）`,
+        options: [
+          `只有 (1)`,
+          `只有 (1)、(2)`,
+          `只有 (1)、(3)`,
+          `(1)、(2) 及 (3)`
+        ],
+        correct: 2,
+        cheer: `一眼看穿！牛肉與皮革是聯合供應，價格上升會令另一方供應上升而非下降！`,
+        trap: `不少考生會錯將 (2) 牛肉與皮革當成競爭性供應。其實宰牛同時產出牛肉與皮革，兩者屬聯合供應（Joint Supply）。`,
+        explain: `(1) 麵粉是麵包的生產投入品，麵粉價格上升令麵包生產成本增加，麵包供應下降。(2) 牛肉價格上升使屠宰牛隻的供應量上升，連帶副產品皮革供應上升（非下降）。(3) 商業樓宇與私人住宅屬競爭性供應，前者價格上升令發展商轉建商廈，住宅供應下降。`
+      },
+      {
+        id: 7,
+        topic: `市場均衡與超額供應調整`,
+        stem: `下表顯示物品 X 的市場供需表。若現時市場價格處於 $16，下列哪項陳述正確？`,
+        tableHtml: `
+          <table class="mc-data-table">
+            <thead><tr><th>單位價格 ($)</th><th>$10</th><th>$12</th><th>$14</th><th>$16</th><th>$18</th></tr></thead>
+            <tbody>
+              <tr><th>需求量 <i>Q</i><sub>d</sub> (單位)</th><td>500</td><td>420</td><td>340</td><td>260</td><td>180</td></tr>
+              <tr><th>供應量 <i>Q</i><sub>s</sub> (單位)</th><td>180</td><td>260</td><td>340</td><td>420</td><td>500</td></tr>
+            </tbody>
+          </table>
+        `,
+        options: [
+          `市場存在 160 單位的超額需求，價格有上升壓力。`,
+          `市場存在 160 單位的超額供應，價格有下跌壓力。`,
+          `市場處於均衡，交易量為 420 單位。`,
+          `若政府規定價格不得高於 $16，會造成物品短缺。`
+        ],
+        correct: 1,
+        cheer: `數感極佳！瞬間核對 <i>Q</i><sub>s</sub> &gt; <i>Q</i><sub>d</sub> 並鎖定超額供應 160 單位！`,
+        trap: `把 <i>Q</i><sub>s</sub> − <i>Q</i><sub>d</sub> 誤當超額需求（選 A），或誤以為價格上限 $16 高於均衡價 $14 仍有效（選 D 錯，$16 屬無效價格上限）。`,
+        explain: `在價格 $16，供應量（420 單位）大於需求量（260 單位），出現 420 − 260 = 160 單位的超額供應（盈餘），促使賣家減價求售，價格向下調整至均衡水平 $14（交易量 340 單位）。`
+      },
+      {
+        id: 8,
+        topic: `供需同時變動（不確定性判定）`,
+        stem: `近年越來越多市民追求健康而轉飲無糖茶飲，同時製茶商引入全自動無菌灌裝線，大幅降低生產成本。在其他因素不變下，無糖茶飲的均衡價格及均衡交易量會如何變動？`,
+        options: [
+          `價格必定上升；交易量必定上升。`,
+          `價格必定下跌；交易量必定上升。`,
+          `價格變動不確定；交易量必定上升。`,
+          `價格必定上升；交易量變動不確定。`
+        ],
+        correct: 2,
+        cheer: `標準 DSE 滿分判定！未指明變動幅度時，反向推力必屬不確定！`,
+        trap: `切忌「自己假設」生產成本降低幅度一定大於需求上升幅度而錯選 B！除非題目明言幅度大小，否則價格必須寫「不確定」。`,
+        explain: `需求增加（<i>D</i> 右移）推高價格及增加交易量；供應增加（<i>S</i> 右移）壓低價格及增加交易量。兩者同時令交易量上升，但對價格的影響方向相反，在未知兩者增幅孰大孰小前，均衡價格的變動並不確定。`
+      },
+      {
+        id: 9,
+        topic: `需求價格弧彈性 (<i>E</i><sub>d</sub>) 計算`,
+        stem: `當某連鎖咖啡店將招牌拿鐵由每杯 $40 減價至 $30，每日需求量由 100 杯上升至 150 杯。該價格區間的需求價格弧彈性（<i>E</i><sub>d</sub>）是多少？`,
+        options: [
+          `0.71`,
+          `1.00`,
+          `1.40`,
+          `2.00`
+        ],
+        correct: 2,
+        cheer: `計算零失誤！你完全掌握考評局規定的中點弧彈性公式！`,
+        trap: `選項 D（2.00）是未取中點、直接用原價 $40 及原量 100 計算的陷阱；選項 B（1.00）是誤用新價 $30 及新量 150；選項 A（0.71）則是分子分母倒轉！`,
+        explain: `弧彈性公式：<i>E</i><sub>d</sub> = | [(<i>Q</i><sub>2</sub> − <i>Q</i><sub>1</sub>) ÷ (<i>Q</i><sub>1</sub> + <i>Q</i><sub>2</sub>)/2] ÷ [(<i>P</i><sub>2</sub> − <i>P</i><sub>1</sub>) ÷ (<i>P</i><sub>1</sub> + <i>P</i><sub>2</sub>)/2] | = (50 ÷ 125) ÷ (10 ÷ 35) = 0.40 ÷ (2/7) = 1.40。`
+      },
+      {
+        id: 10,
+        topic: `總支出矩形面積法與彈性關係`,
+        stem: `假設某物品的需求曲線呈負斜率。當該物品的供應大幅減少，導致其均衡價格由 <i>P</i><sub>1</sub> 上升至 <i>P</i><sub>2</sub>、交易量由 <i>Q</i><sub>1</sub> 跌至 <i>Q</i><sub>2</sub>，而消費者在該物品上的總支出卻減少了。下列哪項必定正確？`,
+        options: [
+          `該物品的需求價格彈性小於 1（<i>E</i><sub>d</sub> &lt; 1）。`,
+          `價格上升帶來的得益面積大於售出數量減少帶來的損失面積。`,
+          `價格上升帶來的得益面積小於售出數量減少帶來的損失面積。`,
+          `該物品的供應價格彈性大於 1（<i>E</i><sub>s</sub> &gt; 1）。`
+        ],
+        correct: 2,
+        cheer: `圖形直覺超強！總支出減少即意味著「損失矩形」大於「得益矩形」！`,
+        trap: `看到「供應減少」就誤以為總支出變動與「供應價格彈性 <i>E</i><sub>s</sub>」有關（選 D）。其實沿著需求曲線移動，總支出改變完全由 <i>E</i><sub>d</sub> 及得益／損失面積比較決定。`,
+        explain: `價格上升引致總支出下降，代表需求屬高彈性（<i>E</i><sub>d</sub> &gt; 1）。從矩形面積法看，即加價的得益面積 [<i>Q</i><sub>2</sub> × (<i>P</i><sub>2</sub> − <i>P</i><sub>1</sub>)] 小於銷量下跌的損失面積 [(<i>Q</i><sub>1</sub> − <i>Q</i><sub>2</sub>) × <i>P</i><sub>1</sub>]。`
+      },
+      {
+        id: 11,
+        topic: `影響需求價格彈性 (<i>E</i><sub>d</sub>) 的因素`,
+        stem: `在下列各項物品中，哪一項的需求價格彈性（<i>E</i><sub>d</sub>）最低？`,
+        options: [
+          `某特定文具品牌的藍色原子筆`,
+          `糖尿病患者每日必須注射的胰島素`,
+          `五星級酒店的週末海鮮自助晚餐`,
+          `最新款的進口旗艦級降噪無線耳機`
+        ],
+        correct: 1,
+        cheer: `洞悉本質！必需品加上缺乏密切替代品，令需求極缺乏彈性！`,
+        trap: `不要混淆「單價低」與「彈性低」：某特定品牌原子筆雖然價格極低（佔收入極少），但市面上有數十種近似品牌可作替代品，故單一品牌的彈性極高！`,
+        explain: `胰島素屬維持生命的必需品，且市場上幾乎沒有密切替代品，即使價格大幅上升，患者對其需求量的減幅亦極微，故需求價格彈性最低。`
+      },
+      {
+        id: 12,
+        topic: `價格下限與總支出計算（歷屆真題變奏）`,
+        stem: `參考以下物品 X 的供需表。若政府將物品 X 的價格下限由 $9 上調至 $11，物品 X 的總支出會：`,
+        tableHtml: `
+          <table class="mc-data-table">
+            <thead><tr><th>單位價格 ($)</th><th>$8</th><th>$9</th><th>$10</th><th>$11</th><th>$12</th></tr></thead>
+            <tbody>
+              <tr><th>需求量 <i>Q</i><sub>d</sub> (單位)</th><td>600</td><td>500</td><td>400</td><td>300</td><td>200</td></tr>
+              <tr><th>供應量 <i>Q</i><sub>s</sub> (單位)</th><td>300</td><td>350</td><td>400</td><td>450</td><td>500</td></tr>
+            </tbody>
+          </table>
+        `,
+        options: [
+          `變成 $3,300`,
+          `變成 $4,950`,
+          `增加 $150`,
+          `增加 $950`
+        ],
+        correct: 0,
+        cheer: `DSE 實戰王者！你成功避開「無效價格下限」與「誤用供應量」雙重陷阱！`,
+        trap: `兩大經典錯法：(1) 誤以為 $9 的價格下限有效，錯算原初總支出為 $9 × 350 = $3,150，從而錯選「增加 $150」（選項 C）；(2) 在 $11 錯用供應量 450 計算 $11 × 450 = $4,950（選項 B）。`,
+        explain: `均衡價格為 $10（<i>Q</i><sub>d</sub> = <i>Q</i><sub>s</sub> = 400）。$9 的價格下限低於均衡價，屬於「無效」管制，市場仍維持在 $10，原初總支出為 $10 × 400 = $4,000。當價格下限上調至 $11（高於均衡價，屬「有效」），受短邊原則限制，交易量由較低一方的需求量 300 決定，新總支出為 $11 × 300 = $3,300。`
+      },
+      {
+        id: 13,
+        topic: `供應價格弧彈性 (<i>E</i><sub>s</sub>) 計算`,
+        stem: `某口罩生產商因廠房機器已達產能上限且熟練技工短缺，當口罩價格由 $10 上升至 $14 時，每月產量僅由 9,500 盒增至 10,500 盒。其供應價格弧彈性（<i>E</i><sub>s</sub>）約為多少？`,
+        options: [
+          `0.30`,
+          `0.42`,
+          `2.38`,
+          `3.33`
+        ],
+        correct: 0,
+        cheer: `完美運算！你亦體會到缺乏過剩產能與要素流動性低會導致 <i>E</i><sub>s</sub> &lt; 1！`,
+        trap: `選項 D（3.33）是把價格百分比變動放錯在分子（33.3% ÷ 10%）；選項 B（0.42）或 C 則是算錯平均價格與平均數量。`,
+        explain: `數量百分比變動 = (10,500 − 9,500) ÷ [(9,500 + 10,500)/2] = 1,000 ÷ 10,000 = 0.10。價格百分比變動 = (14 − 10) ÷ [(10 + 14)/2] = 4 ÷ 12 = 1/3。故 <i>E</i><sub>s</sub> = 0.10 ÷ (1/3) = 0.30。`
+      },
+      {
+        id: 14,
+        topic: `單一需求彈性 (<i>E</i><sub>d</sub> = 1) 的特性`,
+        stem: `若某物品在所有價格水平的需求價格彈性皆等於 1（<i>E</i><sub>d</sub> = 1），當政府對該物品徵收每單位 $5 的從量稅使市場價格上升後，消費者在該物品上的總支出（<i>TE</i>）及交易量（<i>Q</i>）會如何變化？`,
+        options: [
+          `總支出上升；交易量下跌。`,
+          `總支出維持不變；交易量下跌。`,
+          `總支出下跌；交易量維持不變。`,
+          `總支出及交易量均維持不變。`
+        ],
+        correct: 1,
+        cheer: `極之清醒！矩形雙曲線上的「總支出不變」不代表交易量不變！`,
+        trap: `不少學生將「<i>E</i><sub>d</sub> = 1 總支出不變」與「<i>E</i><sub>d</sub> = 0 交易量不變」混為一談而誤選 D！`,
+        explain: `在單一彈性（<i>E</i><sub>d</sub> = 1）的需求曲線上，任何價格變動對得益與損失矩形面積的影響剛好互相抵銷，故總支出（<i>TE</i> = <i>P</i> × <i>Q</i>）維持不變；但根據需求定律，價格上升仍會引致需求量及交易量下跌。`
+      },
+      {
+        id: 15,
+        topic: `調整時間與需求價格彈性`,
+        stem: `國際油價突然急升 40%。經濟學家觀察到，在油價急升後的首個月，市民對汽油的需求量僅下跌 4%；但在一年後，汽油需求量比加價前累積下跌了 22%。下列哪項最能解釋這個現象？`,
+        options: [
+          `一年後市民較容易改用電動車或轉乘公共交通工具（調整時間越長，需求價格彈性越大）。`,
+          `一年後石油公司的供應價格彈性大幅下降。`,
+          `汽油在一年後由必需品轉變為奢侈品。`,
+          `需求定律只在長期適用，短期內消費者不會理會價格變動。`
+        ],
+        correct: 0,
+        cheer: `滿分收官！時間給予消費者尋找替代品的空間，正是彈性隨時間增加的關鍵！`,
+        trap: `選項 D 違背基本概念（首個月其實已下跌 4%，需求定律在短期同樣適用，只是彈性較低）。`,
+        explain: `在短期內，車主難以即時更換座駕或改變通勤模式，因此汽油需求較缺乏彈性；隨着調整時間延長，消費者能轉購電動車或改搭公共交通工具，替代品的可得性大增，使需求價格彈性隨時間上升。`
+      }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        id: `eq1`,
+        title: `結構大題一：相對價格選擇效應與供需同時變動（共 10 分）`,
+        context: `近年香港大力推動綠色出行，惟市區電動車充電車位供應緊絀。與此同時，政府計劃向所有跨境私家車徵收固定金額的「邊境隧道建設費」（每架次 $100，不論車型大小及票價高低）。`,
+        parts: [
+          {
+            id: `eq1a`,
+            label: `(a) 假設跨境七人豪華轎車及普通四座私家車均可過關。試以需求定律解釋，劃一徵收每架次 $100 建設費會如何影響「豪華轎車過關次數佔總跨境私家車次」的比例。（4 分）`,
+            lv2: [
+              `指出固定附加費（$100）同時加於兩種車的成本／價格上。`,
+              `寫出「豪華轎車相對於普通私家車的價格下降」。`,
+              `結論：豪華轎車過關次數佔總車次的比例會上升。`
+            ],
+            lv4: [
+              `<strong>步驟一（設立相對價格公式）：</strong>設豪華轎車原價為 <i>P</i><sub>H</sub>，普通私家車原價為 <i>P</i><sub>L</sub>，且 <i>P</i><sub>H</sub> &gt; <i>P</i><sub>L</sub>。未徵費前，兩者的相對價格為 <i>P</i><sub>H</sub> / <i>P</i><sub>L</sub>。`,
+              `<strong>步驟二（相對價格變動）：</strong>劃一徵收固定費用 <i>T</i> = $100 後，新的相對價格變為 (<i>P</i><sub>H</sub> + 100) / (<i>P</i><sub>L</sub> + 100) &lt; <i>P</i><sub>H</sub> / <i>P</i><sub>L</sub>，可見豪華轎車的相對價格下降。`,
+              `<strong>步驟三（套用需求定律與比例結論）：</strong>根據需求定律，當相對價格下降，消費者會選擇消費<strong>相對較多</strong>（而非絕對數量必定較多）的豪華轎車服務，故其佔總跨境車次的比例會上升。`
+            ]
+          },
+          {
+            id: `eq1b`,
+            label: `(b) 若市場上消費者對電動車的信心大幅提升，與此同時電池量產技術突破令生產成本急劇下跌。試分情況討論並解釋電動車均衡價格及均衡交易量的變動。（6 分）`,
+            lv2: [
+              `正確指出「電動車需求增加（<i>D</i> 右移）」及「電動車供應增加（<i>S</i> 右移）」。`,
+              `寫出「均衡交易量必定上升」。`,
+              `寫出「均衡價格的變動並不確定」。`
+            ],
+            lv4: [
+              `<strong>步驟一（雙線移動方向）：</strong>消費者信心提升使需求由 <i>D</i><sub>1</sub> 右移至 <i>D</i><sub>2</sub>；電池成本下跌使供應由 <i>S</i><sub>1</sub> 右移至 <i>S</i><sub>2</sub>。`,
+              `<strong>步驟二（交易量定論）：</strong>需求增加與供應增加均促使交易量上升，因此<strong>均衡交易量必定上升</strong>（<i>Q</i><sub>2</sub> &gt; <i>Q</i><sub>1</sub>）。`,
+              `<strong>步驟三（分三種情況討論價格）：</strong><br>1. 若需求增幅大於供應增幅（Δ<i>D</i> &gt; Δ<i>S</i>），均衡價格上升；<br>2. 若需求增幅小於供應增幅（Δ<i>D</i> &lt; Δ<i>S</i>），均衡價格下跌；<br>3. 若兩者增幅剛好相同（Δ<i>D</i> = Δ<i>S</i>），均衡價格維持不變。因此均衡價格變動<strong>不確定</strong>。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `eq2`,
+        title: `結構大題二：相關物品市場互動（聯合供應 vs 競爭性供應）（共 9 分）`,
+        context: `全球極端氣候影響農牧業生產，市場分析員正研究不同農副產品之間的供需連動關係。`,
+        parts: [
+          {
+            id: `eq2a`,
+            label: `(a) 假設物品 A 的需求減少導致物品 B 的價格下降。試解釋物品 A 與物品 B 之間的供應關係應為「聯合供應」還是「競爭性供應」？（4 分）`,
+            lv2: [
+              `正確判斷兩者屬「競爭性供應」（Competitive Supply）。`,
+              `指出物品 A 需求減少令物品 A 的價格下降。`,
+              `指出物品 B 的供應增加，導致物品 B 價格下降。`
+            ],
+            lv4: [
+              `<strong>步驟一（明確判斷）：</strong>物品 A 與物品 B 屬於<strong>競爭性供應</strong>（共用同一批有限生產要素）。`,
+              `<strong>步驟二（A 市場傳導）：</strong>物品 A 需求減少（<i>D</i><sub>A</sub> 左移）令物品 A 的均衡價格下降（<i>P</i><sub>A</sub> ↓），生產商減少生產物品 A（<i>Q</i><sub>s,A</sub> ↓）。`,
+              `<strong>步驟三（B 市場傳導）：</strong>原用於生產 A 的資源轉投生產物品 B，導致物品 B 的<strong>供應增加</strong>（<i>S</i><sub>B</sub> 右移），最終使物品 B 價格下跌（<i>P</i><sub>B</sub> ↓）。（註：若為聯合供應，<i>P</i><sub>A</sub> ↓ 會令 <i>S</i><sub>B</sub> 減少而推高 <i>P</i><sub>B</sub>，與題意相反。）`
+            ]
+          },
+          {
+            id: `eq2b`,
+            label: `(b) 若小麥失收導致麵粉價格大幅上升，試分析這對「麵包」市場及「牛油」（麵包的輔助品）市場的均衡價格及交易量的連鎖影響。（5 分）`,
+            lv2: [
+              `指出麵粉價格上升令麵包生產成本上升，麵包供應減少。`,
+              `指出麵包均衡價格上升、均衡交易量下跌。`,
+              `指出牛油需求減少，牛油均衡價格及交易量均下跌。`
+            ],
+            lv4: [
+              `<strong>步驟一（麵包市場——供應面）：</strong>麵粉是麵包的投入品，麵粉價格上升令麵包邊際生產成本增加，麵包<strong>供應減少</strong>（<i>S</i> 左移），導致麵包均衡價格上升、均衡交易量下跌。`,
+              `<strong>步驟二（牛油市場——相關物品需求面）：</strong>麵包與牛油屬<strong>輔助品</strong>（Complements）。由於麵包價格上升（且消費量減少），市民對牛油的<strong>需求減少</strong>（<i>D</i> 左移）。`,
+              `<strong>步驟三（牛油市場均衡結論）：</strong>在牛油供應不變下，牛油的均衡價格下跌及均衡交易量減少。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `eq3`,
+        title: `結構大題三：需求價格彈性與總支出矩形面積推導（共 9 分）`,
+        context: `某跨境渡輪公司為刺激客量，決定將單程船票價格由 <i>P</i><sub>1</sub> 下調至 <i>P</i><sub>2</sub>。減價後，該公司發現客運量由 <i>Q</i><sub>1</sub> 上升至 <i>Q</i><sub>2</sub>，而且總票務收入不跌反升。`,
+        parts: [
+          {
+            id: `eq3a`,
+            label: `(a) 試以「需求價格彈性」及「總收入（總支出）矩形面積法（得益面積與損失面積比較）」，解釋為何該渡輪公司減價後總收入會上升。（5 分）`,
+            lv2: [
+              `指出渡輪服務的需求屬「高彈性」（<i>E</i><sub>d</sub> &gt; 1）。`,
+              `指出減價導致數量上升的百分比大於價格下降的百分比。`,
+              `提到「得益面積大於損失面積」，故總收入上升。`
+            ],
+            lv4: [
+              `<strong>步驟一（判斷彈性級別）：</strong>在供應增加（或減價促銷）使價格由 <i>P</i><sub>1</sub> 跌至 <i>P</i><sub>2</sub> 後總收入上升，顯示該區間的需求價格彈性大於 1（<strong>高彈性</strong>，<i>E</i><sub>d</sub> &gt; 1），即數量上升的百分比大於價格下降的百分比。`,
+              `<strong>步驟二（界定矩形面積）：</strong>減價造成兩部分面積變動：<br>• <strong>損失面積</strong>（減價損失）= <i>Q</i><sub>1</sub> × (<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>)；<br>• <strong>得益面積</strong>（銷量增加得益）= (<i>Q</i><sub>2</sub> − <i>Q</i><sub>1</sub>) × <i>P</i><sub>2</sub>。`,
+              `<strong>步驟三（比較面積得出結論）：</strong>由於 <i>E</i><sub>d</sub> &gt; 1，銷量增加帶來的<strong>得益面積大於減價帶來的損失面積</strong>，因此渡輪公司的總收入（<i>TR</i> = <i>P</i> × <i>Q</i>）淨增加。`
+            ]
+          },
+          {
+            id: `eq3b`,
+            label: `(b) 列出並簡略解釋兩個可能導致該跨境渡輪服務需求價格彈性較高（<i>E</i><sub>d</sub> &gt; 1）的原因。（4 分）`,
+            lv2: [
+              `寫出「替代品的可得性高」（例如跨境巴士、高鐵或港珠澳大橋金巴）。`,
+              `寫出「屬非必需品／消閒旅遊性質」或「船票開支佔收入比例較大」。`
+            ],
+            lv4: [
+              `<strong>原因一（密切替代品多）：</strong>市場上存在大量密切替代品（如直通巴士、高鐵及跨海大橋穿梭巴士），一旦渡輪票價變動，乘客極易轉用其他交通工具，令需求對價格極為敏感。`,
+              `<strong>原因二（非日常必需品）：</strong>若該航線主要服務假日旅遊或購物旅客而非每日通勤，行程可延後或取消，必需程度較低，故需求價格彈性較高。（註：亦可寫「開支佔乘客可支配收入比例較高」。）`
+            ]
+          }
+        ]
+      }
+    ];
+
+    const BENCHMARK_LEADERBOARD = [
+      { id: `bm1`, name: `6A_Kenji（往屆摘星生）`, score: 15, timeSec: 215, level: `5**` },
+      { id: `bm2`, name: `5B_WingYan`, score: 14, timeSec: 248, level: `5*` },
+      { id: `bm3`, name: `5A_MarcusL`, score: 13, timeSec: 290, level: `5` },
+      { id: `bm4`, name: `5C_ChloeC`, score: 11, timeSec: 342, level: `4` },
+      { id: `bm5`, name: `5D_AnsonW`, score: 9, timeSec: 410, level: `3` },
+      { id: `bm6`, name: `5B_TobyK`, score: 7, timeSec: 465, level: `2` }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+    let appState = {
+      studentName: ``,
+      mcAnswers: {}, // { questionId: selectedOptionIndex }
+      essayDrafts: {}, // { partId: text }
+      elapsedSeconds: 0,
+      timerRunning: false,
+      celebrated: false,
+      leaderboardEntry: null
+    };
+
+    let timerInterval = null;
+    let celebrationAnimId = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function computeLevel(score) {
+      if (score >= 15) return { code: `5**`, label: `Level 5**（神級摘星）` };
+      if (score >= 14) return { code: `5*`, label: `Level 5*（頂尖摘星）` };
+      if (score >= 12) return { code: `5`, label: `Level 5（穩奪星級）` };
+      if (score >= 10) return { code: `4`, label: `Level 4+（優良達標）` };
+      if (score >= 8) return { code: `3`, label: `Level 3（穩步進階）` };
+      if (score >= 6) return { code: `2`, label: `Level 2（保底合格）` };
+      return { code: `1`, label: `基礎鞏固中（未達 LV2）` };
+    }
+
+    function stripHtmlTags(str) {
+      return String(str).replace(/<[^>]*>/g, ``);
+    }
+
+    function getScoreCount() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      const wrongList = [];
+      MC_QUESTIONS.forEach(function (q) {
+        const ans = appState.mcAnswers[q.id];
+        if (ans !== undefined && ans !== null) {
+          answeredCount += 1;
+          if (ans === q.correct) {
+            correctCount += 1;
+          } else {
+            wrongList.push(`Q${q.id}（${stripHtmlTags(q.topic)}）`);
+          }
+        }
+      });
+      return { correctCount, answeredCount, wrongList };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if host rejects transient update
+        }
+      }
+    }
+
+    function startTimerIfNeeded() {
+      if (timerInterval) return;
+      const stats = getScoreCount();
+      if (stats.answeredCount >= MC_QUESTIONS.length) return;
+      appState.timerRunning = true;
+      timerInterval = setInterval(function () {
+        const currentStats = getScoreCount();
+        if (currentStats.answeredCount >= MC_QUESTIONS.length) {
+          stopTimer();
+          return;
+        }
+        appState.elapsedSeconds += 1;
+        const timerEl = document.getElementById(`hud-timer`);
+        if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+        if (appState.elapsedSeconds % 5 === 0) {
+          persistState();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      appState.timerRunning = false;
+    }
+
+    /* =========================================================================
+       NAME INPUT & HUD HANDLERS
+       ========================================================================= */
+    function handleNameInput(val) {
+      appState.studentName = val.trim();
+      startTimerIfNeeded();
+      updateSummaryAndHUD();
+      persistState();
+    }
+
+    function confirmStudentName() {
+      const inp = document.getElementById(`student-name-input`);
+      const msg = document.getElementById(`name-status-msg`);
+      if (!inp || !msg) return;
+      const clean = inp.value.trim();
+      if (!clean) {
+        msg.textContent = `請先輸入你的姓名或班別暱稱（例如：5A_Chloe）！`;
+        msg.style.color = `var(--error)`;
+        inp.focus();
+        return;
+      }
+      appState.studentName = clean;
+      msg.textContent = `歡迎 ${clean}！已登記成績卡身份，計時器啟動中。`;
+      msg.style.color = `var(--tertiary)`;
+      startTimerIfNeeded();
+      updateSummaryAndHUD();
+      persistState();
+    }
+
+    /* =========================================================================
+       LAB A: SUPPLY & DEMAND COMPARATIVE STATICS SVG
+       ========================================================================= */
+    function setSDScenario(idx) {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`sc-btn-${i}`);
+        if (b) {
+          if (i === idx) b.classList.add(`active`);
+          else b.classList.remove(`active`);
+        }
+      }
+
+      const d2 = document.getElementById(`svg-d2`);
+      const lblD2 = document.getElementById(`lbl-d2`);
+      const s2 = document.getElementById(`svg-s2`);
+      const lblS2 = document.getElementById(`lbl-s2`);
+      const d1 = document.getElementById(`svg-d1`);
+      const s1 = document.getElementById(`svg-s1`);
+      const projP = document.getElementById(`proj-p`);
+      const projQ = document.getElementById(`proj-q`);
+      const lblP2 = document.getElementById(`lbl-p2`);
+      const lblQ2 = document.getElementById(`lbl-q2`);
+      const dotE2 = document.getElementById(`dot-e2`);
+      const lblE2 = document.getElementById(`lbl-e2`);
+      const arrow = document.getElementById(`move-arrow`);
+      const box = document.getElementById(`sd-analysis-box`);
+
+      if (!d2 || !s2 || !projP || !projQ || !dotE2 || !box) return;
+
+      // Reset defaults
+      d2.setAttribute(`opacity`, `0`);
+      lblD2.setAttribute(`opacity`, `0`);
+      s2.setAttribute(`opacity`, `0`);
+      lblS2.setAttribute(`opacity`, `0`);
+      lblP2.setAttribute(`opacity`, `0`);
+      lblQ2.setAttribute(`opacity`, `0`);
+      lblE2.setAttribute(`opacity`, `0`);
+      arrow.setAttribute(`opacity`, `0`);
+      d1.setAttribute(`stroke`, `var(--data-context)`);
+      s1.setAttribute(`stroke`, `var(--data-context)`);
+
+      if (idx === 0) {
+        d1.setAttribute(`stroke`, `var(--data-1)`);
+        s1.setAttribute(`stroke`, `var(--data-2)`);
+        projP.setAttribute(`y1`, `160`); projP.setAttribute(`y2`, `160`); projP.setAttribute(`x2`, `250`);
+        projQ.setAttribute(`x1`, `250`); projQ.setAttribute(`x2`, `250`); projQ.setAttribute(`y1`, `160`);
+        dotE2.setAttribute(`cx`, `250`); dotE2.setAttribute(`cy`, `160`);
+        box.innerHTML = `<h4>原初市場均衡：無變動傾向</h4><p style="margin:0;">在均衡價格 <i>P</i><sub>1</sub> 下，市場需求量等於供應量（<i>Q</i><sub>d</sub> = <i>Q</i><sub>s</sub> = <i>Q</i><sub>1</sub>），既無超額需求亦無超額供應，市場達成結清。</p>`;
+      } else if (idx === 1) {
+        d1.setAttribute(`stroke`, `var(--data-1)`);
+        projP.setAttribute(`y1`, `205`); projP.setAttribute(`y2`, `205`); projP.setAttribute(`x2`, `310`);
+        projQ.setAttribute(`x1`, `310`); projQ.setAttribute(`x2`, `310`); projQ.setAttribute(`y1`, `205`);
+        dotE2.setAttribute(`cx`, `310`); dotE2.setAttribute(`cy`, `205`);
+        lblP2.setAttribute(`y`, `209`); lblP2.setAttribute(`opacity`, `1`);
+        lblQ2.setAttribute(`x`, `304`); lblQ2.setAttribute(`opacity`, `1`);
+        lblE2.setAttribute(`x`, `318`); lblE2.setAttribute(`y`, `198`); lblE2.setAttribute(`opacity`, `1`);
+        arrow.setAttribute(`opacity`, `1`);
+        box.innerHTML = `<h4>自身價格下跌：沿需求曲線移動（需求量增加）</h4><p style="margin:0;">當價格由 <i>P</i><sub>1</sub> 跌至 <i>P</i><sub>2</sub>，整條 <i>D</i><sub>1</sub> 曲線位置<strong>不變</strong>，僅點沿著 <i>D</i><sub>1</sub> 向右下移至 <i>E</i><sub>2</sub>（<i>Q</i><sub>1</sub> → <i>Q</i><sub>2</sub>）。切記：這稱為「需求量增加」，而非「需求增加」！</p>`;
+      } else if (idx === 2) {
+        d2.setAttribute(`x1`, `160`); d2.setAttribute(`y1`, `45`); d2.setAttribute(`x2`, `420`); d2.setAttribute(`y2`, `240`);
+        d2.setAttribute(`opacity`, `1`);
+        lblD2.setAttribute(`x`, `424`); lblD2.setAttribute(`y`, `243`); lblD2.setAttribute(`opacity`, `1`);
+        s1.setAttribute(`stroke`, `var(--data-2)`);
+        // Intersection approx: D2 y-240 = 0.75*(x-420); S1 y-55 = -0.75*(x-390) => x=280, y=137
+        projP.setAttribute(`y1`, `137`); projP.setAttribute(`y2`, `137`); projP.setAttribute(`x2`, `280`);
+        projQ.setAttribute(`x1`, `280`); projQ.setAttribute(`x2`, `280`); projQ.setAttribute(`y1`, `137`);
+        dotE2.setAttribute(`cx`, `280`); dotE2.setAttribute(`cy`, `137`);
+        lblP2.setAttribute(`y`, `141`); lblP2.setAttribute(`opacity`, `1`);
+        lblQ2.setAttribute(`x`, `274`); lblQ2.setAttribute(`opacity`, `1`);
+        lblE2.setAttribute(`x`, `288`); lblE2.setAttribute(`y`, `130`); lblE2.setAttribute(`opacity`, `1`);
+        box.innerHTML = `<h4>外生變數變動：整條需求曲線右移（需求增加）</h4><p style="margin:0;">受替代品加價或收入增加（高檔品）刺激，在任何同一價格下買家願買更多，<i>D</i><sub>1</sub> 整條右移至 <i>D</i><sub>2</sub>。在供應不變下，新均衡點 <i>E</i><sub>2</sub> 的價格上升（<i>P</i><sub>1</sub> → <i>P</i><sub>2</sub>）且交易量上升（<i>Q</i><sub>1</sub> → <i>Q</i><sub>2</sub>）。</p>`;
+      } else {
+        d2.setAttribute(`x1`, `140`); d2.setAttribute(`y1`, `45`); d2.setAttribute(`x2`, `410`); d2.setAttribute(`y2`, `247`);
+        d2.setAttribute(`opacity`, `1`);
+        lblD2.setAttribute(`x`, `414`); lblD2.setAttribute(`y`, `250`); lblD2.setAttribute(`opacity`, `1`);
+        s2.setAttribute(`x1`, `190`); s2.setAttribute(`y1`, `265`); s2.setAttribute(`x2`, `430`); s2.setAttribute(`y2`, `85`);
+        s2.setAttribute(`opacity`, `1`);
+        lblS2.setAttribute(`x`, `434`); lblS2.setAttribute(`y`, `88`); lblS2.setAttribute(`opacity`, `1`);
+        // D2: slope 0.75 at (140,45) -> y = 0.75x - 60. S2: slope -0.75 at (190,265) -> y = -0.75x + 407.5 => 1.5x = 467.5 => x=312, y=174
+        projP.setAttribute(`y1`, `174`); projP.setAttribute(`y2`, `174`); projP.setAttribute(`x2`, `312`);
+        projQ.setAttribute(`x1`, `312`); projQ.setAttribute(`x2`, `312`); projQ.setAttribute(`y1`, `174`);
+        dotE2.setAttribute(`cx`, `312`); dotE2.setAttribute(`cy`, `174`);
+        lblP2.setAttribute(`y`, `178`); lblP2.setAttribute(`opacity`, `1`);
+        lblQ2.setAttribute(`x`, `306`); lblQ2.setAttribute(`opacity`, `1`);
+        lblE2.setAttribute(`x`, `320`); lblE2.setAttribute(`y`, `167`); lblE2.setAttribute(`opacity`, `1`);
+        box.innerHTML = `<h4>高科技產品演進：<i>S</i> 增幅大於 <i>D</i> 增幅</h4><p style="margin:0;">消費者對電動車等高科技產品需求增加（<i>D</i><sub>1</sub> → <i>D</i><sub>2</sub>），但量產技術突破令供應增幅更為顯著（<i>S</i><sub>1</sub> → <i>S</i><sub>2</sub>）。結果均衡交易量大增（<i>Q</i><sub>1</sub> → <i>Q</i><sub>2</sub>），而均衡價格反而下降（<i>P</i><sub>1</sub> → <i>P</i><sub>2</sub>）！</p>`;
+      }
+    }
+
+    /* =========================================================================
+       LAB B: TOTAL EXPENDITURE RECTANGLE METHOD & ARC ELASTICITY
+       ========================================================================= */
+    function setTEPreset(mode) {
+      const edSlider = document.getElementById(`slider-ed`);
+      if (!edSlider) return;
+      if (mode === `inelastic`) edSlider.value = `0.5`;
+      else if (mode === `unitary`) edSlider.value = `1.0`;
+      else edSlider.value = `1.8`;
+      updateTELab();
+    }
+
+    function updateTELab() {
+      const p2Slider = document.getElementById(`slider-p2`);
+      const edSlider = document.getElementById(`slider-ed`);
+      if (!p2Slider || !edSlider) return;
+
+      const P1 = 20;
+      const Q1 = 100;
+      const P2 = parseFloat(p2Slider.value);
+      const targetEd = parseFloat(edSlider.value);
+
+      // Compute Q2 from target arc elasticity:
+      // pctP = (P2 - P1) / ((P1 + P2)/2)
+      const pctP = (P2 - P1) / ((P1 + P2) / 2);
+      // targetEd = -pctQ / pctP => pctQ = -targetEd * pctP
+      // (Q2 - Q1) / ((Q1 + Q2)/2) = pctQ => let k = pctQ / 2 => Q2 - Q1 = k*(Q1+Q2) => Q2*(1-k) = Q1*(1+k)
+      const pctQ = -targetEd * pctP;
+      const k = pctQ / 2;
+      let Q2 = Math.round(Q1 * (1 + k) / (1 - k));
+      if (Q2 < 10) Q2 = 10;
+
+      // Actual arc Ed rounded
+      const actualPctQ = Math.abs((Q2 - Q1) / ((Q1 + Q2) / 2));
+      const actualEd = actualPctQ / pctP;
+
+      const TE1 = P1 * Q1;
+      const TE2 = P2 * Q2;
+      const dTE = TE2 - TE1;
+      const gainArea = Q2 * (P2 - P1);
+      const lossArea = (Q1 - Q2) * P1;
+
+      const valP2El = document.getElementById(`val-p2`);
+      const valEdType = document.getElementById(`val-ed-type`);
+      const outEd = document.getElementById(`out-ed`);
+      const outDte = document.getElementById(`out-dte`);
+      const outGain = document.getElementById(`out-gain`);
+      const outLoss = document.getElementById(`out-loss`);
+      const concl = document.getElementById(`te-conclusion`);
+
+      if (valP2El) valP2El.textContent = `$${P2}`;
+      if (outEd) outEd.textContent = actualEd.toFixed(2);
+      if (outDte) {
+        outDte.textContent = `${dTE >= 0 ? `+` : `-`}$${Math.abs(dTE)}`;
+        outDte.style.color = dTE > 0 ? `var(--data-2)` : (dTE < 0 ? `var(--data-4)` : `var(--primary)`);
+      }
+      if (outGain) outGain.textContent = `$${gainArea}`;
+      if (outLoss) outLoss.textContent = `$${lossArea}`;
+
+      let regimeText = ``;
+      if (actualEd < 0.95) {
+        if (valEdType) valEdType.innerHTML = `低彈性 (<i>E</i><sub>d</sub> &lt; 1)`;
+        regimeText = `由於 <i>E</i><sub>d</sub> = ${actualEd.toFixed(2)} &lt; 1（低彈性），加價帶來的「得益面積 ($${gainArea})」大於減量「損失面積 ($${lossArea})」，故總支出上升 $${dTE}。`;
+      } else if (actualEd > 1.05) {
+        if (valEdType) valEdType.innerHTML = `高彈性 (<i>E</i><sub>d</sub> &gt; 1)`;
+        regimeText = `由於 <i>E</i><sub>d</sub> = ${actualEd.toFixed(2)} &gt; 1（高彈性），加價帶來的「得益面積 ($${gainArea})」小於減量「損失面積 ($${lossArea})」，故總支出下跌 $${Math.abs(dTE)}。`;
+      } else {
+        if (valEdType) valEdType.innerHTML = `接近單一彈性 (<i>E</i><sub>d</sub> ≈ 1)`;
+        regimeText = `當 <i>E</i><sub>d</sub> ≈ 1（單一彈性），加價「得益面積 ($${gainArea})」與減量「損失面積 ($${lossArea})」大致抵銷，總支出變化極微（${dTE >= 0 ? `+` : `-`}$${Math.abs(dTE)}）。`;
+      }
+      if (concl) concl.innerHTML = `<p style="margin:0; font-weight:700;">${regimeText}</p>`;
+
+      // Update SVG Geometry
+      // Map Q in [0, 120] -> x in [56, 416] (scale 3px per unit)
+      // Map P in [0, 40] -> y in [292, 52] (scale 6px per $)
+      const x1 = 56 + Q1 * 3; // 356
+      const y1 = 292 - P1 * 6; // 172
+      const x2 = 56 + Q2 * 3;
+      const y2 = 292 - P2 * 6;
+
+      const rectCommon = document.getElementById(`rect-common`);
+      const rectGain = document.getElementById(`rect-gain`);
+      const rectLoss = document.getElementById(`rect-loss`);
+      const pt1 = document.getElementById(`te-pt1`);
+      const pt2 = document.getElementById(`te-pt2`);
+      const dLine = document.getElementById(`te-demand-line`);
+      const dLbl = document.getElementById(`te-demand-lbl`);
+      const p1Line = document.getElementById(`te-p1-line`);
+      const q1Line = document.getElementById(`te-q1-line`);
+      const p2Line = document.getElementById(`te-p2-line`);
+      const q2Line = document.getElementById(`te-q2-line`);
+      const lblP1 = document.getElementById(`te-lbl-p1`);
+      const lblP2 = document.getElementById(`te-lbl-p2`);
+      const lblQ1 = document.getElementById(`te-lbl-q1`);
+      const lblQ2 = document.getElementById(`te-lbl-q2`);
+      const lblGain = document.getElementById(`te-lbl-gain`);
+      const lblLoss = document.getElementById(`te-lbl-loss`);
+
+      if (rectCommon) {
+        rectCommon.setAttribute(`x`, `56`);
+        rectCommon.setAttribute(`y`, String(y1));
+        rectCommon.setAttribute(`width`, String(Math.max(0, x2 - 56)));
+        rectCommon.setAttribute(`height`, String(292 - y1));
+      }
+      if (rectGain) {
+        rectGain.setAttribute(`x`, `56`);
+        rectGain.setAttribute(`y`, String(y2));
+        rectGain.setAttribute(`width`, String(Math.max(0, x2 - 56)));
+        rectGain.setAttribute(`height`, String(Math.max(0, y1 - y2)));
+      }
+      if (rectLoss) {
+        rectLoss.setAttribute(`x`, String(x2));
+        rectLoss.setAttribute(`y`, String(y1));
+        rectLoss.setAttribute(`width`, String(Math.max(0, x1 - x2)));
+        rectLoss.setAttribute(`height`, String(292 - y1));
+      }
+      if (pt1) { pt1.setAttribute(`cx`, String(x1)); pt1.setAttribute(`cy`, String(y1)); }
+      if (pt2) { pt2.setAttribute(`cx`, String(x2)); pt2.setAttribute(`cy`, String(y2)); }
+
+      // Extend secant line cleanly across the quadrant
+      const dx = x1 - x2;
+      const dy = y1 - y2;
+      const lineXStart = Math.max(70, x2 - dx * 0.45);
+      const lineYStart = Math.max(36, y2 - dy * 0.45);
+      const lineXEnd = Math.min(430, x1 + dx * 0.35);
+      const lineYEnd = Math.min(282, y1 + dy * 0.35);
+
+      if (dLine) {
+        dLine.setAttribute(`x1`, String(lineXStart));
+        dLine.setAttribute(`y1`, String(lineYStart));
+        dLine.setAttribute(`x2`, String(lineXEnd));
+        dLine.setAttribute(`y2`, String(lineYEnd));
+      }
+      if (dLbl) { dLbl.setAttribute(`x`, String(lineXEnd + 4)); dLbl.setAttribute(`y`, String(lineYEnd + 4)); }
+
+      if (p1Line) { p1Line.setAttribute(`y1`, String(y1)); p1Line.setAttribute(`y2`, String(y1)); p1Line.setAttribute(`x2`, String(x1)); }
+      if (q1Line) { q1Line.setAttribute(`x1`, String(x1)); q1Line.setAttribute(`x2`, String(x1)); q1Line.setAttribute(`y1`, String(y1)); }
+      if (p2Line) { p2Line.setAttribute(`y1`, String(y2)); p2Line.setAttribute(`y2`, String(y2)); p2Line.setAttribute(`x2`, String(x2)); }
+      if (q2Line) { q2Line.setAttribute(`x1`, String(x2)); q2Line.setAttribute(`x2`, String(x2)); q2Line.setAttribute(`y1`, String(y2)); }
+
+      if (lblP1) lblP1.setAttribute(`y`, String(y1 + 4));
+      if (lblP2) lblP2.setAttribute(`y`, String(y2 + 4));
+      if (lblQ1) lblQ1.setAttribute(`x`, String(x1 - 8));
+      if (lblQ2) lblQ2.setAttribute(`x`, String(x2 - 8));
+
+      if (lblGain) {
+        lblGain.setAttribute(`x`, String(56 + (x2 - 56) / 2 - 14));
+        lblGain.setAttribute(`y`, String(y2 + (y1 - y2) / 2 + 5));
+      }
+      if (lblLoss) {
+        lblLoss.setAttribute(`x`, String(x2 + (x1 - x2) / 2 - 14));
+        lblLoss.setAttribute(`y`, String(y1 + (292 - y1) / 2 + 5));
+        lblLoss.setAttribute(`opacity`, (x1 - x2) > 22 ? `1` : `0`);
+      }
+    }
+
+    /* =========================================================================
+       MC RENDERING & INTERACTION
+       ========================================================================= */
+    function renderMCList() {
+      const container = document.getElementById(`mc-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      MC_QUESTIONS.forEach(function (q) {
+        const chosen = appState.mcAnswers[q.id];
+        const isAnswered = chosen !== undefined && chosen !== null;
+        const isCorrect = isAnswered && chosen === q.correct;
+
+        let cardCls = `mc-card`;
+        let statusChip = `<span class="chip">未作答</span>`;
+        if (isAnswered) {
+          cardCls += isCorrect ? ` is-correct` : ` is-wrong`;
+          statusChip = isCorrect
+            ? `<span class="chip chip-teal">答對 +1 分</span>`
+            : `<span class="chip chip-error">答錯｜已拆解陷阱</span>`;
+        }
+
+        let optsHtml = ``;
+        q.options.forEach(function (optText, idx) {
+          let optCls = `mc-opt-btn`;
+          if (isAnswered) {
+            if (idx === q.correct) optCls += ` opt-correct`;
+            else if (idx === chosen) optCls += ` opt-wrong`;
+          }
+          optsHtml += `
+            <button
+              type="button"
+              class="${optCls}"
+              ${isAnswered ? `disabled` : ``}
+              onclick="answerMC(${q.id}, ${idx})"
+            >
+              <span class="mc-opt-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        let fbHtml = ``;
+        if (isAnswered) {
+          if (isCorrect) {
+            fbHtml = `
+              <div class="mc-feedback fb-correct">
+                <div class="fb-cheer">
+                  <i data-lucide="award" aria-hidden="true"></i>
+                  <span>${q.cheer}</span>
+                </div>
+                <div><strong>正答邏輯：</strong>${q.explain}</div>
+                <div class="fb-trap"><strong>避坑備忘：</strong>${q.trap}</div>
+              </div>
+            `;
+          } else {
+            fbHtml = `
+              <div class="mc-feedback fb-wrong">
+                <div class="fb-cheer" style="color:var(--error);">
+                  <i data-lucide="zap" aria-hidden="true"></i>
+                  <span>差一點就答中！這正正是考評局高頻失分陷阱，看完以下拆解下次必定秒殺！</span>
+                </div>
+                <div class="fb-trap"><strong>誘答陷阱拆解：</strong>${q.trap}</div>
+                <div><strong>正確答案 (${letters[q.correct]})：</strong>${q.explain}</div>
+              </div>
+            `;
+          }
+        }
+
+        html += `
+          <article class="${cardCls}" id="mc-card-${q.id}">
+            <div class="mc-meta">
+              <span class="mc-num">第 ${q.id} 題｜${q.topic}</span>
+              ${statusChip}
+            </div>
+            <p class="mc-stem">${q.stem}</p>
+            ${q.tableHtml || ``}
+            <div class="mc-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function answerMC(qId, optIdx) {
+      if (appState.mcAnswers[qId] !== undefined) return;
+      startTimerIfNeeded();
+      appState.mcAnswers[qId] = optIdx;
+      renderMCList();
+      updateSummaryAndHUD();
+      persistState();
+
+      const stats = getScoreCount();
+      if (stats.answeredCount === MC_QUESTIONS.length) {
+        stopTimer();
+        if (!appState.celebrated) {
+          appState.celebrated = true;
+          persistState();
+          launchCelebration();
+        }
+      }
+    }
+
+    function handleResetMC(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i> 再按一次確認清空並重計`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重做全部 MC`;
+      appState.mcAnswers = {};
+      appState.elapsedSeconds = 0;
+      appState.celebrated = false;
+      stopTimer();
+      renderMCList();
+      updateSummaryAndHUD();
+      persistState();
+    }
+
+    /* =========================================================================
+       PAPER 2 ESSAY ACCORDIONS
+       ========================================================================= */
+    function renderEssays() {
+      const container = document.getElementById(`essay-container`);
+      if (!container) return;
+
+      let html = ``;
+      ESSAY_QUESTIONS.forEach(function (eq) {
+        let partsHtml = ``;
+        eq.parts.forEach(function (part) {
+          const draft = appState.essayDrafts[part.id] || ``;
+          const lv2Items = part.lv2.map(function (t) { return `<li>${t}</li>`; }).join(``);
+          const lv4Items = part.lv4.map(function (t) { return `<li>${t}</li>`; }).join(``);
+
+          partsHtml += `
+            <div class="essay-accordion">
+              <button
+                type="button"
+                class="essay-acc-btn"
+                aria-expanded="false"
+                aria-controls="panel-${part.id}"
+                onclick="toggleEssayPart('${part.id}', this)"
+              >
+                <span>${part.label}</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="essay-acc-panel" id="panel-${part.id}">
+                <div class="input-group">
+                  <label class="input-label" for="draft-${part.id}">先擬定你的關鍵字草稿（自動保存）：</label>
+                  <textarea
+                    id="draft-${part.id}"
+                    class="essay-draft-area"
+                    placeholder="寫下你打算使用的經濟學概念、傳導方向或公式……"
+                    oninput="saveEssayDraft('${part.id}', this.value)"
+                  >${draft}</textarea>
+                </div>
+                <div class="essay-rubric-grid">
+                  <div class="rubric-box rubric-lv2">
+                    <h5 style="color:var(--primary);">
+                      <i data-lucide="shield-check" aria-hidden="true"></i>
+                      Level 2 保底關鍵字（必須寫出）
+                    </h5>
+                    <ul>${lv2Items}</ul>
+                  </div>
+                  <div class="rubric-box rubric-lv4">
+                    <h5 style="color:var(--tertiary);">
+                      <i data-lucide="star" aria-hidden="true"></i>
+                      Level 4+ 摘星傳導邏輯（滿分答題鏈）
+                    </h5>
+                    <ul>${lv4Items}</ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <article class="essay-card">
+            <div>
+              <h3 style="margin:0 0 var(--space-xs); color:var(--primary);">${eq.title}</h3>
+              <p style="margin:0; color:var(--on-surface-variant);">${eq.context}</p>
+            </div>
+            ${partsHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleEssayPart(partId, btn) {
+      const panel = document.getElementById(`panel-${partId}`);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.contains(`open`);
+      if (isOpen) {
+        panel.classList.remove(`open`);
+        btn.setAttribute(`aria-expanded`, `false`);
+      } else {
+        panel.classList.add(`open`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      }
+    }
+
+    function saveEssayDraft(partId, val) {
+      appState.essayDrafts[partId] = val;
+      persistState();
+    }
+
+    /* =========================================================================
+       SUMMARY, BADGE, SCORECARD COPY & LEADERBOARD
+       ========================================================================= */
+    function updateSummaryAndHUD() {
+      const stats = getScoreCount();
+      const total = MC_QUESTIONS.length;
+      const pct = Math.round((stats.correctCount / total) * 100);
+      const progPct = Math.round((stats.answeredCount / total) * 100);
+      const lvl = computeLevel(stats.correctCount);
+      const displayName = appState.studentName || `未命名學員`;
+
+      const hudProg = document.getElementById(`hud-progress`);
+      const hudScore = document.getElementById(`hud-score`);
+      const hudTimer = document.getElementById(`hud-timer`);
+      const barLabel = document.getElementById(`mc-bar-label`);
+      const barPct = document.getElementById(`mc-bar-pct`);
+      const barFill = document.getElementById(`mc-progress-fill`);
+
+      if (hudProg) hudProg.textContent = `${stats.answeredCount} / ${total}`;
+      if (hudScore) hudScore.textContent = `${stats.correctCount} 分`;
+      if (hudTimer) hudTimer.textContent = formatTime(appState.elapsedSeconds);
+      if (barLabel) barLabel.textContent = `作答進度：${stats.answeredCount} / ${total} 題（目前已對 ${stats.correctCount} 題）`;
+      if (barPct) barPct.textContent = `${progPct}%`;
+      if (barFill) barFill.style.width = `${progPct}%`;
+
+      // Badge Update
+      const badgeBox = document.getElementById(`mastery-badge-box`);
+      const badgeChip = document.getElementById(`badge-status-chip`);
+      const badgeTitle = document.getElementById(`badge-title`);
+      const badgeDesc = document.getElementById(`badge-desc`);
+      const badgeIcon = document.getElementById(`badge-icon`);
+      const replayBtn = document.getElementById(`replay-fx-btn`);
+
+      if (badgeBox && badgeChip && badgeTitle && badgeDesc && badgeIcon) {
+        if (stats.answeredCount === total) {
+          badgeBox.classList.remove(`locked`);
+          badgeChip.textContent = `已解鎖｜${displayName} 專屬通關徽章`;
+          badgeChip.className = `chip chip-teal`;
+          badgeTitle.textContent = `供求與彈性解碼大師（${lvl.code}）`;
+          badgeDesc.textContent = `恭喜 ${displayName} 以 ${formatTime(appState.elapsedSeconds)} 完成全部 15 題特訓，取得 ${stats.correctCount}/15（${pct}%）！`;
+          badgeIcon.setAttribute(`data-lucide`, `award`);
+          if (replayBtn) replayBtn.style.display = `inline-flex`;
+        } else {
+          badgeBox.classList.add(`locked`);
+          badgeChip.textContent = `尚未解鎖（尚欠 ${total - stats.answeredCount} 題 MC）`;
+          badgeChip.className = `chip`;
+          badgeTitle.textContent = `成就徽章：供求與彈性解碼大師`;
+          badgeDesc.textContent = `完成所有 15 條 MC 特訓題後，將自動觸發通關煙花慶典並頒發專屬電子徽章！`;
+          badgeIcon.setAttribute(`data-lucide`, `lock`);
+          if (replayBtn) replayBtn.style.display = `none`;
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Score Card Preview Update
+      const cName = document.getElementById(`card-name`);
+      const cScore = document.getElementById(`card-score`);
+      const cTime = document.getElementById(`card-time`);
+      const cLevel = document.getElementById(`card-level`);
+      const cBadge = document.getElementById(`card-grade-badge`);
+      const cWeak = document.getElementById(`card-weakness`);
+
+      if (cName) cName.textContent = displayName;
+      if (cScore) cScore.textContent = `${stats.correctCount} / ${total} (${pct}%)`;
+      if (cTime) cTime.textContent = formatTime(appState.elapsedSeconds);
+      if (cLevel) cLevel.textContent = stats.answeredCount === total ? lvl.label : `進行中 (${stats.answeredCount}/15)`;
+      if (cBadge) cBadge.textContent = stats.answeredCount === total ? `DSE 預估評級：${lvl.code}` : `評級：作答中`;
+
+      if (cWeak) {
+        if (stats.answeredCount === 0) {
+          cWeak.textContent = `完成 MC 題目後，系統會在此自動標記失分課題及對應卷二必背折疊單元。`;
+        } else if (stats.wrongList.length === 0) {
+          cWeak.textContent = `目前零失誤！請保持專注，並挑戰模組三的 Level 4+ 卷二傳導鏈結構題。`;
+        } else {
+          cWeak.textContent = `需重點溫習題目：${stats.wrongList.join(`、`) }。建議立即重溫對應互動實驗室及卷二評分準則。`;
+        }
+      }
+    }
+
+    function buildScoreCardText() {
+      const stats = getScoreCount();
+      const total = MC_QUESTIONS.length;
+      const pct = Math.round((stats.correctCount / total) * 100);
+      const lvl = computeLevel(stats.correctCount);
+      const displayName = appState.studentName || `未命名學員`;
+      const weakText = stats.wrongList.length > 0 ? stats.wrongList.join(`、`) : `無（全部答對！）`;
+
+      return [
+        `【DSE 經濟科 Day 2（CH3–CH5 供求與彈性）特訓成績卡】`,
+        `學員姓名／暱稱：${displayName}`,
+        `MC 得分：${stats.correctCount} / ${total}（準確率 ${pct}%，已完成 ${stats.answeredCount} 題）`,
+        `完成用時：${formatTime(appState.elapsedSeconds)}`,
+        `DSE 評級評估：${lvl.label}`,
+        `LV2／LV4+ 達標狀態：${stats.correctCount >= 10 ? `已達 LV4+ 摘星水準` : (stats.correctCount >= 6 ? `已達 LV2 保底，向 LV4+ 衝刺` : `尚待鞏固基礎，重溫圖解後再戰`)}`,
+        `弱題剖析：${weakText}`
+      ].join(`\n`);
+    }
+
+    function copyScoreCard() {
+      const text = buildScoreCardText();
+      const toast = document.getElementById(`copy-toast`);
+
+      function showOk() {
+        if (toast) toast.textContent = `已成功複製成績卡到剪貼簿！現在可直接貼上交功課或傳給老師。`;
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(showOk).catch(function () {
+          fallbackCopy(text, showOk);
+        });
+      } else {
+        fallbackCopy(text, showOk);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        cb();
+      } catch (e) {
+        const toast = document.getElementById(`copy-toast`);
+        if (toast) toast.textContent = `未能自動存取剪貼簿，請手動記錄成績卡內容。`;
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById(`leaderboard-tbody`);
+      if (!tbody) return;
+
+      const list = BENCHMARK_LEADERBOARD.slice();
+      if (appState.leaderboardEntry) {
+        list.push(appState.leaderboardEntry);
+      }
+
+      list.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.timeSec - b.timeSec;
+      });
+
+      let html = ``;
+      list.forEach(function (row, idx) {
+        const isMe = row.id === `me`;
+        const rankNum = idx + 1;
+        html += `
+          <tr class="${isMe ? `is-me` : ``}">
+            <td><span class="rank-medal ${rankNum === 1 ? `rank-1` : ``}">${rankNum}</span></td>
+            <td>${row.name}${isMe ? `（你）` : ``}</td>
+            <td>${row.score} / 15</td>
+            <td>${formatTime(row.timeSec)}</td>
+            <td><span class="chip ${isMe ? `chip-teal` : ``}">${row.level}</span></td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function submitToLeaderboard() {
+      const lbMsg = document.getElementById(`lb-feedback`);
+      const stats = getScoreCount();
+      if (!appState.studentName) {
+        if (lbMsg) {
+          lbMsg.textContent = `請先在頁面頂部輸入你的姓名／暱稱，再登錄龍虎榜！`;
+          lbMsg.style.color = `var(--error)`;
+        }
+        return;
+      }
+      if (stats.answeredCount === 0) {
+        if (lbMsg) {
+          lbMsg.textContent = `請至少作答 1 題 MC 再登錄龍虎榜！`;
+          lbMsg.style.color = `var(--warning)`;
+        }
+        return;
+      }
+
+      const lvl = computeLevel(stats.correctCount);
+      appState.leaderboardEntry = {
+        id: `me`,
+        name: appState.studentName,
+        score: stats.correctCount,
+        timeSec: appState.elapsedSeconds,
+        level: lvl.code
+      };
+      renderLeaderboard();
+      persistState();
+
+      if (lbMsg) {
+        lbMsg.textContent = `已將 ${appState.studentName}（${stats.correctCount}/15，用時 ${formatTime(appState.elapsedSeconds)}）登錄至全班龍虎榜！`;
+        lbMsg.style.color = `var(--tertiary)`;
+      }
+    }
+
+    /* =========================================================================
+       FULL-SCREEN FIREWORKS & CONFETTI CELEBRATION ANIMATION
+       ========================================================================= */
+    function launchCelebration() {
+      if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        return;
+      }
+      const canvas = document.getElementById(`celebration-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.add(`active`);
+
+      if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+
+      // Read palette colors from CSS tokens
+      const styles = getComputedStyle(document.documentElement);
+      const colors = [
+        styles.getPropertyValue(`--primary`).trim(),
+        styles.getPropertyValue(`--tertiary-bright`).trim(),
+        styles.getPropertyValue(`--accent-gold`).trim(),
+        styles.getPropertyValue(`--accent-sky`).trim(),
+        styles.getPropertyValue(`--data-4`).trim()
+      ];
+
+      const particles = [];
+
+      // Spawn confetti strips
+      for (let i = 0; i < 130; i++) {
+        particles.push({
+          type: `confetti`,
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4.5,
+          size: 6 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+
+      // Spawn 4 firework bursts
+      function spawnBurst(cx, cy) {
+        for (let k = 0; k < 48; k++) {
+          const angle = (Math.PI * 2 * k) / 48;
+          const speed = 2.5 + Math.random() * 5.5;
+          particles.push({
+            type: `spark`,
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3 + Math.random() * 3,
+            color: colors[k % colors.length],
+            alpha: 1
+          });
+        }
+      }
+
+      spawnBurst(canvas.width * 0.25, canvas.height * 0.28);
+      spawnBurst(canvas.width * 0.75, canvas.height * 0.26);
+      setTimeout(function () { spawnBurst(canvas.width * 0.5, canvas.height * 0.22); }, 550);
+      setTimeout(function () { spawnBurst(canvas.width * 0.38, canvas.height * 0.34); }, 1100);
+
+      const startTime = performance.now();
+      const maxDuration = 4500;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.type === `spark`) {
+            p.vy += 0.08;
+            p.alpha -= 0.016;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            p.rot += p.vrot;
+            if (elapsed > 3200) p.alpha -= 0.025;
+            if (p.y > canvas.height + 30 || p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (elapsed < maxDuration && particles.length > 0) {
+          celebrationAnimId = requestAnimationFrame(frame);
+        } else {
+          canvas.classList.remove(`active`);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      celebrationAnimId = requestAnimationFrame(frame);
+    }
+
+    /* =========================================================================
+       INITIALIZATION & STATE HYDRATION
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Proceed cleanly with default state
+        }
+      }
+
+      const nameInp = document.getElementById(`student-name-input`);
+      if (nameInp && appState.studentName) {
+        nameInp.value = appState.studentName;
+        const msg = document.getElementById(`name-status-msg`);
+        if (msg) {
+          msg.textContent = `歡迎回來，${appState.studentName}！已為你恢復特訓進度。`;
+          msg.style.color = `var(--tertiary)`;
+        }
+      }
+
+      setSDScenario(0);
+      updateTELab();
+      renderMCList();
+      renderEssays();
+      renderLeaderboard();
+      updateSummaryAndHUD();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
