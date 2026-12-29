@@ -185,8 +185,11 @@
               <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
                 <div id="dashMacroBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
-            </div>
-
+const microItems = trackable.filter(i => i.sectionId === "micro");
+const microDone = microItems.filter(i => state.completed[i.id]).length;
+const microPct = microItems.length > 0 ? Math.round((microDone / microItems.length) * 100) : 0;
+document.getElementById("dashMicroCount").textContent = `${microDone} / ${microItems.length}`;
+document.getElementById("dashMicroBar").style.width = `${microPct}%`;
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500">自訂考試日期</p>
               <p class="text-xs text-slate-400 mt-1">設定後自動儲存在你的裝置</p>
@@ -546,7 +549,7 @@
       const macroDone = macroItems.filter(i => state.completed[i.id]).length;
       const macroPct = macroItems.length > 0 ? Math.round((macroDone / macroItems.length) * 100) : 0;
       document.getElementById("dashMacroCount").textContent = `${macroDone} / ${macroItems.length}`;
-      document.getElementById("dashMacroBar").style.width = `${macroPct}%`;
+      document.getElementById("").style.width = `${macroPct}%`;
     }
 
     function updateCountdown() {
