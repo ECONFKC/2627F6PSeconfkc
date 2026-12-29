@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>第三輯：政府預算、財政政策與貨幣政策｜香港中學文憑試經濟科溫習專頁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter base adapted to Imperial Purple & Emerald Gold */
+      --background: #faf7fc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1ebf7;
+      --surface-container-high: #e6ddf0;
+
+      --on-surface: #1b1426;
+      --on-surface-variant: #4f465c;
+
+      --outline: #c59b27;
+      --outline-variant: #dcd2e8;
+
+      --primary: #2d144b;
+      --on-primary: #faf7fc;
+      --primary-container: #ede4f7;
+      --on-primary-container: #2d144b;
+      --secondary: #0f6b4f;
+      --on-secondary: #ffffff;
+      --secondary-container: #e2f4ed;
+      --tertiary: #8a6209;
+      --error: #a62639;
+      --on-error: #ffffff;
+      --error-container: #fbe8eb;
+
+      --data-1: #2d144b;
+      --data-2: #0f6b4f;
+      --data-3: #b38010;
+      --data-4: #a62639;
+      --data-context: #b8adc7;
+
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #0f6b4f;
+      --warning: #9a6507;
+      --focus: #5a2b91;
+
+      --display-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Full-bleed Imperial Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      max-width: 62ch;
+      color: color-mix(in srgb, var(--on-primary) 84%, var(--primary));
+      margin: 0 0 var(--space-xl) 0;
+    }
+
+    /* Title Band Telemetry & One-Click Progress Code Bar */
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 55%, var(--primary));
+      align-items: end;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .hero-stat {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-md);
+    }
+    .hero-stat-label {
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 72%, var(--primary));
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .hero-stat-val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+      display: block;
+      line-height: 1.1;
+    }
+    .progress-code-box {
+      background: color-mix(in srgb, var(--on-primary) 8%, var(--primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, var(--primary));
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .progress-code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .progress-code-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .progress-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-field-group {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    .input-field-group label {
+      display: block;
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      margin-bottom: var(--space-xs);
+    }
+    .hero-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-feedback {
+      font-size: var(--label-size);
+      margin-top: var(--space-sm);
+      min-height: 1.25rem;
+      color: color-mix(in srgb, var(--outline) 85%, var(--on-primary));
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+    .btn-emerald {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-emerald:hover {
+      background: color-mix(in srgb, var(--secondary) 85%, var(--on-surface));
+    }
+    .btn-gold-on-dark {
+      background: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-gold-on-dark:hover {
+      background: color-mix(in srgb, var(--outline) 88%, var(--on-primary));
+    }
+    .btn-outline-on-dark {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--on-primary) 55%, var(--primary));
+    }
+    .btn-outline-on-dark:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-soft.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Layout Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Table of Contents / Study Strip */
+    .toc-strip {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      border-bottom-color: var(--outline);
+    }
+    .mastery-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 220px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .mastery-pct {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--secondary);
+      min-width: 3.2rem;
+      text-align: right;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Charter Figure Cards & Grids */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .figure-card-sub {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .badge-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .badge-emerald {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .badge-crimson {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Diagram Frame */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 280px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+    .diagram-caption.alert-mode {
+      border-left-color: var(--error);
+    }
+
+    /* Transmission Bridge (Diagram 4) */
+    .transmission-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bridge-column {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bridge-node {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+    .bridge-node.active-em {
+      border-left-color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .bridge-node.active-cr {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .bridge-arrow {
+      display: flex;
+      justify-content: center;
+      color: var(--tertiary);
+    }
+
+    /* Tax Calculator Inputs */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-wrap label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+    .tax-result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      display: block;
+    }
+
+    /* Flashcards Section */
+    .flashcard-shell {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .flashcard-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .flashcard-stage {
+      perspective: 1200px;
+      min-height: 320px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-xl);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flashcard-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--surface-container-low);
+      border-top-color: var(--secondary);
+      overflow-y: auto;
+    }
+    .flashcard-front-q {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .back-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .ms-box {
+      background: var(--secondary-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+    }
+    .trap-box {
+      background: var(--error-container);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md);
+    }
+    .ms-box h4, .trap-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.95rem;
+    }
+    .ms-box h4 { color: var(--secondary); }
+    .trap-box h4 { color: var(--error); }
+    .flashcard-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Quiz Section */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-stem {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-explanation {
+      display: none;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .quiz-explanation.visible {
+      display: block;
+    }
+    .quiz-explanation.wrong-exp {
+      border-left-color: var(--error);
+    }
+    .quiz-summary-banner {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Queries & Mobile Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .back-columns { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .tax-result-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .asymmetric-split { grid-template-columns: 1fr; }
+      .two-col-equal { grid-template-columns: 1fr; }
+      .transmission-layout { grid-template-columns: 1fr; }
+      .bridge-arrow { transform: rotate(90deg); }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md); }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .stat-strip { grid-template-columns: 1fr; gap: var(--space-sm); }
+      .flashcard-face { padding: var(--space-md); }
+      .flashcard-inner { min-height: 380px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .flashcard-inner.is-flipped {
+        transform: none;
+      }
+      .flashcard-inner.is-flipped .flashcard-front {
+        display: none;
+      }
+      .flashcard-inner.is-flipped .flashcard-back {
+        position: static;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Full-Bleed Imperial Purple Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="kicker-row">
+        <span class="kicker-tag">香港中學文憑試經濟科・中六核心溫習專輯</span>
+        <span class="kicker-tag">第三輯：第五至第七章</span>
+      </div>
+      <h1>政府預算、財政政策與貨幣政策</h1>
+      <p class="lede">
+        貫通宏觀經濟缺口閉合機制、賦稅原則與稅制判定，以及中央銀行透過公開市場操作與利率傳導調控總需求的完整考評體系。
+      </p>
+
+      <div class="hero-panel">
+        <div class="stat-strip">
+          <div class="hero-stat">
+            <span class="hero-stat-label">章節溫習完成度</span>
+            <span class="hero-stat-val" id="stat-chapters">0 / 3</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">閃卡掌握進度</span>
+            <span class="hero-stat-val" id="stat-cards">0 / 12</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">實戰測驗成績</span>
+            <span class="hero-stat-val" id="stat-quiz">0 / 8</span>
+          </div>
+        </div>
+
+        <!-- One-Click Progress Code System -->
+        <div class="progress-code-box">
+          <div class="progress-code-header">
+            <span class="progress-code-title">
+              <i data-lucide="key-round" aria-hidden="true" style="width:16px;height:16px;"></i>
+              一鍵進度碼備份與還原
+            </span>
+            <button type="button" class="btn btn-gold-on-dark" onclick="generateProgressCode()">
+              <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+              生成進度碼
+            </button>
+          </div>
+          <div class="progress-controls-row">
+            <div class="input-field-group">
+              <label for="progress-code-input">貼上進度碼以恢復學習紀錄</label>
+              <input type="text" id="progress-code-input" class="hero-input" placeholder="貼上 HKDSE-ECON3- 開頭之進度碼">
+            </div>
+            <button type="button" class="btn btn-outline-on-dark" onclick="importProgressCode()">
+              <i data-lucide="upload" aria-hidden="true" style="width:16px;height:16px;"></i>
+              載入進度
+            </button>
+          </div>
+          <div class="progress-feedback" id="progress-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Quick Navigation & Mastery Strip -->
+    <nav class="toc-strip" aria-label="章節快速導航">
+      <div class="toc-links">
+        <a class="toc-link" href="#ch5">第五章：宏觀缺口</a>
+        <a class="toc-link" href="#ch6">第六章：預算與稅制</a>
+        <a class="toc-link" href="#ch7">第七章：財策與貨策</a>
+        <a class="toc-link" href="#transmission">利率傳遞聯動</a>
+        <a class="toc-link" href="#flashcards">閃卡特訓</a>
+        <a class="toc-link" href="#quiz">實戰測驗</a>
+      </div>
+      <div class="mastery-bar-wrap">
+        <span style="font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant);">整體掌握</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+        <span class="mastery-pct" id="overall-progress-pct">0%</span>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 5: MACROECONOMIC EQUILIBRIUM & OUTPUT GAPS -->
+    <!-- ========================================================= -->
+    <section id="ch5" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第五章・宏觀經濟均衡與產出差距</span>
+          <h2>短期均衡偏離充分就業水平時，市場調節與政策介入如何閉合缺口</h2>
+          <p class="section-desc">
+            當短期總需求與短期總供應的相交點並未落在長期總供應曲線上，經濟體系便出現產出差距。考生必須準確區分「市場長期自動調節機制」與「政府透過政策管理總需求」兩條截然不同的曲線移動路徑。
+          </p>
+        </div>
+        <button type="button" class="btn btn-soft" id="btn-master-ch5" onclick="toggleChapterMastered('ch5')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          標記第五章已溫習
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>通縮（產出）差距</th>
+                <th>通脹（產出）差距</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>產出判定條件</strong></td>
+                <td>短期均衡實質產出 <strong>Y₀ &lt; Yf</strong></td>
+                <td>短期均衡實質產出 <strong>Y₀ &gt; Yf</strong></td>
+              </tr>
+              <tr>
+                <td><strong>要素市場狀況</strong></td>
+                <td>要素市場出現<strong>超額供應</strong>（存在失業問題）</td>
+                <td>要素市場出現<strong>超額需求</strong>（經濟過熱）</td>
+              </tr>
+              <tr>
+                <td><strong>長期自動調節</strong></td>
+                <td>要素價格向下調整 → 生產成本下降 → <strong>短期總供應向右移</strong> → 產出回復至 Yf，物價水平下跌</td>
+                <td>要素價格向上調整 → 生產成本上升 → <strong>短期總供應向左移</strong> → 產出回復至 Yf，物價水平上升</td>
+              </tr>
+              <tr>
+                <td><strong>政府介入方向</strong></td>
+                <td>推行<strong>擴張性政策</strong>，刺激總需求向右移至 Yf，物價水平上升</td>
+                <td>推行<strong>緊縮性政策</strong>，抑壓總需求向左移至 Yf，物價水平下降</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Gap Diagnostic Simulator -->
+        <div class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="card-title">宏觀缺口與調節路徑推演</h3>
+            <span class="badge-stamp" id="sim-gap-badge">通縮差距模擬</span>
+          </div>
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="sim-btn-def" onclick="setGapSim('deflationary', 'policy')">通縮差距＋擴張政策</button>
+            <button type="button" class="btn btn-soft" id="sim-btn-def-auto" onclick="setGapSim('deflationary', 'auto')">通縮差距＋自動調節</button>
+            <button type="button" class="btn btn-soft" id="sim-btn-inf" onclick="setGapSim('inflationary', 'policy')">通脹差距＋緊縮政策</button>
+            <button type="button" class="btn btn-soft" id="sim-btn-inf-auto" onclick="setGapSim('inflationary', 'auto')">通脹差距＋自動調節</button>
+          </div>
+          <div class="figure-card-sub" id="gap-sim-output">
+            <strong>因果推演步驟：</strong>
+            <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+              <li>經濟原處於通縮差距，實質產出 Y₀ 低於充分就業產出水平 Yf，伴隨失業問題。</li>
+              <li>政府減稅或增加開支（或央行買債降息），帶動私人消費、投資或政府開支上升。</li>
+              <li>總需求曲線向右移動至與短期總供應及長期總供應交於同一點。</li>
+              <li>最終結果：產出由 Y₀ 回升至 Yf，通縮差距消除，物價水平由 P₀ 上升至 P₁。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagrams 1 & 2 side by side -->
+      <div class="two-col-equal">
+        <!-- Diagram 1: Expansionary Fiscal Policy Closing Deflationary Gap -->
+        <article class="diagram-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 class="card-title">圖一：擴張性財政政策閉合通縮差距</h3>
+            <span class="badge-stamp badge-emerald">總需求右移</span>
+          </div>
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="d1-step-0" onclick="setDiagram1Step(0)">① 初始通縮差距</button>
+            <button type="button" class="btn btn-soft" id="d1-step-1" onclick="setDiagram1Step(1)">② 總需求右移閉合</button>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 340" role="img" aria-label="擴張性財政政策閉合通縮差距供需圖">
+              <defs>
+                <marker id="arrow-ink-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+                <marker id="arrow-em-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+              </defs>
+
+              <!-- Axes -->
+              <line x1="64" y1="280" x2="64" y2="26" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-1)" />
+              <line x1="64" y1="280" x2="452" y2="280" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-1)" />
+              <text x="64" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">物價水平</text>
+              <text x="456" y="284" text-anchor="start" font-size="13" font-weight="700" fill="var(--on-surface)">產出</text>
+              <text x="50" y="296" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">0</text>
+
+              <!-- LRAS -->
+              <line x1="260" y1="42" x2="260" y2="280" stroke="var(--data-3)" stroke-width="2.5" />
+              <text x="260" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">LRAS</text>
+              <text x="260" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">Yf</text>
+
+              <!-- SRAS -->
+              <line x1="110" y1="250" x2="410" y2="70" stroke="var(--data-4)" stroke-width="2.5" />
+              <text x="415" y="72" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-4)">SRAS</text>
+
+              <!-- AD0 -->
+              <line x1="100" y1="144" x2="265" y2="276" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="272" y="274" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-1)">AD₀</text>
+
+              <!-- E0 Projections -->
+              <line x1="64" y1="208" x2="180" y2="208" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="180" y1="208" x2="180" y2="280" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="180" cy="208" r="4.5" fill="var(--data-1)" />
+              <text x="168" y="202" text-anchor="end" font-size="13" font-weight="700" fill="var(--data-1)">E₀</text>
+              <text x="52" y="212" text-anchor="end" font-size="13" font-weight="600" fill="var(--data-1)">P₀</text>
+              <text x="180" y="298" text-anchor="middle" font-size="13" font-weight="600" fill="var(--data-1)">Y₀</text>
+
+              <!-- Deflationary Gap Bracket -->
+              <path d="M 180 306 L 180 314 L 260 314 L 260 306" fill="none" stroke="var(--error)" stroke-width="1.75" />
+              <text x="220" y="331" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">通縮差距</text>
+
+              <!-- Policy Shift Group (AD1) -->
+              <g id="d1-shift-group" style="opacity: 0; transition: opacity 260ms ease;">
+                <line x1="160" y1="80" x2="360" y2="240" stroke="var(--data-2)" stroke-width="2.75" />
+                <text x="366" y="244" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-2)">AD₁</text>
+
+                <!-- AD shift arrow -->
+                <line x1="215" y1="228" x2="325" y2="228" stroke="var(--secondary)" stroke-width="2.2" marker-end="url(#arrow-em-1)" />
+
+                <!-- E1 Projections -->
+                <line x1="64" y1="160" x2="260" y2="160" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="260" cy="160" r="5" fill="var(--secondary)" />
+                <text x="271" y="154" text-anchor="start" font-size="13" font-weight="700" fill="var(--secondary)">E₁</text>
+                <text x="52" y="164" text-anchor="end" font-size="13" font-weight="700" fill="var(--secondary)">P₁</text>
+
+                <!-- Axis change arrows -->
+                <line x1="32" y1="202" x2="32" y2="166" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-1)" />
+                <line x1="186" y1="271" x2="252" y2="271" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-1)" />
+              </g>
+            </svg>
+          </div>
+          <div class="diagram-caption" id="d1-caption">
+            原初均衡點 E₀ 處於產出 Y₀，低於充分就業產出水平 Yf，形成通縮差距。點擊「② 總需求右移閉合」觀察政策效果。
+          </div>
+        </article>
+
+        <!-- Diagram 2: Contractionary Fiscal Policy Eliminating Inflationary Gap -->
+        <article class="diagram-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 class="card-title">圖二：緊縮性財政政策消除通脹差距</h3>
+            <span class="badge-stamp badge-crimson">總需求左移</span>
+          </div>
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="d2-step-0" onclick="setDiagram2Step(0)">① 初始通脹差距</button>
+            <button type="button" class="btn btn-soft" id="d2-step-1" onclick="setDiagram2Step(1)">② 總需求左移降溫</button>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 340" role="img" aria-label="緊縮性財政政策消除通脹差距供需圖">
+              <defs>
+                <marker id="arrow-ink-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+                <marker id="arrow-cr-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Axes -->
+              <line x1="64" y1="280" x2="64" y2="26" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-2)" />
+              <line x1="64" y1="280" x2="452" y2="280" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-2)" />
+              <text x="64" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">物價水平</text>
+              <text x="456" y="284" text-anchor="start" font-size="13" font-weight="700" fill="var(--on-surface)">產出</text>
+              <text x="50" y="296" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">0</text>
+
+              <!-- LRAS -->
+              <line x1="260" y1="42" x2="260" y2="280" stroke="var(--data-3)" stroke-width="2.5" />
+              <text x="260" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">LRAS</text>
+              <text x="260" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">Yf</text>
+
+              <!-- SRAS -->
+              <line x1="110" y1="250" x2="410" y2="70" stroke="var(--data-4)" stroke-width="2.5" />
+              <text x="415" y="72" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-4)">SRAS</text>
+
+              <!-- AD0 -->
+              <line x1="260" y1="48" x2="430" y2="184" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="435" y="188" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-1)">AD₀</text>
+
+              <!-- E0 Projections -->
+              <line x1="64" y1="112" x2="340" y2="112" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="340" y1="112" x2="340" y2="280" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="340" cy="112" r="4.5" fill="var(--data-1)" />
+              <text x="349" y="106" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-1)">E₀</text>
+              <text x="52" y="116" text-anchor="end" font-size="13" font-weight="600" fill="var(--data-1)">P₀</text>
+              <text x="340" y="298" text-anchor="middle" font-size="13" font-weight="600" fill="var(--data-1)">Y₀</text>
+
+              <!-- Inflationary Gap Bracket -->
+              <path d="M 260 306 L 260 314 L 340 314 L 340 306" fill="none" stroke="var(--error)" stroke-width="1.75" />
+              <text x="300" y="331" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">通脹差距</text>
+
+              <!-- Policy Shift Group (AD1) -->
+              <g id="d2-shift-group" style="opacity: 0; transition: opacity 260ms ease;">
+                <line x1="160" y1="80" x2="360" y2="240" stroke="var(--secondary)" stroke-width="2.75" />
+                <text x="366" y="244" text-anchor="start" font-size="13" font-weight="700" fill="var(--secondary)">AD₁</text>
+
+                <!-- AD shift arrow left -->
+                <line x1="405" y1="175" x2="294" y2="175" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arrow-cr-2)" />
+
+                <!-- E1 Projections -->
+                <line x1="64" y1="160" x2="260" y2="160" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="260" cy="160" r="5" fill="var(--secondary)" />
+                <text x="249" y="154" text-anchor="end" font-size="13" font-weight="700" fill="var(--secondary)">E₁</text>
+                <text x="52" y="164" text-anchor="end" font-size="13" font-weight="700" fill="var(--secondary)">P₁</text>
+
+                <!-- Axis change arrows -->
+                <line x1="32" y1="118" x2="32" y2="154" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-2)" />
+                <line x1="334" y1="271" x2="268" y2="271" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-2)" />
+              </g>
+            </svg>
+          </div>
+          <div class="diagram-caption alert-mode" id="d2-caption">
+            原初均衡點 E₀ 處於產出 Y₀，高於充分就業產出水平 Yf，形成通脹差距。點擊「② 總需求左移降溫」觀察緊縮效果。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 6: GOVERNMENT BUDGET, TAXATION & ADAM SMITH -->
+    <!-- ========================================================= -->
+    <section id="ch6" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第六章・政府預算與賦稅原則</span>
+          <h2>稅制結構、平均稅率判定法則與亞當斯密夫四大賦稅原則</h2>
+          <p class="section-desc">
+            區分直接稅與間接稅的核心在於「稅項負擔能否轉嫁」，而判斷累進、比例或累退稅的唯一標準則是「平均稅率隨應課稅收入上升時的變動方向」，切忌只看應繳稅款金額。
+          </p>
+        </div>
+        <button type="button" class="btn btn-soft" id="btn-master-ch6" onclick="toggleChapterMastered('ch6')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          標記第六章已溫習
+        </button>
+      </div>
+
+      <!-- Revenue & Expenditure Classification -->
+      <div class="two-col-equal">
+        <div class="figure-card">
+          <h3 class="card-title">政府收入分類與考評辨析</h3>
+          <ul style="margin:0; padding-left:1.25rem; display:grid; gap:var(--space-sm);">
+            <li><strong>直接稅（稅項負擔不能轉嫁他人）：</strong>通常對收入及財富徵收，包括薪俸稅、利得稅及物業稅。<em>留意：直接稅一般為累進稅或比例稅，但並非必然！</em></li>
+            <li><strong>間接稅（稅項負擔可轉嫁他人）：</strong>通常對商品及服務徵收，香港例子包括一般差餉、博彩及彩票稅、印花稅、專利稅及特權稅。<em>留意：間接稅一般為累退稅，但對奢侈品徵收的間接稅可屬累進稅。</em></li>
+            <li><strong>非稅項收入：</strong>例如地價收入（賣地收入）、政府各項收費、罰款及投資收益。<strong>地價收入並非間接稅。</strong></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">政府開支分類與預算效果</h3>
+          <ul style="margin:0; padding-left:1.25rem; display:grid; gap:var(--space-sm);">
+            <li><strong>政府消費與投資開支：</strong>直接構成總需求的組成部分；興建基建（如機場跑道）更可同時擴大經濟體系長遠生產潛力，令長期總供應向右移動。</li>
+            <li><strong>轉移支付：</strong>如綜合社會保障援助、長者生活津貼及消費券等，不涉及當期生產，不計入本地生產總值，但會透過增加居民可支配收入帶動私人消費。</li>
+            <li><strong>預算類型對經濟整體效果：</strong>
+              <span style="display:block; margin-top:4px;">・<strong>平衡預算</strong>（收入 ＝ 開支）：具<strong>輕微擴張性</strong>效果。</span>
+              <span style="display:block;">・<strong>赤字預算</strong>（收入 ＜ 開支）：<strong>更具擴張性</strong>。</span>
+              <span style="display:block;">・<strong>盈餘預算</strong>（收入 ＞ 開支）：可以是<strong>輕微擴張性、中性或緊縮性</strong>。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Tax System Classifier -->
+      <div class="figure-card card-wrapper">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="card-title">稅制類型即時計數判定器（平均稅率 ＝ 應繳稅款 ÷ 應課稅收入）</h3>
+          <span class="badge-stamp" id="tax-type-badge">待判定</span>
+        </div>
+
+        <div class="diagram-controls">
+          <button type="button" class="btn btn-soft" onclick="loadTaxPreset(10000, 1000, 20000, 2500)">載入比例範例一（累進稅）</button>
+          <button type="button" class="btn btn-soft" onclick="loadTaxPreset(10000, 1500, 20000, 3000)">載入比例範例二（比例稅）</button>
+          <button type="button" class="btn btn-soft" onclick="loadTaxPreset(10000, 2000, 20000, 3000)">載入文憑試陷阱（稅款升但累退）</button>
+          <button type="button" class="btn btn-soft" onclick="loadTaxPreset(10000, 1200, 20000, 1200)">載入定額稅（累退稅）</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="field-wrap">
+            <label for="tax-inc-1">較低應課稅收入組別（元）</label>
+            <input type="number" id="tax-inc-1" class="text-input" value="10000" min="1" oninput="computeTaxSystem()">
+          </div>
+          <div class="field-wrap">
+            <label for="tax-amt-1">較低組別應繳稅款（元）</label>
+            <input type="number" id="tax-amt-1" class="text-input" value="2000" min="0" oninput="computeTaxSystem()">
+          </div>
+          <div class="field-wrap">
+            <label for="tax-inc-2">較高應課稅收入組別（元）</label>
+            <input type="number" id="tax-inc-2" class="text-input" value="20000" min="1" oninput="computeTaxSystem()">
+          </div>
+          <div class="field-wrap">
+            <label for="tax-amt-2">較高組別應繳稅款（元）</label>
+            <input type="number" id="tax-amt-2" class="text-input" value="3000" min="0" oninput="computeTaxSystem()">
+          </div>
+        </div>
+
+        <div class="tax-result-grid">
+          <div>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">組別一平均稅率</span>
+            <span class="figure-value" id="tax-rate-1">20.0%</span>
+          </div>
+          <div>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">組別二平均稅率</span>
+            <span class="figure-value" id="tax-rate-2">15.0%</span>
+          </div>
+          <div>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">稅制判定結論</span>
+            <span class="figure-value" id="tax-verdict" style="color: var(--error);">累退稅</span>
+          </div>
+        </div>
+        <div class="figure-card-sub" id="tax-explain-box">
+          雖然較高收入組別的應繳稅款由 2,000 元增至 3,000 元，但平均稅率卻由 20.0% 下降至 15.0%，因此屬於<strong>累退稅</strong>，會擴大收入分配不均。
+        </div>
+      </div>
+
+      <!-- Adam Smith's 4 Canons of Taxation -->
+      <div>
+        <h3 class="card-title" style="margin-bottom: var(--space-md);">亞當斯密夫四大賦稅原則與香港實例對應</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="badge-stamp">原則一</span>
+            <h4 class="card-title">平等／公平原則</h4>
+            <p style="margin:0;">國民應按各自<strong>支付能力</strong>比例繳納稅款（亞當斯密夫主張比例稅）。相同情況的納稅人或商戶應獲公平對待；若對小商戶豁免徵費而只向連鎖店徵收（如首階段膠袋環保費），便最不符合公平原則。</p>
+          </div>
+          <div class="figure-card">
+            <span class="badge-stamp">原則二</span>
+            <h4 class="card-title">明確原則</h4>
+            <p style="margin:0;">稅款金額、納稅時間及繳納方式必須清晰明確，為納稅人與公眾所共知，避免執法人員任意決定（如明確訂明每個膠袋收費五角）。</p>
+          </div>
+          <div class="figure-card">
+            <span class="badge-stamp">原則三</span>
+            <h4 class="card-title">方便原則</h4>
+            <p style="margin:0;">徵稅的時間及支付方法應對納稅人最為便利（如購物時容許使用現金、易辦事或信用卡一併支付貨款與環保費）。</p>
+          </div>
+          <div class="figure-card">
+            <span class="badge-stamp">原則四</span>
+            <h4 class="card-title">經濟原則</h4>
+            <p style="margin:0;">徵收及管理稅項所需的行政成本，相對於政府最終獲得的稅收收入應盡量保持低廉，避免耗費過多社會資源。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSE 2013 Income Tax Dilemma -->
+      <div class="figure-card-sub">
+        <strong>歷屆試題雙面論證（提升入息稅稅率能否減輕預算赤字？）：</strong>
+        <ul style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+          <li><strong>贊成（能減輕赤字）：</strong>若稅率上升所帶來的稅收增幅，大於稅基收窄或課稅收入減少（如勞工工作意欲下降令繳稅人數減少）所引致的稅收跌幅，總稅收淨額便會上升。</li>
+          <li><strong>反對（未能減輕赤字）：</strong>若入息稅率上升嚴重打擊工作意欲、令更多人辭職或依賴福利計劃、同時削弱總產出並大幅收窄稅基，稅收減幅大於增幅，反而令赤字惡化並可能誘發通縮差距。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 7: FISCAL & MONETARY POLICY -->
+    <!-- ========================================================= -->
+    <section id="ch7" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第七章・財政政策與貨幣政策</span>
+          <h2>財政工具與中央銀行三大貨幣工具：從貨幣市場到總需求的傳遞</h2>
+          <p class="section-desc">
+            政府運用稅收與開支調節總需求或長期生產力；中央銀行則透過公開市場操作、貼現率及法定儲備比率控制貨幣供應，藉利率變動影響私人消費及投資開支。
+          </p>
+        </div>
+        <button type="button" class="btn btn-soft" id="btn-master-ch7" onclick="toggleChapterMastered('ch7')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          標記第七章已溫習
+        </button>
+      </div>
+
+      <!-- Fiscal vs Monetary Policy Table -->
+      <div class="two-col-equal">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>財政政策類別</th>
+                <th>具體政策工具</th>
+                <th>短期影響與適用情景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>擴張性財政政策</strong></td>
+                <td>調低薪俸稅／利得稅率、提高免稅額、增加轉移支付（如消費券）、增加政府消費或基建投資</td>
+                <td>增加可支配收入與總需求，實質產出與物價水平上升；用以<strong>閉合通縮差距</strong>、紓緩失業。</td>
+              </tr>
+              <tr>
+                <td><strong>緊縮性財政政策</strong></td>
+                <td>調高直接稅稅率、削減政府消費與投資開支、減少轉移支付金額</td>
+                <td>減少可支配收入與總需求，抑壓實質產出與物價水平；用以<strong>消除通脹差距</strong>（需求拉動型通脹）。</td>
+              </tr>
+              <tr>
+                <td><strong>供應面配合措施</strong></td>
+                <td>削減對生產者徵收的間接稅（如銷售稅）、提供生產補貼、投資基建及科研</td>
+                <td>降低生產成本令<strong>短期總供應向右移</strong>，有助應對因進口原料漲價引發的成本推動型通脹。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>中央銀行貨幣工具</th>
+                <th>擴張性操作（增加貨幣供應）</th>
+                <th>緊縮性操作（減少貨幣供應）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>公開市場操作</strong></td>
+                <td>在公開市場<strong>買入政府債券</strong>，釋放資金令銀行儲備與貨幣基礎增加</td>
+                <td>在公開市場<strong>沽出政府債券</strong>，吸納資金令銀行儲備與貨幣基礎減少</td>
+              </tr>
+              <tr>
+                <td><strong>貼現率調整</strong></td>
+                <td><strong>調低貼現率</strong>，降低銀行向央行借貸成本，減少超額儲備並增加放貸</td>
+                <td><strong>調高貼現率</strong>，增加銀行借貸成本，銀行傾向保留更多儲備並收縮放貸</td>
+              </tr>
+              <tr>
+                <td><strong>法定儲備比率調整</strong></td>
+                <td><strong>調低法定儲備比率</strong>，釋放超額儲備供銀行放貸，並提高最大銀行乘數</td>
+                <td><strong>調高法定儲備比率</strong>，銀行儲備不足須收回貸款，最大銀行乘數下降</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Diagram 3: Money Market Equilibrium & Open Market Operations -->
+      <div class="asymmetric-split">
+        <article class="diagram-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 class="card-title">圖三：貨幣市場均衡與公開市場買賣債券</h3>
+            <span class="badge-stamp badge-emerald" id="d3-badge">公開市場買債</span>
+          </div>
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="d3-mode-buy" onclick="setDiagram3Mode('buy')">買入債券（貨幣供應增加）</button>
+            <button type="button" class="btn btn-soft" id="d3-mode-sell" onclick="setDiagram3Mode('sell')">沽出債券（貨幣供應減少）</button>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 340" role="img" aria-label="貨幣市場均衡與公開市場操作供需圖">
+              <defs>
+                <marker id="arrow-ink-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+                <marker id="arrow-em-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-cr-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Axes -->
+              <line x1="64" y1="280" x2="64" y2="26" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-3)" />
+              <line x1="64" y1="280" x2="452" y2="280" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-3)" />
+              <text x="64" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">利率</text>
+              <text x="456" y="284" text-anchor="start" font-size="13" font-weight="700" fill="var(--on-surface)">貨幣數量</text>
+              <text x="50" y="296" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">0</text>
+
+              <!-- Md curve -->
+              <line x1="115" y1="75" x2="395" y2="245" stroke="var(--data-4)" stroke-width="2.5" />
+              <text x="400" y="248" text-anchor="start" font-size="13" font-weight="700" fill="var(--data-4)">M<tspan dy="3" font-size="9">d</tspan></text>
+
+              <!-- Ms0 vertical -->
+              <line x1="255" y1="48" x2="255" y2="280" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="255" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">Mₛ₀</text>
+              <text x="255" y="298" text-anchor="middle" font-size="13" font-weight="600" fill="var(--data-1)">M₀</text>
+
+              <!-- E0 -->
+              <line x1="64" y1="160" x2="255" y2="160" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="255" cy="160" r="4.5" fill="var(--data-1)" />
+              <text x="245" y="152" text-anchor="end" font-size="13" font-weight="700" fill="var(--data-1)">E₀</text>
+              <text x="52" y="164" text-anchor="end" font-size="13" font-weight="600" fill="var(--data-1)">r₀</text>
+
+              <!-- Buy Bonds (Expansion) Group -->
+              <g id="d3-buy-group">
+                <line x1="335" y1="48" x2="335" y2="280" stroke="var(--secondary)" stroke-width="2.75" />
+                <text x="335" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">Mₛ₁</text>
+                <text x="335" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">M₁</text>
+
+                <!-- Shift arrow right -->
+                <line x1="262" y1="92" x2="326" y2="92" stroke="var(--secondary)" stroke-width="2.2" marker-end="url(#arrow-em-3)" />
+
+                <!-- Excess supply indicator at r0 -->
+                <line x1="255" y1="160" x2="335" y2="160" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="3 3" />
+                <text x="295" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">超額供應</text>
+
+                <!-- E1 -->
+                <line x1="64" y1="209" x2="335" y2="209" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="335" cy="209" r="5" fill="var(--secondary)" />
+                <text x="345" y="204" text-anchor="start" font-size="13" font-weight="700" fill="var(--secondary)">E₁</text>
+                <text x="52" y="213" text-anchor="end" font-size="13" font-weight="700" fill="var(--secondary)">r₁</text>
+
+                <!-- r down arrow -->
+                <line x1="32" y1="165" x2="32" y2="203" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-3)" />
+              </g>
+
+              <!-- Sell Bonds (Contraction) Group -->
+              <g id="d3-sell-group" style="display: none;">
+                <line x1="175" y1="48" x2="175" y2="280" stroke="var(--error)" stroke-width="2.75" />
+                <text x="175" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">Mₛ₁</text>
+                <text x="175" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">M₁</text>
+
+                <!-- Shift arrow left -->
+                <line x1="248" y1="92" x2="184" y2="92" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arrow-cr-3)" />
+
+                <!-- Excess demand indicator at r0 -->
+                <line x1="175" y1="160" x2="255" y2="160" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 3" />
+                <text x="215" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">超額需求</text>
+
+                <!-- E1 -->
+                <line x1="64" y1="111" x2="175" y2="111" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="175" cy="111" r="5" fill="var(--error)" />
+                <text x="165" y="106" text-anchor="end" font-size="13" font-weight="700" fill="var(--error)">E₁</text>
+                <text x="52" y="115" text-anchor="end" font-size="13" font-weight="700" fill="var(--error)">r₁</text>
+
+                <!-- r up arrow -->
+                <line x1="32" y1="155" x2="32" y2="117" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-3)" />
+              </g>
+            </svg>
+          </div>
+          <div class="diagram-caption" id="d3-caption">
+            央行買入政府債券後，貨幣供應曲線由 Mₛ₀ 向右移至 Mₛ₁。在原初利率 r₀ 出現貨幣超額供應，公眾購入生息資產令資產價格上升、利率由 r₀ 下降至 r₁。
+          </div>
+        </article>
+
+        <!-- Monetary Base vs Money Supply Calculation Note -->
+        <div class="figure-card">
+          <h3 class="card-title">貨幣基礎與貨幣供應計算常犯錯誤提示</h3>
+          <div class="figure-card-sub">
+            <strong>公式一：</strong>貨幣基礎 ＝ 公眾持有現金 ＋ 銀行儲備<br>
+            <strong>公式二：</strong>貨幣供應 ＝ 公眾持有現金 ＋ 銀行存款
+          </div>
+          <p style="margin:0;">
+            處理考評局計算題時（參考 2020 年第 8 題及練習卷第 14 題），務必留意題目有否假設「公眾持有現金維持不變」：
+          </p>
+          <ul style="margin:0; padding-left:1.25rem; display:grid; gap:var(--space-sm);">
+            <li>若央行<strong>向公眾買入債券而公眾將資金全數存入銀行</strong>，銀行儲備與貨幣基礎會按買債金額同步增加，再按最大銀行乘數（1 ÷ 法定儲備比率）倍增存款。</li>
+            <li>若公眾<strong>保留部分現金在手不作存款</strong>，該部分現金只會直接計入貨幣基礎與貨幣供應，<strong>不會</strong>經過銀行體系再作信貸創造。</li>
+            <li><strong>切記：</strong>若某銀行原本<strong>並無超額儲備</strong>，單純降低法定儲備比率並不會即時改變貨幣基礎，但會釋放出超額儲備令銀行可擴張放貸，最終推高總存款與貨幣供應！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Diagram 4: Full Transmission Mechanism Synchronized View -->
+      <article id="transmission" class="diagram-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <h3 class="card-title">圖四：貨幣政策利率傳遞機制雙圖同步聯動</h3>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+              觀察貨幣供應變動如何先改變貨幣市場利率，再透過私人消費與投資開支傳導至總需求曲線。
+            </p>
+          </div>
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="d4-btn-exp" onclick="setDiagram4Mode('expansion')">擴張性貨幣政策（買債降息）</button>
+            <button type="button" class="btn btn-soft" id="d4-btn-con" onclick="setDiagram4Mode('contraction')">緊縮性貨幣政策（賣債加息）</button>
+          </div>
+        </div>
+
+        <div class="transmission-layout">
+          <!-- Left: Money Market -->
+          <div class="svg-stage">
+            <svg viewBox="0 0 360 280" role="img" aria-label="傳遞機制左圖：貨幣市場均衡">
+              <defs>
+                <marker id="arrow-ink-4l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+                <marker id="arrow-em-4l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-cr-4l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+              <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">貨幣市場</text>
+              <line x1="52" y1="238" x2="52" y2="34" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-4l)" />
+              <line x1="52" y1="238" x2="336" y2="238" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-4l)" />
+              <text x="52" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">利率</text>
+              <text x="336" y="256" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">貨幣數量</text>
+
+              <line x1="90" y1="70" x2="295" y2="210" stroke="var(--data-4)" stroke-width="2.2" />
+              <text x="300" y="214" font-size="12" font-weight="700" fill="var(--data-4)">M<tspan dy="3" font-size="9">d</tspan></text>
+
+              <line x1="192" y1="50" x2="192" y2="238" stroke="var(--data-1)" stroke-width="2.2" />
+              <text x="192" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-1)">Mₛ₀</text>
+              <line x1="52" y1="140" x2="192" y2="140" stroke="var(--data-context)" stroke-width="1.3" stroke-dasharray="4 4" />
+              <circle cx="192" cy="140" r="4" fill="var(--data-1)" />
+              <text x="42" y="144" text-anchor="end" font-size="12" font-weight="600" fill="var(--data-1)">r₀</text>
+
+              <!-- Expansion layer -->
+              <g id="d4-left-exp">
+                <line x1="252" y1="50" x2="252" y2="238" stroke="var(--secondary)" stroke-width="2.5" />
+                <text x="252" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">Mₛ₁</text>
+                <line x1="198" y1="78" x2="245" y2="78" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-4l)" />
+                <line x1="52" y1="181" x2="252" y2="181" stroke="var(--secondary)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="252" cy="181" r="4.5" fill="var(--secondary)" />
+                <text x="42" y="185" text-anchor="end" font-size="12" font-weight="700" fill="var(--secondary)">r₁</text>
+                <line x1="25" y1="145" x2="25" y2="176" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-4l)" />
+              </g>
+
+              <!-- Contraction layer -->
+              <g id="d4-left-con" style="display:none;">
+                <line x1="132" y1="50" x2="132" y2="238" stroke="var(--error)" stroke-width="2.5" />
+                <text x="132" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">Mₛ₁</text>
+                <line x1="186" y1="78" x2="139" y2="78" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-4l)" />
+                <line x1="52" y1="99" x2="132" y2="99" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="132" cy="99" r="4.5" fill="var(--error)" />
+                <text x="42" y="103" text-anchor="end" font-size="12" font-weight="700" fill="var(--error)">r₁</text>
+                <line x1="25" y1="135" x2="25" y2="104" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-4l)" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Center Transmission Bridge -->
+          <div class="bridge-column" id="d4-bridge">
+            <div class="bridge-node active-em" id="d4-node-1">
+              <strong>① 利率下降（r₀ → r₁）</strong><br>
+              貨幣出現超額供應，利率回落。
+            </div>
+            <div class="bridge-arrow" aria-hidden="true">
+              <i data-lucide="arrow-down" style="width:20px;height:20px;"></i>
+            </div>
+            <div class="bridge-node active-em" id="d4-node-2">
+              <strong>② 消費及投資上升</strong><br>
+              借貸成本下降、儲蓄意欲減弱，私人消費開支及投資開支上升。
+            </div>
+            <div class="bridge-arrow" aria-hidden="true">
+              <i data-lucide="arrow-down" style="width:20px;height:20px;"></i>
+            </div>
+            <div class="bridge-node active-em" id="d4-node-3">
+              <strong>③ 總需求向右移動</strong><br>
+              實質產出與物價水平上升，成功閉合通縮差距。
+            </div>
+          </div>
+
+          <!-- Right: AD-AS Market -->
+          <div class="svg-stage">
+            <svg viewBox="0 0 360 280" role="img" aria-label="傳遞機制右圖：總需求與總供應模型">
+              <defs>
+                <marker id="arrow-ink-4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+                <marker id="arrow-em-4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-cr-4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+              <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">總體經濟市場</text>
+              <line x1="52" y1="238" x2="52" y2="34" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-4r)" />
+              <line x1="52" y1="238" x2="336" y2="238" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink-4r)" />
+              <text x="52" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">物價水平</text>
+              <text x="336" y="256" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">產出</text>
+
+              <!-- LRAS at x=195 -->
+              <line x1="195" y1="42" x2="195" y2="238" stroke="var(--data-3)" stroke-width="2.2" />
+              <text x="195" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-3)">LRAS</text>
+              <text x="195" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-3)">Yf</text>
+
+              <!-- SRAS: (80, 210) to (310, 72) => slope -0.6; at x=195, y=141 -->
+              <line x1="80" y1="210" x2="310" y2="72" stroke="var(--data-4)" stroke-width="2.2" />
+              <text x="312" y="74" font-size="12" font-weight="700" fill="var(--data-4)">SRAS</text>
+
+              <!-- Expansion layer -->
+              <g id="d4-right-exp">
+                <!-- AD0 through (135, 177): from (75, 129) to (205, 233) -->
+                <line x1="75" y1="129" x2="205" y2="233" stroke="var(--data-1)" stroke-width="2.2" />
+                <text x="208" y="233" font-size="12" font-weight="700" fill="var(--data-1)">AD₀</text>
+                <line x1="52" y1="177" x2="135" y2="177" stroke="var(--data-context)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <line x1="135" y1="177" x2="135" y2="238" stroke="var(--data-context)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="135" cy="177" r="4" fill="var(--data-1)" />
+                <text x="42" y="181" text-anchor="end" font-size="12" font-weight="600" fill="var(--data-1)">P₀</text>
+                <text x="135" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="var(--data-1)">Y₀</text>
+
+                <!-- AD1 through (195, 141): from (115, 77) to (275, 205) -->
+                <line x1="115" y1="77" x2="275" y2="205" stroke="var(--secondary)" stroke-width="2.5" />
+                <text x="278" y="207" font-size="12" font-weight="700" fill="var(--secondary)">AD₁</text>
+                <line x1="162" y1="194" x2="246" y2="194" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-em-4r)" />
+                <line x1="52" y1="141" x2="195" y2="141" stroke="var(--secondary)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="195" cy="141" r="4.5" fill="var(--secondary)" />
+                <text x="42" y="145" text-anchor="end" font-size="12" font-weight="700" fill="var(--secondary)">P₁</text>
+              </g>
+
+              <!-- Contraction layer -->
+              <g id="d4-right-con" style="display:none;">
+                <!-- AD0 through (255, 105): from (195, 57) to (325, 161) -->
+                <line x1="195" y1="57" x2="325" y2="161" stroke="var(--data-1)" stroke-width="2.2" />
+                <text x="328" y="164" font-size="12" font-weight="700" fill="var(--data-1)">AD₀</text>
+                <line x1="52" y1="105" x2="255" y2="105" stroke="var(--data-context)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <line x1="255" y1="105" x2="255" y2="238" stroke="var(--data-context)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="255" cy="105" r="4" fill="var(--data-1)" />
+                <text x="42" y="109" text-anchor="end" font-size="12" font-weight="600" fill="var(--data-1)">P₀</text>
+                <text x="255" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="var(--data-1)">Y₀</text>
+
+                <!-- AD1 through (195, 141): from (115, 77) to (275, 205) -->
+                <line x1="115" y1="77" x2="275" y2="205" stroke="var(--error)" stroke-width="2.5" />
+                <text x="278" y="207" font-size="12" font-weight="700" fill="var(--error)">AD₁</text>
+                <line x1="305" y1="150" x2="220" y2="150" stroke="var(--error)" stroke-width="2" marker-end="url(#arrow-cr-4r)" />
+                <line x1="52" y1="141" x2="195" y2="141" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="195" cy="141" r="4.5" fill="var(--error)" />
+                <text x="42" y="145" text-anchor="end" font-size="12" font-weight="700" fill="var(--error)">P₁</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE FLASHCARDS TRAINING -->
+    <!-- ========================================================= -->
+    <section id="flashcards" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">考評局答題特訓・十二張高頻閃卡</span>
+          <h2>互動閃卡特訓：評卷參考關鍵字與常見失分陷阱</h2>
+          <p class="section-desc">
+            點擊卡片翻轉核對評卷參考得分點與考評局常見失分陷阱，熟習得分句式後標記為「完全掌握」。
+          </p>
+        </div>
+      </div>
+
+      <div class="flashcard-shell card-wrapper">
+        <div class="flashcard-toolbar">
+          <div class="diagram-controls">
+            <button type="button" class="btn btn-soft active" id="fc-filter-all" onclick="filterFlashcards('all')">全部（12）</button>
+            <button type="button" class="btn btn-soft" id="fc-filter-ch5" onclick="filterFlashcards('ch5')">第五章（4）</button>
+            <button type="button" class="btn btn-soft" id="fc-filter-ch6" onclick="filterFlashcards('ch6')">第六章（4）</button>
+            <button type="button" class="btn btn-soft" id="fc-filter-ch7" onclick="filterFlashcards('ch7')">第七章（4）</button>
+          </div>
+          <span class="badge-stamp" id="fc-counter">第 1 / 12 張</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard-inner" id="flashcard-inner" role="button" tabindex="0" aria-label="點擊翻轉閃卡查看評卷參考與失分陷阱" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+            <!-- Front -->
+            <div class="flashcard-face flashcard-front">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <span class="badge-stamp" id="fc-chapter-tag">第五章</span>
+                <span class="badge-stamp badge-emerald" id="fc-mastered-badge" style="display:none;">已掌握</span>
+              </div>
+              <p class="flashcard-front-q" id="fc-front-q"></p>
+              <div style="display:flex; justify-content:space-between; align-items:center; color:var(--on-surface-variant); font-size:var(--label-size);">
+                <span>點擊卡片任何位置或按空白鍵翻面</span>
+                <i data-lucide="rotate-cw" aria-hidden="true" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge-stamp badge-emerald">評卷參考準則與陷阱分析</span>
+                <span style="font-size:var(--label-size); color:var(--on-surface-variant);">再次點擊可翻回正面</span>
+              </div>
+              <div class="back-columns">
+                <div class="ms-box">
+                  <h4>評分關鍵字（得分必備）</h4>
+                  <div id="fc-ms-text"></div>
+                </div>
+                <div class="trap-box">
+                  <h4>考評局常見失分陷阱</h4>
+                  <div id="fc-trap-text"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-nav">
+          <div style="display:flex; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">
+              <i data-lucide="chevron-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+              上一張
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">
+              下一張
+              <i data-lucide="chevron-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" onclick="flipFlashcard()">翻轉閃卡</button>
+            <button type="button" class="btn btn-emerald" id="btn-toggle-fc-master" onclick="toggleFlashcardMastered()">
+              <i data-lucide="award" aria-hidden="true" style="width:16px;height:16px;"></i>
+              標記為完全掌握
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- DSE DIAGNOSTIC QUIZ -->
+    <!-- ========================================================= -->
+    <section id="quiz" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">實戰自我檢測・八題歷屆級數精選</span>
+          <h2>實戰診斷測驗：即時批改與失分拆解</h2>
+          <p class="section-desc">
+            作答以下八道緊扣香港中學文憑試命題邏輯之題目，取得六題或以上正確將解鎖五彩紙屑慶祝動畫與獎勵回饋。
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuizInline(this)">重設測驗</button>
+      </div>
+
+      <div id="quiz-container" style="display:grid; gap:var(--space-lg);"></div>
+
+      <div class="quiz-summary-banner" id="quiz-summary-banner">
+        <div>
+          <span style="font-size: var(--label-size); color: color-mix(in srgb, var(--outline) 80%, var(--on-primary)); display:block;">即時測驗統計</span>
+          <strong style="font-family:var(--font-headline); font-size:1.35rem; font-weight:400;" id="quiz-coach-msg">
+            開始作答上方題目，完成後系統將即時評估你的掌握程度。
+          </strong>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); align-items:center;">
+          <button type="button" class="btn btn-gold-on-dark" id="btn-replay-confetti" style="display:none;" onclick="launchConfetti()">
+            <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+            重播慶祝動畫
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0;">
+      資料整理與命題參考：香港中學文憑試經濟科歷屆試題及評卷參考（2013、2020、2023 及練習卷）、高中經濟科第五至七章核心課程內容。本頁所有用語均依照考評局官方繁體中文標準編寫。
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & DATA DEFINITIONS (Backtick template literals throughout)
+       ===================================================================== */
+    const APP_STATE = {
+      masteredChapters: [],
+      masteredCards: [],
+      quizAnswers: {}
+    };
+
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        ch: `ch5`,
+        chLabel: `第五章`,
+        q: `當某經濟面臨通縮（產出）差距時，解釋市場如何透過自動調節機制在長期回復至充分就業產出水平。`,
+        ms: `1. 指出現時總產出低於充分就業產出水平，要素市場出現超額供應。<br>2. 要素市場的超額供應對要素價格造成向下調整壓力。<br>3. 生產成本下降，令短期總供應曲線向右移動。<br>4. 價格水平下跌，直至總產出回復至充分就業水平。`,
+        trap: `切勿誤寫為「總需求自動向右移」。市場自動調節機制是透過投入價格改變令「短期總供應」移動，而非移動總需求或長期總供應。`
+      },
+      {
+        id: `fc-2`,
+        ch: `ch5`,
+        chLabel: `第五章`,
+        q: `當經濟面臨通脹（產出）差距時，為何在長期會自動出現物價進一步上升而產出回落？`,
+        ms: `1. 通脹差距意味總產出高於充分就業產出水平，要素市場出現超額需求。<br>2. 超額需求對要素價格造成向上調整壓力，令生產成本隨時間上升。<br>3. 短期總供應隨時間減少（向左移），最終令產出回落至充分就業水平，而物價水平進一步上升。`,
+        trap: `部分考生只寫「通脹令需求減少」而漏寫「要素市場超額需求」及「短期總供應向左移」，導致因果鏈斷裂失分。`
+      },
+      {
+        id: `fc-3`,
+        ch: `ch5`,
+        chLabel: `第五章`,
+        q: `若經濟原處於充分就業均衡且預算平衡，政府減少開支或加稅會同時引致甚麼現象？`,
+        ms: `1. 政府開支減少或加稅令總需求減少，總需求曲線向左移動。<br>2. 短期產出跌破充分就業產出水平，出現通縮（產出）差距。<br>3. 若政府減稅（如減直接稅）而開支不變，稅收減少會令原本平衡的預算轉為赤字預算，並同時刺激總需求造成通脹差距。反之若要「同時出現通縮差距與赤字預算」，須是經濟下行令稅收自動大幅下跌，或進口意欲上升等外生負面衝擊壓低總需求與稅基。`,
+        trap: `注意分辨政策方向：單純「減稅」會令政府出現赤字預算，但同時刺激總需求造成「通脹差距」而非「通縮差距」；「減少政府開支」會造成通縮差距，卻會帶來「盈餘預算」（未計乘數減稅收之極端下跌）。`
+      },
+      {
+        id: `fc-4`,
+        ch: `ch5`,
+        chLabel: `第五章`,
+        q: `為何提高對生產者徵收的銷售稅（間接稅）會引致「滯脹」效果（物價升而產出跌）？`,
+        ms: `1. 對生產者徵收銷售稅增加其邊際生產成本。<br>2. 短期總供應減少（短期總供應曲線向左上方移動）。<br>3. 在短期而言，物價水平上升，同時實質產出下降，失業率上升。`,
+        trap: `切勿將「向生產者徵收間接稅」與「提高直接稅」混淆：後者削減可支配收入令總需求左移（物價與產出同跌）；前者推高生產成本令短期總供應左移（物價升而產出跌）。`
+      },
+      {
+        id: `fc-5`,
+        ch: `ch6`,
+        chLabel: `第六章`,
+        q: `如何準確判定某項稅制屬於累進稅、比例稅還是累退稅？`,
+        ms: `1. 必須計算不同應課稅收入水平下的「平均稅率」（應繳稅款 ÷ 應課稅收入）。<br>2. 隨應課稅收入上升：平均稅率上升屬累進稅；平均稅率不變屬比例稅；平均稅率下降屬累退稅。`,
+        trap: `最高頻陷阱：看到「高收入者繳付更多稅款金額」便誤判為累進稅！例如收入由 10,000 升至 20,000 元，稅款由 2,000 升至 3,000 元，平均稅率由 20% 降至 15%，實屬累退稅。`
+      },
+      {
+        id: `fc-6`,
+        ch: `ch6`,
+        chLabel: `第六章`,
+        q: `從亞當斯密夫四大賦稅原則分析：政府開徵每個膠袋五角環保費，首階段豁免小商戶但准許電子支付，如何對應各項原則？`,
+        ms: `1. 公平原則：首階段豁免小商戶，對同樣派發膠袋的商戶造成不公平對待，最不符合公平原則。<br>2. 明確原則：每個五角及適用商戶範圍清晰。<br>3. 方便原則：可用現金、易辦事或信用卡一併支付。`,
+        trap: `考生常誤選「經濟原則」或「方便原則」，忽略亞當斯密夫強調同等情況應平等納稅，無故豁免部分商戶直接違反公平原則。`
+      },
+      {
+        id: `fc-7`,
+        ch: `ch6`,
+        chLabel: `第六章`,
+        q: `為何政府推行「平衡預算」（政府收入等於開支）仍對經濟具輕微擴張性效果？`,
+        ms: `1. 政府開支百分百直接注入總需求循環。<br>2. 政府所徵收的稅款，部分來自納稅人原本打算儲蓄的資金，而非全部削減其私人消費開支。<br>3. 因此政府開支帶來的總需求增幅大於徵稅造成的消費減幅，淨效果具輕微擴張性。`,
+        trap: `切勿直覺以為「收入等於開支＝淨效果為零（中性）」。只有當政府財政出現顯著盈餘時，整體效果才可能達至中性或緊縮性。`
+      },
+      {
+        id: `fc-8`,
+        ch: `ch6`,
+        chLabel: `第六章`,
+        q: `為何「直接稅必然是累進稅，間接稅必然是累退稅」這句陳述並不正確？`,
+        ms: `1. 直接稅的定義是稅項負擔不能轉嫁他人，它可以是比例稅（例如香港利得稅標準稅率或單一入息稅）或累進稅。<br>2. 間接稅的定義是稅項負擔可以轉嫁他人，一般為累退稅，但對奢侈品（如豪華遊艇或名車）徵收的間接稅可屬累進稅。`,
+        trap: `混淆「轉嫁性（直接／間接）」與「稅率結構（累進／比例／累退）」是常見失分位，兩者屬於不同分類維度。`
+      },
+      {
+        id: `fc-9`,
+        ch: `ch7`,
+        chLabel: `第七章`,
+        q: `面對進口原料價格急升引致的「成本推動型通脹」，為何緊縮性財政政策未必是理想方案？`,
+        ms: `1. 進口原料漲價令短期總供應向左移，導致物價水平上升同時實質產出下降（失業加劇）。<br>2. 若使用緊縮性財政政策削減總需求，雖可壓抑物價，卻會進一步壓低產出及加劇失業問題。<br>3. 政府應改為削減向生產者徵收的間接稅或提供生產補貼，推動短期總供應向右移。`,
+        trap: `忽略題目中「物價升而就業跌」的症狀，盲目套用「通脹＝緊縮總需求」的模板答案。`
+      },
+      {
+        id: `fc-10`,
+        ch: `ch7`,
+        chLabel: `第七章`,
+        q: `若中央銀行在公開市場向公眾買入政府債券，詳細寫出從貨幣市場到閉合通縮差距的完整傳遞步驟。`,
+        ms: `1. 央行買債令銀行儲備與貨幣供應增加（貨幣供應曲線向右移）。<br>2. 在原初利率出現貨幣超額供應，促使利率下降。<br>3. 借貸成本下降及儲蓄意欲減弱，帶動私人消費開支與投資開支上升。<br>4. 總需求上升（向右移），產出回升至充分就業水平，閉合通縮差距。`,
+        trap: `必須寫出「利率下降」如何帶動「私人消費與投資開支」上升，不可跳過中間利率頻道直接寫「貨幣供應增加所以總需求增加」。`
+      },
+      {
+        id: `fc-11`,
+        ch: `ch7`,
+        chLabel: `第七章`,
+        q: `若某經濟興建大型基建（例如新機場跑道及旅遊設施），對短期與長期總體經濟有何雙重影響？`,
+        ms: `1. 政府或相關基建投資開支上升，加上服務出口或消費帶動，令總需求向右移動。<br>2. 同時，基建落成擴大經濟在將來的生產潛力，令長期總供應向右移動。<br>3. 在長期而言，經濟的實質總產出上升。`,
+        trap: `只畫總需求右移而忘記基建同時提升生產力（長期總供應右移），在文憑試結構式題目會漏失長期供應得分點。`
+      },
+      {
+        id: `fc-12`,
+        ch: `ch7`,
+        chLabel: `第七章`,
+        q: `若商業銀行原本並無超額儲備，中央銀行降低法定儲備比率對「貨幣基礎」與「貨幣供應」分別有何影響？`,
+        ms: `1. 貨幣基礎不會改變：因為降準並不影響銀行實際持有的儲備總額或公眾持有的現金。<br>2. 貨幣供應會增加：法定儲備比率下降使銀行出現超額儲備，銀行會借出超額儲備，最大銀行乘數上升，令總存款及貨幣供應倍增。`,
+        trap: `經常把「貨幣基礎」與「貨幣供應」混為一談，誤以為調低法定儲備比率會令貨幣基礎上升！`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        stem: `1. 原初某經濟在全民充分就業均衡運作，而政府支出相等於其稅項收入。下列哪項會導致「通縮（產出）差距」和「赤字預算」同時出現？（二零一三年文憑試題型變式）`,
+        options: [
+          `A. 政府大幅減稅`,
+          `B. 政府減少基建投資支出`,
+          `C. 市民對進口物品的意欲大幅上升`,
+          `D. 中央銀行在公開市場買入政府債券`
+        ],
+        answer: 2,
+        explanation: `市民進口意欲上升會令淨出口減少，總需求向左移，導致實質產出跌破充分就業水平（形成通縮差距）；產出與國民收入下跌繼而令政府稅收減少，使原先平衡的預算出現赤字。選項 A（減稅）會刺激總需求造成通脹差距；選項 B（減支出）會引致盈餘預算；選項 D 會推高總需求造成通脹差距。`
+      },
+      {
+        id: `q2`,
+        stem: `2. 某經濟體系於 2024 年的稅收表如下：應課稅收入 $10,000 時繳稅 $X；應課稅收入 $20,000 時繳稅 $3,000。下列哪項陳述肯定正確？（教科書經典陷阱題）`,
+        options: [
+          `A. 若該稅項屬累退稅，X 必然等於 2,000`,
+          `B. 若該稅項屬比例稅，X 必然等於 1,500`,
+          `C. 若該稅項屬累進稅，X 必須大於 1,500`,
+          `D. 若 X = 2,500，高收入人士稅款較多故屬累進稅`
+        ],
+        answer: 1,
+        explanation: `比例稅要求所有收入水平下的平均稅率相同，即 X ÷ 10,000 = 3,000 ÷ 20,000 = 15%，故 X 必然等於 1,500。選項 A 只要 X 大於 1,500 皆屬累退；選項 C 累進稅要求 X 小於 1,500；選項 D 中 X = 2,500 的平均稅率為 25% 高於 15%，實屬累退稅。`
+      },
+      {
+        id: `q3`,
+        stem: `3. 政府在零售層面開徵膠袋環保費，首階段只涵蓋大型超市及連鎖店而豁免小商戶，並容許顧客以現金、易辦事或信用卡一併付款。上述措施「最不」符合亞當斯密夫提出的哪項賦稅原則？（二零一三年文憑試原題核心）`,
+        options: [
+          `A. 公平原則`,
+          `B. 明確原則`,
+          `C. 方便原則`,
+          `D. 經濟原則`
+        ],
+        answer: 0,
+        explanation: `首階段只向連鎖店徵費而豁免同樣提供膠袋的小商戶，對同類經營者構成不公平待遇，因此最不符合「公平原則」。收費五角清楚訂明符合明確原則，容許電子支付一併結算則符合方便原則。`
+      },
+      {
+        id: `q4`,
+        stem: `4. 下列哪項不屬於擴張性財政政策的例子？（二零二三年文憑試綜合）`,
+        options: [
+          `A. 提高薪俸稅的子女免稅額`,
+          `B. 向合資格市民派發消費券`,
+          `C. 調低商業銀行的法定儲備比率`,
+          `D. 增撥公帑興建新公共房屋及公路`
+        ],
+        answer: 2,
+        explanation: `調低法定儲備比率是由中央銀行執行的「擴張性貨幣政策」，並非由政府透過預算收支執行的「財政政策」。提高免稅額、派發消費券（轉移支付）及增加政府基建開支均屬於擴張性財政政策。`
+      },
+      {
+        id: `q5`,
+        stem: `5. 下列哪項並非香港政府開徵的「間接稅」例子？（課本第 6 章必考辨析）`,
+        options: [
+          `A. 博彩及彩票稅`,
+          `B. 一般差餉`,
+          `C. 專利稅及特權稅`,
+          `D. 地價收入`
+        ],
+        answer: 3,
+        explanation: `地價收入（賣地收入）屬於香港政府的「非稅項收入」，並非間接稅。一般差餉、博彩及彩票稅、印花稅、專利稅及特權稅均屬於間接稅。`
+      },
+      {
+        id: `q6`,
+        stem: `6. 下列哪項事件會導致某經濟的「物價水平上升」，同時「就業水平下降」？（二零二三年文憑試變式）`,
+        options: [
+          `A. 政府大幅調低利得稅稅率`,
+          `B. 進口生產原料的價格急劇上升`,
+          `C. 政府增加研發與基建開支`,
+          `D. 相對貿易夥伴，本國貨幣匯率升值`
+        ],
+        answer: 1,
+        explanation: `進口原料價格上升會提高生產成本，令短期總供應曲線向左移動，引致物價水平上升而實質產出及就業水平同時下降。選項 A 及 C 令總需求上升（物價升、就業升）；選項 D 令淨出口跌且進口原料變相便宜。`
+      },
+      {
+        id: `q7`,
+        stem: `7. 假設某銀行體系並無超額儲備，公眾持有現金 500 百萬元，銀行持有儲備 1,000 百萬元及公眾存款 4,000 百萬元。若央行將法定儲備比率由 0.25 調低至 0.20，而銀行借出所有超額儲備，新的貨幣基礎及貨幣供應分別為多少？（練習卷經典數值邏輯）`,
+        options: [
+          `A. 貨幣基礎 1,500 百萬元；貨幣供應 5,000 百萬元`,
+          `B. 貨幣基礎 1,500 百萬元；貨幣供應 5,500 百萬元`,
+          `C. 貨幣基礎 1,875 百萬元；貨幣供應 5,500 百萬元`,
+          `D. 貨幣基礎 1,000 百萬元；貨幣供應 5,000 百萬元`
+        ],
+        answer: 1,
+        explanation: `降低法定儲備比率並不改變銀行實際儲備（1,000 百萬元）或公眾持有現金（500 百萬元），故貨幣基礎維持不變，仍為 1,500 百萬元。新最大存款 ＝ 1,000 ÷ 0.20 ＝ 5,000 百萬元，加上公眾持有現金 500 百萬元，新貨幣供應 ＝ 5,500 百萬元。`
+      },
+      {
+        id: `q8`,
+        stem: `8. 當經濟處於通縮（產出）差距時，中央銀行在公開市場買入政府債券。下列哪條傳遞鏈條最準確描述隨後的變化？`,
+        options: [
+          `A. 貨幣供應上升 → 利率上升 → 投資下降 → 總需求左移`,
+          `B. 貨幣供應上升 → 利率下降 → 消費與投資上升 → 總需求右移`,
+          `C. 貨幣基礎下降 → 利率下降 → 總供應右移 → 通縮差距閉合`,
+          `D. 利率下降 → 貨幣需求增加 → 政府開支上升 → 預算平衡`
+        ],
+        answer: 1,
+        explanation: `央行買入債券令貨幣供應增加，貨幣市場出現超額供應促使利率下降；借貸成本下跌與儲蓄意欲減弱帶動私人消費與投資開支上升，最終令總需求曲線向右移動，閉合通縮差距。`
+      }
+    ];
+
+    let fcFilter = 'all';
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    /* =====================================================================
+       PROGRESS PERSISTENCE & ONE-CLICK PROGRESS CODE
+       ===================================================================== */
+    async function saveAppProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            masteredChapters: APP_STATE.masteredChapters,
+            masteredCards: APP_STATE.masteredCards,
+            quizAnswers: APP_STATE.quizAnswers
+          });
+        } catch (err) {
+          // Graceful degradation inside sandbox
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const chCount = APP_STATE.masteredChapters.length;
+      const cardCount = APP_STATE.masteredCards.length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (APP_STATE.quizAnswers[q.id] === q.answer) correctCount += 1;
+      });
+      const answeredCount = Object.keys(APP_STATE.quizAnswers).length;
+
+      const elCh = document.getElementById('stat-chapters');
+      const elCards = document.getElementById('stat-cards');
+      const elQuiz = document.getElementById('stat-quiz');
+      if (elCh) elCh.textContent = chCount + ` / 3`;
+      if (elCards) elCards.textContent = cardCount + ` / ` + FLASHCARDS.length;
+      if (elQuiz) elQuiz.textContent = correctCount + ` / ` + QUIZ_QUESTIONS.length;
+
+      // Chapter toggle buttons visual state
+      const chNames = { ch5: `第五章`, ch6: `第六章`, ch7: `第七章` };
+      ['ch5', 'ch6', 'ch7'].forEach(function (chId) {
+        const btn = document.getElementById('btn-master-' + chId);
+        if (!btn) return;
+        const done = APP_STATE.masteredChapters.indexOf(chId) !== -1;
+        btn.classList.toggle('active', done);
+        btn.textContent = done ? (`已完成` + chNames[chId] + `溫習`) : (`標記` + chNames[chId] + `已溫習`);
+      });
+
+      // Overall weighted mastery: 3 chapters (30%) + 12 cards (40%) + 8 quiz answered correctly (30%)
+      const chScore = (chCount / 3) * 30;
+      const fcScore = (cardCount / FLASHCARDS.length) * 40;
+      const qzScore = (correctCount / QUIZ_QUESTIONS.length) * 30;
+      const totalPct = Math.round(chScore + fcScore + qzScore);
+
+      const fillEl = document.getElementById('overall-progress-fill');
+      const pctEl = document.getElementById('overall-progress-pct');
+      if (fillEl) fillEl.style.width = totalPct + `%`;
+      if (pctEl) pctEl.textContent = totalPct + `%`;
+
+      // Quiz summary coach message
+      const coachEl = document.getElementById('quiz-coach-msg');
+      const replayBtn = document.getElementById('btn-replay-confetti');
+      if (coachEl) {
+        if (answeredCount === 0) {
+          coachEl.textContent = `開始作答上方題目，完成後系統將即時評估你的掌握程度。`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          coachEl.textContent = `已作答 ` + answeredCount + ` / ` + QUIZ_QUESTIONS.length + ` 題，目前答對 ` + correctCount + ` 題，繼續完成其餘挑戰！`;
+        } else if (correctCount >= 6) {
+          coachEl.textContent = `表現卓越！你在八題中答對 ` + correctCount + ` 題，已穩握第五至七章核心考點與運算邏輯。`;
+        } else {
+          coachEl.textContent = `已完成全部八題（答對 ` + correctCount + ` 題）。建議重溫上方錯題解析與互動閃卡陷阱提示後再作挑戰。`;
+        }
+      }
+      if (replayBtn) {
+        replayBtn.style.display = (correctCount >= 6 || totalPct === 100) ? 'inline-flex' : 'none';
+      }
+    }
+
+    function toggleChapterMastered(chId) {
+      const idx = APP_STATE.masteredChapters.indexOf(chId);
+      if (idx === -1) {
+        APP_STATE.masteredChapters.push(chId);
+      } else {
+        APP_STATE.masteredChapters.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveAppProgress();
+      if (APP_STATE.masteredChapters.length === 3) {
+        launchConfetti();
+      }
+    }
+
+    function encodeProgressPayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 1) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return `HKDSE-ECON3-` + btoa(bin);
+    }
+
+    function decodeProgressPayload(code) {
+      const trimmed = (code || '').trim();
+      if (!trimmed.startsWith(`HKDSE-ECON3-`)) {
+        throw new Error(`格式錯誤`);
+      }
+      const b64 = trimmed.slice(`HKDSE-ECON3-`.length);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function generateProgressCode() {
+      const code = encodeProgressPayload({
+        c: APP_STATE.masteredChapters,
+        f: APP_STATE.masteredCards,
+        q: APP_STATE.quizAnswers
+      });
+      const inputEl = document.getElementById('progress-code-input');
+      const fbEl = document.getElementById('progress-feedback');
+      if (inputEl) {
+        inputEl.value = code;
+        inputEl.select();
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(code).then(function () {
+          if (fbEl) fbEl.textContent = `已生成進度碼並自動複製至剪貼簿，請妥善保存以備日後貼上恢復。`;
+        }).catch(function () {
+          if (fbEl) fbEl.textContent = `已生成進度碼於上方欄位，請手動全選並複製保存。`;
+        });
+      } else if (fbEl) {
+        fbEl.textContent = `已生成進度碼於上方欄位，請手動全選並複製保存。`;
+      }
+    }
+
+    function importProgressCode() {
+      const inputEl = document.getElementById('progress-code-input');
+      const fbEl = document.getElementById('progress-feedback');
+      if (!inputEl || !fbEl) return;
+      try {
+        const parsed = decodeProgressPayload(inputEl.value);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error(`內容無效`);
+        }
+        APP_STATE.masteredChapters = Array.isArray(parsed.c) ? parsed.c : [];
+        APP_STATE.masteredCards = Array.isArray(parsed.f) ? parsed.f : [];
+        APP_STATE.quizAnswers = (parsed.q && typeof parsed.q === 'object') ? parsed.q : {};
+        updateProgressUI();
+        renderFlashcard();
+        renderQuiz();
+        saveAppProgress();
+        fbEl.textContent = `進度碼載入成功！已恢復你的章節、閃卡及測驗紀錄。`;
+        launchConfetti();
+      } catch (e) {
+        fbEl.textContent = `進度碼無效或不完整，請確認已完整貼上 HKDSE-ECON3- 開頭之字串。`;
+      }
+    }
+
+    /* =====================================================================
+       CHAPTER 5 INTERACTIVE SIMULATOR & DIAGRAMS 1 & 2
+       ===================================================================== */
+    function setGapSim(gapType, mode) {
+      const btnIds = ['sim-btn-def', 'sim-btn-def-auto', 'sim-btn-inf', 'sim-btn-inf-auto'];
+      btnIds.forEach(function (id) {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('active');
+      });
+
+      const badge = document.getElementById('sim-gap-badge');
+      const out = document.getElementById('gap-sim-output');
+      if (!badge || !out) return;
+
+      if (gapType === 'deflationary' && mode === 'policy') {
+        const activeBtn = document.getElementById('sim-btn-def');
+        if (activeBtn) activeBtn.classList.add('active');
+        badge.textContent = `通縮差距・政策干預`;
+        out.innerHTML = `<strong>因果推演步驟：</strong>
+          <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+            <li>經濟原處於通縮差距（Y₀ &lt; Yf），要素市場出現超額供應及失業問題。</li>
+            <li>政府推行擴張性財政政策（減稅或增開支）或央行買債降息。</li>
+            <li>帶動私人消費、投資或政府開支增加，總需求曲線向右移。</li>
+            <li>結果：產出由 Y₀ 回升至充分就業水平 Yf，物價水平由 P₀ 上升至 P₁。</li>
+          </ol>`;
+      } else if (gapType === 'deflationary' && mode === 'auto') {
+        const activeBtn = document.getElementById('sim-btn-def-auto');
+        if (activeBtn) activeBtn.classList.add('active');
+        badge.textContent = `通縮差距・市場自動調節`;
+        out.innerHTML = `<strong>因果推演步驟：</strong>
+          <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+            <li>經濟處於通縮差距（Y₀ &lt; Yf），要素市場存在超額供應。</li>
+            <li>要素市場的超額供應對要素價格造成向下調整壓力。</li>
+            <li>長期而言生產成本下降，短期總供應曲線向右移動。</li>
+            <li>結果：物價水平持續下跌，直至產出回復至充分就業水平 Yf。</li>
+          </ol>`;
+      } else if (gapType === 'inflationary' && mode === 'policy') {
+        const activeBtn = document.getElementById('sim-btn-inf');
+        if (activeBtn) activeBtn.classList.add('active');
+        badge.textContent = `通脹差距・政策干預`;
+        out.innerHTML = `<strong>因果推演步驟：</strong>
+          <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+            <li>經濟處於通脹差距（Y₀ &gt; Yf），面臨需求拉動型通脹壓力。</li>
+            <li>政府推行緊縮性財政政策（加稅或減開支）或央行賣債加息。</li>
+            <li>私人消費、投資或政府開支減少，總需求曲線向左移動。</li>
+            <li>結果：產出由 Y₀ 回落至 Yf 消除過熱，物價水平由 P₀ 回落至 P₁。</li>
+          </ol>`;
+      } else {
+        const activeBtn = document.getElementById('sim-btn-inf-auto');
+        if (activeBtn) activeBtn.classList.add('active');
+        badge.textContent = `通脹差距・市場自動調節`;
+        out.innerHTML = `<strong>因果推演步驟：</strong>
+          <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">
+            <li>經濟處於通脹差距（Y₀ &gt; Yf），要素市場出現超額需求。</li>
+            <li>要素市場的超額需求對要素價格造成向上調整壓力。</li>
+            <li>長期而言生產成本上升，短期總供應曲線向左移動。</li>
+            <li>結果：產出回落至充分就業水平 Yf，但物價水平會進一步上升。</li>
+          </ol>`;
+      }
+    }
+
+    function setDiagram1Step(step) {
+      const b0 = document.getElementById('d1-step-0');
+      const b1 = document.getElementById('d1-step-1');
+      const grp = document.getElementById('d1-shift-group');
+      const cap = document.getElementById('d1-caption');
+      if (!b0 || !b1 || !grp || !cap) return;
+      b0.classList.toggle('active', step === 0);
+      b1.classList.toggle('active', step === 1);
+      grp.style.opacity = step === 1 ? '1' : '0';
+      cap.textContent = step === 1
+        ? `擴張性財政政策（如減低薪俸稅或增加政府開支）刺激總需求由 AD₀ 向右移至 AD₁。新均衡點 E₁ 落在 LRAS 上，產出由 Y₀ 升至 Yf 成功閉合通縮差距，物價由 P₀ 升至 P₁。`
+        : `原初均衡點 E₀ 處於產出 Y₀，低於充分就業產出水平 Yf，形成通縮差距。點擊「② 總需求右移閉合」觀察政策效果。`;
+    }
+
+    function setDiagram2Step(step) {
+      const b0 = document.getElementById('d2-step-0');
+      const b1 = document.getElementById('d2-step-1');
+      const grp = document.getElementById('d2-shift-group');
+      const cap = document.getElementById('d2-caption');
+      if (!b0 || !b1 || !grp || !cap) return;
+      b0.classList.toggle('active', step === 0);
+      b1.classList.toggle('active', step === 1);
+      grp.style.opacity = step === 1 ? '1' : '0';
+      cap.textContent = step === 1
+        ? `緊縮性財政政策（如提高入息稅或削減政府開支）使總需求由 AD₀ 向左移至 AD₁。新均衡點 E₁ 回到 LRAS 上，產出由 Y₀ 降至 Yf 消除通脹差距，物價由 P₀ 回落至 P₁。`
+        : `原初均衡點 E₀ 處於產出 Y₀，高於充分就業產出水平 Yf，形成通脹差距。點擊「② 總需求左移降溫」觀察緊縮效果。`;
+    }
+
+    /* =====================================================================
+       CHAPTER 6 TAX SYSTEM CLASSIFIER
+       ===================================================================== */
+    function loadTaxPreset(inc1, amt1, inc2, amt2) {
+      const i1 = document.getElementById('tax-inc-1');
+      const a1 = document.getElementById('tax-amt-1');
+      const i2 = document.getElementById('tax-inc-2');
+      const a2 = document.getElementById('tax-amt-2');
+      if (i1) i1.value = inc1;
+      if (a1) a1.value = amt1;
+      if (i2) i2.value = inc2;
+      if (a2) a2.value = amt2;
+      computeTaxSystem();
+    }
+
+    function computeTaxSystem() {
+      const i1El = document.getElementById('tax-inc-1');
+      const a1El = document.getElementById('tax-amt-1');
+      const i2El = document.getElementById('tax-inc-2');
+      const a2El = document.getElementById('tax-amt-2');
+      const r1El = document.getElementById('tax-rate-1');
+      const r2El = document.getElementById('tax-rate-2');
+      const vEl = document.getElementById('tax-verdict');
+      const bEl = document.getElementById('tax-type-badge');
+      const expEl = document.getElementById('tax-explain-box');
+      if (!i1El || !a1El || !i2El || !a2El || !r1El || !r2El || !vEl || !bEl || !expEl) return;
+
+      const inc1 = Number(i1El.value);
+      const amt1 = Number(a1El.value);
+      const inc2 = Number(i2El.value);
+      const amt2 = Number(a2El.value);
+
+      if (!(inc1 > 0 && inc2 > 0 && amt1 >= 0 && amt2 >= 0)) {
+        r1El.textContent = `—`;
+        r2El.textContent = `—`;
+        vEl.textContent = `輸入無效`;
+        bEl.textContent = `請檢查數值`;
+        expEl.textContent = `應課稅收入必須大於零，且應繳稅款不可為負數。`;
+        return;
+      }
+
+      let lowInc = inc1, lowAmt = amt1, highInc = inc2, highAmt = amt2;
+      if (inc1 > inc2) {
+        lowInc = inc2; lowAmt = amt2;
+        highInc = inc1; highAmt = amt1;
+      }
+
+      const rateLow = (lowAmt / lowInc) * 100;
+      const rateHigh = (highAmt / highInc) * 100;
+
+      r1El.textContent = rateLow.toFixed(1) + `%`;
+      r2El.textContent = rateHigh.toFixed(1) + `%`;
+
+      if (Math.abs(inc1 - inc2) < 1e-6) {
+        vEl.textContent = `無法比較`;
+        vEl.style.color = `var(--tertiary)`;
+        bEl.textContent = `收入相同`;
+        expEl.textContent = `請輸入兩個不同的應課稅收入水平，以比較平均稅率隨收入上升時的變化。`;
+        return;
+      }
+
+      const diff = rateHigh - rateLow;
+      if (Math.abs(diff) < 0.001) {
+        vEl.textContent = `比例稅`;
+        vEl.style.color = `var(--primary)`;
+        bEl.textContent = `比例稅`;
+        bEl.className = `badge-stamp`;
+        expEl.innerHTML = `應課稅收入由 ` + lowInc.toLocaleString() + ` 元升至 ` + highInc.toLocaleString() + ` 元時，平均稅率維持在 <strong>` + rateLow.toFixed(1) + `%</strong> 不變，因此屬於<strong>比例稅</strong>。`;
+      } else if (diff > 0) {
+        vEl.textContent = `累進稅`;
+        vEl.style.color = `var(--secondary)`;
+        bEl.textContent = `累進稅`;
+        bEl.className = `badge-stamp badge-emerald`;
+        expEl.innerHTML = `應課稅收入上升時，平均稅率由 ` + rateLow.toFixed(1) + `% 上升至 <strong>` + rateHigh.toFixed(1) + `%</strong>，因此屬於<strong>累進稅</strong>，有助收窄貧富收入差距。`;
+      } else {
+        vEl.textContent = `累退稅`;
+        vEl.style.color = `var(--error)`;
+        bEl.textContent = `累退稅`;
+        bEl.className = `badge-stamp badge-crimson`;
+        const extraTrap = (highAmt > lowAmt)
+          ? `請特別留意：雖然較高收入組別繳納的稅款金額較多（由 ` + lowAmt.toLocaleString() + ` 元增至 ` + highAmt.toLocaleString() + ` 元），但平均稅率卻由 ` + rateLow.toFixed(1) + `% 跌至 ` + rateHigh.toFixed(1) + `%，故仍屬<strong>累退稅</strong>！`
+          : `應課稅收入上升時，平均稅率由 ` + rateLow.toFixed(1) + `% 跌至 <strong>` + rateHigh.toFixed(1) + `%</strong>，屬<strong>累退稅</strong>，會擴大收入不均。`;
+        expEl.innerHTML = extraTrap;
+      }
+    }
+
+    /* =====================================================================
+       CHAPTER 7 DIAGRAMS 3 & 4
+       ===================================================================== */
+    function setDiagram3Mode(mode) {
+      const btnBuy = document.getElementById('d3-mode-buy');
+      const btnSell = document.getElementById('d3-mode-sell');
+      const grpBuy = document.getElementById('d3-buy-group');
+      const grpSell = document.getElementById('d3-sell-group');
+      const badge = document.getElementById('d3-badge');
+      const cap = document.getElementById('d3-caption');
+      if (!btnBuy || !btnSell || !grpBuy || !grpSell || !badge || !cap) return;
+
+      const isBuy = (mode === 'buy');
+      btnBuy.classList.toggle('active', isBuy);
+      btnSell.classList.toggle('active', !isBuy);
+      grpBuy.style.display = isBuy ? 'inline' : 'none';
+      grpSell.style.display = isBuy ? 'none' : 'inline';
+
+      if (isBuy) {
+        badge.textContent = `公開市場買債`;
+        badge.className = `badge-stamp badge-emerald`;
+        cap.classList.remove('alert-mode');
+        cap.textContent = `央行買入政府債券後，貨幣供應曲線由 Mₛ₀ 向右移至 Mₛ₁。在原初利率 r₀ 出現貨幣超額供應，公眾購入生息資產令資產價格上升、利率由 r₀ 下降至 r₁。`;
+      } else {
+        badge.textContent = `公開市場賣債`;
+        badge.className = `badge-stamp badge-crimson`;
+        cap.classList.add('alert-mode');
+        cap.textContent = `央行沽出政府債券後，貨幣供應曲線由 Mₛ₀ 向左移至 Mₛ₁。在原初利率 r₀ 出現貨幣超額需求，公眾抛售生息資產換取現金，推動利率由 r₀ 上升至 r₁。`;
+      }
+    }
+
+    function setDiagram4Mode(mode) {
+      const btnExp = document.getElementById('d4-btn-exp');
+      const btnCon = document.getElementById('d4-btn-con');
+      const leftExp = document.getElementById('d4-left-exp');
+      const leftCon = document.getElementById('d4-left-con');
+      const rightExp = document.getElementById('d4-right-exp');
+      const rightCon = document.getElementById('d4-right-con');
+      const n1 = document.getElementById('d4-node-1');
+      const n2 = document.getElementById('d4-node-2');
+      const n3 = document.getElementById('d4-node-3');
+      if (!btnExp || !btnCon || !leftExp || !leftCon || !rightExp || !rightCon || !n1 || !n2 || !n3) return;
+
+      const isExp = (mode === 'expansion');
+      btnExp.classList.toggle('active', isExp);
+      btnCon.classList.toggle('active', !isExp);
+      leftExp.style.display = isExp ? 'inline' : 'none';
+      leftCon.style.display = isExp ? 'none' : 'inline';
+      rightExp.style.display = isExp ? 'inline' : 'none';
+      rightCon.style.display = isExp ? 'none' : 'inline';
+
+      if (isExp) {
+        n1.className = `bridge-node active-em`;
+        n2.className = `bridge-node active-em`;
+        n3.className = `bridge-node active-em`;
+        n1.innerHTML = `<strong>① 利率下降（r₀ → r₁）</strong><br>央行買債令貨幣供應右移，貨幣超額供應促使利率回落。`;
+        n2.innerHTML = `<strong>② 消費及投資上升</strong><br>借貸成本下降、儲蓄意欲減弱，私人消費開支及投資開支上升。`;
+        n3.innerHTML = `<strong>③ 總需求向右移動</strong><br>總需求由 AD₀ 移至 AD₁，產出升至 Yf，成功閉合通縮差距。`;
+      } else {
+        n1.className = `bridge-node active-cr`;
+        n2.className = `bridge-node active-cr`;
+        n3.className = `bridge-node active-cr`;
+        n1.innerHTML = `<strong>① 利率上升（r₀ → r₁）</strong><br>央行賣債令貨幣供應左移，貨幣超額需求推高市場利率。`;
+        n2.innerHTML = `<strong>② 消費及投資下降</strong><br>借貸成本上升、儲蓄回報增加，私人消費開支及投資開支下跌。`;
+        n3.innerHTML = `<strong>③ 總需求向左移動</strong><br>總需求由 AD₀ 移至 AD₁，產出回落至 Yf，有效消除通脹差距。`;
+      }
+    }
+
+    /* =====================================================================
+       INTERACTIVE FLASHCARDS
+       ===================================================================== */
+    function getFilteredCards() {
+      if (fcFilter === 'all') return FLASHCARDS;
+      return FLASHCARDS.filter(function (c) { return c.ch === fcFilter; });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredCards();
+      if (list.length === 0) return;
+      if (fcIndex >= list.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = list.length - 1;
+
+      const card = list[fcIndex];
+      const inner = document.getElementById('flashcard-inner');
+      const counter = document.getElementById('fc-counter');
+      const chTag = document.getElementById('fc-chapter-tag');
+      const mBadge = document.getElementById('fc-mastered-badge');
+      const qEl = document.getElementById('fc-front-q');
+      const msEl = document.getElementById('fc-ms-text');
+      const trapEl = document.getElementById('fc-trap-text');
+      const mBtn = document.getElementById('btn-toggle-fc-master');
+
+      if (!inner || !counter || !chTag || !mBadge || !qEl || !msEl || !trapEl || !mBtn) return;
+
+      const isMastered = APP_STATE.masteredCards.indexOf(card.id) !== -1;
+      inner.classList.toggle('is-flipped', fcFlipped);
+      counter.textContent = `第 ` + (fcIndex + 1) + ` / ` + list.length + ` 張`;
+      chTag.textContent = card.chLabel;
+      mBadge.style.display = isMastered ? 'inline-block' : 'none';
+      qEl.textContent = card.q;
+      msEl.innerHTML = card.ms;
+      trapEl.innerHTML = card.trap;
+      mBtn.textContent = isMastered ? `已標記掌握（點擊取消）` : `標記為完全掌握`;
+    }
+
+    function filterFlashcards(cat) {
+      fcFilter = cat;
+      fcIndex = 0;
+      fcFlipped = false;
+      ['all', 'ch5', 'ch6', 'ch7'].forEach(function (k) {
+        const b = document.getElementById('fc-filter-' + k);
+        if (b) b.classList.toggle('active', k === cat);
+      });
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const inner = document.getElementById('flashcard-inner');
+      if (inner) inner.classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredCards();
+      fcIndex = (fcIndex + 1) % list.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredCards();
+      fcIndex = (fcIndex - 1 + list.length) % list.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      const list = getFilteredCards();
+      const card = list[fcIndex];
+      if (!card) return;
+      const idx = APP_STATE.masteredCards.indexOf(card.id);
+      if (idx === -1) {
+        APP_STATE.masteredCards.push(card.id);
+      } else {
+        APP_STATE.masteredCards.splice(idx, 1);
+      }
+      renderFlashcard();
+      updateProgressUI();
+      saveAppProgress();
+      if (APP_STATE.masteredCards.length === FLASHCARDS.length) {
+        launchConfetti();
+      }
+    }
+
+    /* =====================================================================
+       DSE DIAGNOSTIC QUIZ
+       ===================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach(function (q, qIdx) {
+        const userChoice = APP_STATE.quizAnswers[q.id];
+        const hasAnswered = (typeof userChoice === 'number');
+
+        const card = document.createElement('article');
+        card.className = 'quiz-item';
+
+        const stem = document.createElement('p');
+        stem.className = 'quiz-stem';
+        stem.textContent = q.stem;
+        card.appendChild(stem);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          if (hasAnswered) {
+            btn.disabled = true;
+            if (optIdx === q.answer) {
+              btn.classList.add('opt-correct');
+            } else if (optIdx === userChoice) {
+              btn.classList.add('opt-wrong');
+            }
+          }
+          btn.onclick = function () {
+            selectQuizAnswer(q.id, optIdx);
+          };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        const exp = document.createElement('div');
+        exp.className = 'quiz-explanation';
+        if (hasAnswered) {
+          exp.classList.add('visible');
+          const isRight = (userChoice === q.answer);
+          if (!isRight) exp.classList.add('wrong-exp');
+          exp.innerHTML = (isRight ? `<strong>答對了！</strong>` : `<strong>答錯了，正確答案為 ` + ['A', 'B', 'C', 'D'][q.answer] + `。</strong>`) + ` ` + q.explanation;
+        }
+        card.appendChild(exp);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      APP_STATE.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      saveAppProgress();
+
+      const answeredCount = Object.keys(APP_STATE.quizAnswers).length;
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        let correctCount = 0;
+        QUIZ_QUESTIONS.forEach(function (q) {
+          if (APP_STATE.quizAnswers[q.id] === q.answer) correctCount += 1;
+        });
+        if (correctCount >= 6) {
+          launchConfetti();
+        }
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設測驗`;
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      saveAppProgress();
+    }
+
+    /* =====================================================================
+       CONFETTI ENGINE (Respects prefers-reduced-motion, single loop owner)
+       ===================================================================== */
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colors = [
+        styles.getPropertyValue('--primary').trim(),
+        styles.getPropertyValue('--secondary').trim(),
+        styles.getPropertyValue('--outline').trim(),
+        styles.getPropertyValue('--error').trim()
+      ].filter(Boolean);
+
+      const particles = [];
+      for (let i = 0; i < 90; i += 1) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const startTime = performance.now();
+      function frame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vrot;
+          if (elapsed > 1400) {
+            p.alpha = Math.max(0, p.alpha - 0.025);
+          }
+          if (p.alpha > 0 && p.y < canvas.height + 40) {
+            active += 1;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        if (active > 0 && elapsed < 2600) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    /* =====================================================================
+       BOOTSTRAP & SHIM INIT
+       ===================================================================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.masteredChapters)) APP_STATE.masteredChapters = saved.masteredChapters;
+            if (Array.isArray(saved.masteredCards)) APP_STATE.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') APP_STATE.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Fresh empty state
+        }
+      }
+
+      computeTaxSystem();
+      renderFlashcard();
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
