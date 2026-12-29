@@ -546,7 +546,13 @@
       const macroDone = macroItems.filter(i => state.completed[i.id]).length;
       const macroPct = macroItems.length > 0 ? Math.round((macroDone / macroItems.length) * 100) : 0;
       document.getElementById("dashMacroCount").textContent = `${macroDone} / ${macroItems.length}`;
-      document.getElementById("").style.width = `${macroPct}%`;
+      document.getElementById("dashMacroBar").style.width = `${macroPct}%`;
+
+      const microItems = trackable.filter(i => i.sectionId === "micro");
+      const microDone = microItems.filter(i => state.completed[i.id]).length;
+      const microPct = microItems.length > 0 ? Math.round((microDone / microItems.length) * 100) : 0;
+      document.getElementById("dashMicroCount").textContent = `${microDone} / ${microItems.length}`;
+      document.getElementById("dashMicroBar").style.width = `${microPct}%`;
     }
 
     function updateCountdown() {
