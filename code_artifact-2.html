@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日溫習任務｜單元一：國民收入與國內生產總值</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .theme-header { transition: background 0.35s ease; }
+    .theme-accent-bar { transition: background-color 0.35s ease, width 0.3s ease; }
+    .table-dse { border-collapse: collapse; width: 100%; }
+    .table-dse th, .table-dse td { border: 1px solid #cbd5e1; padding: 8px 12px; font-size: 13px; }
+    .table-dse th { background: #f1f5f9; font-weight: 700; text-align: left; }
+    .theme-font-serif h1, .theme-font-serif h2 { letter-spacing: 0.01em; }
+    .theme-card-sharp article, .theme-card-sharp section { border-radius: 1.25rem; }
+  </style>
+</head>
+<body id="pageBody" class="bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300">
+  <!-- 浮動提示訊息 -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- 頂部橫幅 -->
+  <header id="heroHeader" class="theme-header bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-800 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="stageBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-100">宏觀經濟階段</span>
+            <span id="courseProgressBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">課程進度 1 / 13</span>
+          </div>
+          <h1 id="unitTitle" class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">單元一：國民收入與國內生產總值</h1>
+          <p id="encouragementText" class="text-sm sm:text-base text-indigo-100/95 max-w-2xl leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button
+            id="copyStudentBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white text-indigo-950 text-xs sm:text-sm font-bold shadow-sm hover:bg-indigo-50 transition"
+          >
+            一鍵複製學生版
+          </button>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white/10 text-white border border-white/25 text-xs sm:text-sm font-medium hover:bg-white/20 transition"
+          >
+            重設本頁進度
+          </button>
+        </div>
+      </div>
+
+      <!-- 整體進度條卡片 -->
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div>
+            <span class="text-xs font-semibold text-indigo-200">今日任務完成度</span>
+            <p id="overallSummary" class="text-sm font-bold text-white mt-0.5">已完成 0 / 0 項</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-indigo-100">
+            <span>畫圖自檢：<strong id="statDrawing" class="text-white">0/4</strong></span>
+            <span>提示卡：<strong id="statCards" class="text-white">0/4</strong></span>
+            <span>選擇題：<strong id="statMcq" class="text-white">0/5</strong></span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-indigo-950/60 rounded-full overflow-hidden">
+          <div id="overallBar" class="theme-accent-bar h-full bg-emerald-400 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 單元切換列（日後新增單元 2、3…會自動出現） -->
+      <div id="unitSwitcher" class="hidden flex-wrap gap-2 pt-1"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-8">
+    <!-- 一、每日 5 分鐘畫圖練習 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span id="drawingSectionBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">一、每日 5 分鐘畫圖練習</span>
+          <h2 id="drawingTitle" class="text-lg font-bold text-slate-900 mt-1.5"></h2>
+        </div>
+        <span id="drawingProgress" class="text-xs font-semibold text-slate-500">已檢核 0 / 4 項</span>
+      </div>
+      <p id="drawingPrompt" class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-4"></p>
+      <div class="space-y-2.5">
+        <p class="text-xs font-bold text-slate-500">畫圖必標檢核表（完成後逐項打勾）：</p>
+        <div id="drawingChecklist" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 二、高頻關鍵詞提示卡 -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">二、高頻關鍵詞提示卡</span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1.5">點擊卡片翻面，檢查標準評分關鍵字與失分陷阱</h2>
+        </div>
+        <span id="cardsProgress" class="text-xs font-semibold text-slate-500">已掌握 0 / 4 張</span>
+      </div>
+      <div id="flashcardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 三、卷一程度選擇題操練 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span id="mcqSectionBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">三、卷一程度選擇題操練</span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1.5">共 5 題｜支援即批即改與簡明解析</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="mcqScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">得分：尚未批改</span>
+          <button
+            id="gradeAllBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition"
+          >
+            全部批改
+          </button>
+        </div>
+      </div>
+      <div id="mcqList" class="space-y-5"></div>
+    </section>
+
+    <!-- 四、卷二甲部短題（支援多題高頻題與資產負債表） -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span id="shortSectionBadge" class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">四、卷二甲部高頻短題</span>
+          <h2 id="shortSectionTitle" class="text-lg font-bold text-slate-900 mt-1.5">實戰短答題與考官失分提示</h2>
+        </div>
+        <span id="shortProgress" class="text-xs font-semibold text-slate-500">已完成 0 / 0 題</span>
+      </div>
+      <div id="shortQuestionsContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- 五、必考題型作答框架 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span id="frameworkSectionBadge" class="text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full">五、必考題型作答框架</span>
+          <h2 id="frameworkTitle" class="text-lg font-bold text-slate-900 mt-1.5"></h2>
+        </div>
+        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">
+          <input id="frameworkDoneCheck" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-semibold text-slate-700">已熟記框架</span>
+        </label>
+      </div>
+      <div id="frameworkSteps" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-center text-xs text-slate-400">
+    完成後可按頂部「一鍵複製學生版」分享給同學；所有進度會自動保存在你的裝置瀏覽器內。
+  </footer>
+
+  <script>
+    /* =================================================================
+       【老師專用資料區】日後只要在下面 UNITS 陣列加多一組單元資料，
+       網頁頂部就會自動出現「單元切換按鈕」，不用另開新檔！
+       ================================================================= */
+    const UNITS = [
+      {
+        id: "macro-u1",
+        step: "1 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元一：國民收入與國內生產總值",
+        theme: {
+          headerClass: "bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-800 text-white",
+          bodyClass: "bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300",
+          barClass: "bg-emerald-400",
+          cardBackClass: "bg-indigo-950 text-white",
+          copyBtnClass: "bg-white text-indigo-950 hover:bg-indigo-50",
+          gradeBtnClass: "bg-indigo-600 hover:bg-indigo-700 text-white",
+          badgeBg: "bg-indigo-100 text-indigo-800",
+          frameAccent: "text-violet-900",
+          accentBorder: "border-indigo-200",
+          styleTag: "經典靛藍配色"
+        },
+        encouragement: "備戰文憑試唔使一口氣追晒全部課題，最緊要每日穩穩陣陣食透一個單元。今日由宏觀第一站開始，將基本概念同常見陷阱一次過清零，你就已經贏咗一大步！",
+        drawing: {
+          title: "封閉經濟且包含政府的國民收入循環流程圖",
+          prompt: "請繪畫一幅封閉經濟且包含政府的國民收入循環流程圖（經濟只有住戶、廠商與政府，沒有對外貿易），並清楚顯示實體流量、貨幣流量、漏出項目及注入項目。",
+          checklist: [
+            "主體與市場方框：清楚標出「住戶」、「廠商」、「政府」，以及「產品市場」與「生產要素市場」兩個環節。",
+            "兩條流向箭咀方向正確：實線標示「貨幣流量」（消費開支、要素收入）；虛線標示「實體流量」（生產要素服務、最終物品及服務），兩者方向相反。",
+            "漏出與注入位置準確：標明「儲蓄」與「稅項」為漏出項目；「投資」與「政府消費開支」為注入項目。",
+            "恆等式重點標註：在圖旁空白處清楚列出消費支出 C、投資支出 I、政府消費支出 G 及總產出 Y 的對應關係。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "fc1",
+            front: "國內生產總值（以常住生產單位計算）",
+            keywords: "特定時期內（通常為一年）、在經濟體地理境內、所有常住生產單位、所生產的最終物品及服務的市場價值總和。",
+            trap: "忘記寫明「最終」或誤以為「由本國居民在世界各地生產」——那其實是國民總收入的計算基礎。"
+          },
+          {
+            id: "fc2",
+            front: "雙重計算與中間物品",
+            keywords: "只計算最終物品或各生產階段的附加價值總和；排除轉售用的中間物品，避免重複計算同一價值。",
+            trap: "以為「同一件貨只要有人買過就全部計入」，忽略麵粉賣給餅店做麵包時屬中間物品，不可與麵包售價相加。"
+          },
+          {
+            id: "fc3",
+            front: "資本投資與金融投資",
+            keywords: "投資支出只包括實體資本投資（購置新機器、興建新廠房、商業存貨淨變動），不包括股票、債券或二手物業的轉讓價值。",
+            trap: "誤將二手樓價或股票成交額計入投資支出；其實只有該宗交易產生的當期經紀佣金與法律服務費才可計入。"
+          },
+          {
+            id: "fc4",
+            front: "本地旅客消費與轉移支付",
+            keywords: "外籍旅客在本地的消費屬服務出口（計入淨出口），而非私人消費支出；綜援、長者津貼及救濟金屬轉移支付，不計入政府消費支出。",
+            trap: "看到「政府派錢」就歸入政府消費支出，或看到「有人在餐廳食飯」就全部當成私人消費支出，忽略消費者居民身分。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "q1",
+            stem: "下列哪一項交易會直接增加本年度香港的本地生產總值？",
+            options: [
+              "市民透過網上銀行向好友轉帳 5,000 元生日禮金",
+              "地產代理成功促成一宗價值 800 萬元的二手住宅買賣，並收取 8 萬元佣金",
+              "本地家長為子女購買一部由日本前年製造的二手鋼琴",
+              "政府向合資格長者發放額外一個月的長者生活津貼"
+            ],
+            answer: 1,
+            explanation: "轉帳禮金（A）與長者津貼（D）屬轉移支付，沒有當期生產；二手鋼琴（C）非當期生產；二手樓價本身不計入，但當期地產代理提供的中介服務佣金 8 萬元必須計入。"
+          },
+          {
+            id: "q2",
+            stem: "某咖啡店在 2026 年初購入價值 10 萬元的未賣出咖啡豆作為存貨，年底盤點時該批咖啡豆價值 6 萬元。假設全年其他項目不變，單就該批咖啡豆存貨變動而言，對 2026 年支出面本地生產總值的影響是：",
+            options: [
+              "增加 10 萬元",
+              "增加 6 萬元",
+              "減少 4 萬元",
+              "沒有影響，因為咖啡豆屬於中間物品"
+            ],
+            answer: 2,
+            explanation: "存貨投資變動 = 年終存貨價值減年初存貨價值 = 6 萬元減 10 萬元 = 減少 4 萬元。當年未使用的存貨變動須計入投資支出。"
+          },
+          {
+            id: "q3",
+            stem: "一名來自新加坡的遊客在尖沙咀某餐廳消費 1,200 元，而一名香港居民則在東京某酒店支付 3,000 港元住宿費。在支出面計算本地生產總值時，下列哪項分類正確？",
+            options: [
+              "1,200 元計入私人消費支出；3,000 元計入進口",
+              "1,200 元計入服務出口；3,000 元同時計入私人消費支出及服務進口",
+              "1,200 元計入服務出口；3,000 元只從淨出口中扣除，不影響私人消費支出",
+              "兩筆消費皆不計入香港的本地生產總值"
+            ],
+            answer: 1,
+            explanation: "遊客在港消費屬服務出口；港人在海外酒店消費已計入私人消費支出，為免高估本地產出，計算淨出口時必須同時計入服務進口予以抵銷，淨影響為零。"
+          },
+          {
+            id: "q4",
+            stem: "假設某經濟體的國內生產總值為 5,000 億元，本國居民在海外賺取的要素收入為 600 億元，外國居民在本地賺取的要素收入為 950 億元。該經濟體的國民總收入是多少？",
+            options: [
+              "3,450 億元",
+              "4,650 億元",
+              "5,350 億元",
+              "6,550 億元"
+            ],
+            answer: 1,
+            explanation: "國民總收入 = 國內生產總值 + 海外要素收入淨值 = 5,000 + (600 − 950) = 4,650 億元。"
+          },
+          {
+            id: "q5",
+            stem: "某麵粉廠以 40 萬元將麵粉賣給麵包店，麵包店製成麵包後以 95 萬元售予消費者；同時，該麵包店額外保留價值 5 萬元的新烘焙原料於年終仍未動用。就上述活動，透過附加價值法計算所創造的本地生產總值是：",
+            options: [
+              "95 萬元",
+              "100 萬元",
+              "135 萬元",
+              "140 萬元"
+            ],
+            answer: 1,
+            explanation: "總附加價值 = 麵粉廠附加價值 40 萬元 + 麵包店附加價值 [(95 + 5) − 40] 萬元 = 40 + 60 = 100 萬元（年終剩餘新原料屬存貨增加，須計入最終產出）。"
+          }
+        ],
+        shortQuestion: {
+          heading: "裝修工程與海外顧問酬金（4 分）",
+          scenario: "本年度，香港一家本地裝修公司在旺角完成一宗住宅翻新工程，收費 30 萬港元，當中包含向內地訂購價值 8 萬港元的木地板；同年，該公司邀請一名居於台灣、僅來港停留五天的設計師擔任顧問，並向其支付 2 萬港元酬金。",
+          question: "解釋上述兩項活動（使用內地木地板及支付台灣設計師酬金）會分別如何影響香港本年度的本地生產總值及國民總收入。（4 分）",
+          points: [
+            "裝修工程向客戶收取 30 萬港元屬當期本地服務產出，計入本地生產總值；但價值 8 萬港元的內地木地板屬進口中間物品，計算本地生產總值時必須從中扣除（或只計算本地附加價值），因此裝修工程為香港本地生產總值淨增加 22 萬港元。[1]",
+            "該名台灣設計師並非香港常住居民，但在香港境內提供五天顧問服務，所創造的 2 萬港元服務價值計入香港本年度的本地生產總值。[1]",
+            "然而，支付給該名非本地居民設計師的 2 萬港元酬金屬於對外要素收益流出（海外要素收入淨值減少 2 萬港元）。[1]",
+            "因此，計算香港國民總收入時須把該 2 萬港元從本地生產總值中扣除，該筆顧問酬金對香港國民總收入的淨影響為零。[1]"
+          ],
+          traps: [
+            "不少考生誤以為「只要人不在香港長住，他的產值就不計入本地生產總值」，忽略了本地生產總值看「地理境內」，國民總收入才看「居民身分」。",
+            "扣分重災區：誤寫「2 萬港元會令國民總收入減少 2 萬港元」——正確說法是「相比本地生產總值少 2 萬港元；就單一顧問服務而言，對國民總收入的淨影響為零（+2 萬減 2 萬）」。"
+          ]
+        },
+        framework: {
+          title: "「判斷某項目是否計入本地生產總值／國民總收入」作答框架",
+          steps: [
+            {
+              step: "步驟 1｜先判時間與產出性",
+              body: "假設其他條件不變，先檢查該項目是否屬於當期生產的物品或服務。若為二手轉售、股票債券買賣或政府轉移支付，立即排除價值本體。"
+            },
+            {
+              step: "步驟 2｜再判最終或中間屬性",
+              body: "運用連接詞「由於該項目屬於……，因此……」，確認是否為最終物品、當期經紀佣金或存貨淨變動，避免雙重計算。"
+            },
+            {
+              step: "步驟 3｜三判境內與居民歸屬",
+              body: "本地生產總值看「境內」（含遊客消費與短期外來人員服務，扣除進口成分）；國民總收入看「居民」（加上本地居民海外收入，減去外來居民本地收入）。"
+            },
+            {
+              step: "步驟 4｜必寫假設與結論句",
+              body: "結尾務必落實結論：「故此，本地生產總值將增加／減少／不變，而國民總收入則……」，並清楚標明貨幣單位與年份。"
+            }
+          ]
+        }
+      }
+,
+      {
+        id: "macro-u2",
+        step: "2 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元二：失業與通脹",
+        theme: {
+          headerClass: "bg-gradient-to-br from-rose-950 via-orange-900 to-amber-700 text-white",
+          bodyClass: "bg-amber-50/40 text-slate-800 min-h-screen transition-colors duration-300",
+          barClass: "bg-amber-300",
+          cardBackClass: "bg-rose-950 text-white",
+          copyBtnClass: "bg-white text-rose-950 hover:bg-amber-50",
+          gradeBtnClass: "bg-rose-600 hover:bg-rose-700 text-white",
+          badgeBg: "bg-amber-100 text-amber-900",
+          frameAccent: "text-rose-900",
+          accentBorder: "border-rose-200",
+          styleTag: "晨光醒腦配色"
+        },
+        encouragement: "尋日搞掂咗單元一，今日順住勢頭攻克「失業同通脹」。呢課最鍾意考必考定義、失業率公式同百分比陷阱，只要分清分子分母點樣變，考試就唔會再中伏！",
+        drawing: {
+          title: "名義收入不變下，消費物價指數上升對實質購買力的影響圖",
+          prompt: "假設某打工仔的名義收入維持不變（以基年指數為 100 計算），但經濟出現持續通脹，導致消費物價指數由基年的 100 上升至第 3 年的 110。請繪畫一幅折線對比圖，顯示這 3 年間名義收入指數與消費物價指數的走勢，並標示實質購買力的損失。",
+          checklist: [
+            "座標軸標籤：橫軸標明「時期（年份）」（基年至第 3 年），縱軸標明「指數數值」（含 100 與 110）。",
+            "曲線走勢與方向：名義收入指數畫成水平直線（維持 100）；消費物價指數由 100 向右上方攀升至 110。",
+            "基準點與差距變化：清楚標示基年起點（兩者同為 100），以及第 3 年兩線之間的垂直落差（相差 10 點）。",
+            "重點區域標示：把兩線之間圍成的區域填上斜線或陰影，並標註為「實質購買力受損區域」。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "u2-fc1",
+            front: "失業率與勞動人口（必考定義）",
+            keywords: "失業率 = 失業人數 ÷ 勞動人口 × 100%；勞動人口 = 就業人口 + 失業人口。失業人士必須符合工作年齡、無業、正在積極尋找工作且隨時可上班。",
+            trap: "把「灰心求職者」（放棄求職的人）、全職學生或家庭主婦誤計入失業人口——他們全部屬於「非勞動人口」。"
+          },
+          {
+            id: "u2-fc2",
+            front: "通脹、通脹放緩與通縮",
+            keywords: "通脹是一般物價水平持續上升（正數通脹率）；通脹放緩指通脹率下跌但仍大於零（物價依然上升，只是升幅減慢）；通縮才是一般物價水平持續下跌（負數通脹率）。",
+            trap: "見到「通脹率由 6% 跌至 2%」就誤以為「物價下跌 4%」或「出現通縮」。"
+          },
+          {
+            id: "u2-fc3",
+            front: "名義利率與實質利率",
+            keywords: "實質利率近似等於「名義利率 − 預期通脹率」。當通脹率高於名義利率時，實質利率為負數，購買力會下降。",
+            trap: "看到存款數字上升就以為實質購買力一定上升，忘記扣除預期或實際通脹率。"
+          },
+          {
+            id: "u2-fc4",
+            front: "非預期通脹的財富再分配",
+            keywords: "當實際通脹率高於預期通脹率時，貨幣購買力意外下跌；以固定名義金額收取收入或債權的一方受損，以固定名義金額支付款項或負債的一方得益。",
+            trap: "以為所有人在通脹下都會受損，忽略定息借款人、定額租金租客反而因為實質負擔減輕而得益。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "u2-q1",
+            stem: "某經濟體的 15 歲或以上人口為 400 萬人，其中就業人口為 285 萬人、失業人口為 15 萬人，其餘 100 萬人為非勞動人口。假設今年有 5 萬名原本失業的人士因長期找不到工作而放棄求職，其他情況不變，對該經濟體失業率的影響是：",
+            options: [
+              "失業率維持不變，仍為 5.0%",
+              "失業率下跌至約 3.4%，而就業人數維持不變",
+              "失業率下跌至約 3.8%，反映就業市場明顯改善",
+              "失業率上升，因為勞動人口規模縮減"
+            ],
+            answer: 1,
+            explanation: "原本失業率 = 15 ÷ (285 + 15) × 100% = 5.0%。5 萬人放棄求職變成非勞動人口後，新失業人數 = 10 萬、新勞動人口 = 295 萬，新失業率 = 10 ÷ 295 × 100% ≈ 3.4%，而就業人數維持 285 萬。"
+          },
+          {
+            id: "u2-q2",
+            stem: "下列哪一位香港居民在統計上會被界定為「失業人口」？",
+            options: [
+              "辭去工作後全職在家照顧嬰兒、並無求職意欲的母親",
+              "希望每週工作 40 小時，但因店舖削減人手而被安排每週工作 18 小時的店員",
+              "剛畢業、沒有工作，但過去一個月不斷寄信求職並隨時可上班的大學生",
+              "年滿 68 歲、已領取退休金且不再打算重投職場的長者"
+            ],
+            answer: 2,
+            explanation: "符合工作年齡、無業、積極求職並隨時可上班才屬失業人口（C）；全職母親（A）與退休長者（D）屬非勞動人口；兼職店員（B）屬就業不足，統計上仍計入就業人口。"
+          },
+          {
+            id: "u2-q3",
+            stem: "假設某經濟體某年的失業人數上升了 10%，而同期勞動人口上升了 15%。在其他因素不變下，該年的失業率會如何改變？",
+            options: [
+              "上升",
+              "下跌",
+              "維持不變",
+              "資料不足，無法判斷"
+            ],
+            answer: 1,
+            explanation: "失業率 = 失業人數 ÷ 勞動人口 × 100%。由於分子（失業人數）的上升百分率（10%）小於分母（勞動人口）的上升百分率（15%），失業率會下跌。"
+          },
+          {
+            id: "u2-q4",
+            stem: "假設消費物價指數由去年的 100 上升至今年的 105，而一年期銀行定期存款名義年利率為 3%。若預期通脹率與實際通脹率相同，存款人今年獲得的實質年利率近似為：",
+            options: [
+              "−2%",
+              "2%",
+              "3%",
+              "8%"
+            ],
+            answer: 0,
+            explanation: "通脹率 = (105 − 100) ÷ 100 × 100% = 5%；實質年利率近似等於名義利率減去通脹率 = 3% − 5% = −2%。"
+          },
+          {
+            id: "u2-q5",
+            stem: "根據官方統計，某地區的按年通脹率由 2024 年的 6% 下調至 2025 年的 2%。下列哪項陳述最正確？",
+            options: [
+              "2025 年該地區的一般物價水平比 2024 年低 4%",
+              "2025 年該地區已正式步入通縮時期",
+              "2025 年該地區的一般物價水平仍比 2024 年高，但上升速度放緩",
+              "2025 年該地區所有商品的價格均同時上升 2%"
+            ],
+            answer: 2,
+            explanation: "通脹率維持正數代表一般物價水平持續上升；由 6% 降至 2% 只反映「通脹放緩」，並非物價下跌或通縮。"
+          }
+        ],
+        shortQuestions: [
+          {
+            id: "u2-sq1",
+            heading: "短題一｜失業人數上升，失業率必然上升嗎？（4 分｜公開試高頻公式題）",
+            scenario: "去年某經濟體的勞動人口為 400 萬人，其中失業人數為 20 萬人（失業率 5.0%）。今年大批大學畢業生及新移民投入勞動市場，令勞動人口增加至 440 萬人；同時，失業人數上升至 21 萬人。",
+            question: "「失業人數上升必然意味著失業率上升。」你是否同意這個說法？試利用上述數字計算並解釋你的答案。（4 分）",
+            points: [
+              "不同意。[1]",
+              "根據公式：失業率 = 失業人數 ÷ 勞動人口 × 100%。今年新失業率 = 21 萬 ÷ 440 萬 × 100% ≈ 4.77%，低於去年的 5.0%。[1]",
+              "原因在於今年失業人數（分子）只上升了 5%（由 20 萬升至 21 萬），而勞動人口（分母）上升了 10%（由 400 萬升至 440 萬）。[1]",
+              "由於分子的上升百分率小於分母的上升百分率，因此即使失業人數上升，失業率反而下跌。[1]"
+            ],
+            traps: [
+              "只計算新舊失業率（5.0% 與 4.77%）而忘記比較分子與分母的「百分比變動幅度」。",
+              "五級區分關鍵：明確寫出「失業人數的上升百分率（5%）小於勞動人口的上升百分率（10%）」，並完整引用失業率定義公式。"
+            ]
+          },
+          {
+            id: "u2-sq2",
+            heading: "短題二｜灰心求職者與就業市場改善（4 分｜五級辨析題）",
+            scenario: "本年度香港零售及餐飲業市道放緩，某連鎖餐飲集團暫停招聘。部分已離職且符合工作年齡的前侍應在首個月積極求職後，認為市場空缺太少而決定放棄繼續尋找工作，轉為留在家中協助處理家務。同時，香港其餘就業人數與失業人數維持不變。",
+            question: "「失業率下跌必然反映就業市場情況有所改善。」你是否同意這個說法？試參考上述情境，解釋該批前侍應的決定如何影響香港本年度的勞動人口、失業人數及失業率。（4 分）",
+            points: [
+              "不同意。[1]",
+              "由於該批前侍應放棄尋找工作，他們離開了勞動人口並不再屬於失業人士；因此，香港本年度的失業人數及勞動人口會同時減少相同人數。[1]",
+              "由於原本失業人數小於勞動人口（失業率低於 100%），當分子與分母同時減少相同數值時，分子下跌的百分率大於分母下跌的百分率，因此失業率下跌。[1]",
+              "然而，實際就業人數並未增加，也沒有更多職位被填補，因此失業率下跌並不反映就業市場有所改善。[1]"
+            ],
+            traps: [
+              "只籠統寫「失業人數少了，所以失業率跌」，漏寫勞動人口亦同步減少相同人數。",
+              "必須扣回「就業人數未增」直接否定題幹的「必然反映就業市場有所改善」。"
+            ]
+          }
+        ],
+        framework: {
+          title: "「失業率百分比變化與非預期通脹」必考作答框架",
+          steps: [
+            {
+              step: "步驟 1｜寫出定義與公式",
+              body: "開首寫明「假設其他因素不變」，並列出公式：失業率 = 失業人數 ÷ 勞動人口 × 100%；或實質利率近似等於名義利率減預期通脹率。"
+            },
+            {
+              step: "步驟 2｜核對身分與歸類邊界",
+              body: "判斷變動者是否仍在「勞動人口」內（放棄求職的灰心求職者須移出）；涉及通脹時確認對方收取／支付的是固定名義金額還是浮動金額。"
+            },
+            {
+              step: "步驟 3｜比較分子與分母的百分率",
+              body: "失業人數與勞動人口同增時，比較兩者的上升百分率；同減相同人數時（原失業率低於 100%），指出分子下跌百分率較大。"
+            },
+            {
+              step: "步驟 4｜扣回題旨明確下結論",
+              body: "清楚寫出「不同意，因為……」，並確認有否回應「就業人數是否實際增加」或誰成為非預期通脹的得益者／受損者。"
+            }
+          ]
+        }
+      },
+      {
+        id: "macro-u3",
+        step: "3 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元三：貨幣與銀行",
+        theme: {
+          headerClass: "bg-gradient-to-br from-emerald-950 via-teal-900 to-cyan-800 text-white",
+          bodyClass: "bg-emerald-50/40 text-slate-800 min-h-screen transition-colors duration-300",
+          barClass: "bg-teal-300",
+          cardBackClass: "bg-teal-950 text-white",
+          copyBtnClass: "bg-white text-emerald-950 hover:bg-emerald-50",
+          gradeBtnClass: "bg-emerald-700 hover:bg-emerald-800 text-white",
+          badgeBg: "bg-teal-100 text-teal-900",
+          frameAccent: "text-emerald-900",
+          accentBorder: "border-emerald-200",
+          styleTag: "翡翠金融配色"
+        },
+        encouragement: "已經行到第 3 站！貨幣創造同收縮係公開試必搶分題型，今日幫你把擴張同收縮兩種計算一次過練熟，只要記住「儲備決定上限」同「提款會同時減儲備同存款」，計算題穩袋滿分。",
+        drawing: {
+          title: "貨幣市場均衡圖（貨幣供應減少與利率變化）",
+          prompt: "假設某經濟體原本處於貨幣市場均衡。其後，中央銀行收緊銀根並減少市場上的貨幣供應量，其他因素維持不變。請繪畫一幅貨幣市場圖，顯示貨幣供應減少對名義利率及貨幣均衡數量的影響。",
+          checklist: [
+            "座標軸標籤：橫軸標明「貨幣數量」，縱軸標明「名義利率」，原點標示為 0。",
+            "曲線形狀與移動方向：貨幣需求曲線向右下方傾斜；貨幣供應曲線為垂直線，虛線新線畫在其左方並加箭咀向左移動。",
+            "均衡變化：標示新舊均衡點（新利率高於舊利率、新數量少於舊數量），以虛線連回雙軸。",
+            "重點區域標示：在舊名義利率水平上，清楚標示新貨幣供應曲線與原貨幣需求曲線之間的水平距離，並註明「超額貨幣需求」。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "u3-fc1",
+            front: "貨幣四大職能",
+            keywords: "交易媒介（普遍接受換取物品及服務）、計價單位（標價衡量價值與記帳標準）、價值儲藏（保留購買力至日後使用）及延期支付標準。",
+            trap: "看到價錢牌寫著「每個 38 元」就誤選交易媒介；單純標價而無即時交收時，屬於「計價單位」。"
+          },
+          {
+            id: "u3-fc2",
+            front: "存款創造（擴張）與最大乘數",
+            keywords: "最大銀行乘數 = 1 ÷ 法定儲備比率。當銀行獲新增儲備並把全部超額儲備借出（無現金漏出）時，最大額外存款創造 = 超額儲備 × 最大銀行乘數。",
+            trap: "誤把「總儲備」直接乘上乘數當成「額外創造額」，或者忘記扣減原有存款對應的法定儲備。"
+          },
+          {
+            id: "u3-fc3",
+            front: "存款收縮（信用收縮）",
+            keywords: "當客戶提取現金流失儲備，或法定儲備比率被上調而導致「儲備不足」時，銀行被迫收回貸款，總存款最多收縮至「新儲備 ÷ 法定儲備比率」。",
+            trap: "誤以為「提款 50 萬只會令超額儲備減少 50 萬」，忽略存款同減 50 萬亦會令法定儲備隨比例下降。"
+          },
+          {
+            id: "u3-fc4",
+            front: "貨幣供應定義與現金漏出",
+            keywords: "第一類貨幣供應 = 公眾持有現金 + 持牌銀行活期存款；銀行保險庫現金屬銀行儲備，不計入公眾持有現金。公眾提取現金或銀行自願持有超額儲備皆會降低實際乘數。",
+            trap: "直接套用最大乘數公式，忽略題目已說明銀行「長期保留額外超額儲備」。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "u3-q1",
+            stem: "某銀行體系原有總存款 1,000 萬元、實際儲備 250 萬元，而法定儲備比率為 20%。假設銀行將所有超額儲備全數借出，且公眾沒有現金漏出，銀行體系最多可額外創造多少存款？",
+            options: [
+              "50 萬元",
+              "200 萬元",
+              "250 萬元",
+              "1,250 萬元"
+            ],
+            answer: 2,
+            explanation: "原有法定儲備 = 1,000 × 20% = 200 萬元，超額儲備 = 250 − 200 = 50 萬元；最大銀行乘數 = 1 ÷ 0.2 = 5，故最多可額外創造 50 × 5 = 250 萬元存款。"
+          },
+          {
+            id: "u3-q2",
+            stem: "某銀行體系最初處於貸足狀態（沒有超額儲備），法定儲備比率為 20%，原有存款 2,000 萬元、儲備 400 萬元、貸款 1,600 萬元。若客戶提取 100 萬元現金後不再存回銀行，信用收縮完成後，體系的最高可能總貸款額會是多少？",
+            options: [
+              "1,100 萬元",
+              "1,200 萬元",
+              "1,500 萬元",
+              "1,600 萬元"
+            ],
+            answer: 1,
+            explanation: "提款 100 萬元後，新儲備 = 400 − 100 = 300 萬元；新最大可能總存款 = 300 ÷ 0.2 = 1,500 萬元；由於總存款 = 儲備 + 貸款，故最高可能總貸款額 = 1,500 − 300 = 1,200 萬元（收縮 400 萬元）。"
+          },
+          {
+            id: "u3-q3",
+            stem: "某香港市民將 50,000 港元由自己的持牌銀行儲蓄戶口轉帳至同一銀行的活期戶口。假設其他情況不變，對香港貨幣供應的即時影響是：",
+            options: [
+              "第一類貨幣供應增加 50,000 港元；第二類貨幣供應不變",
+              "第一類貨幣供應不變；第二類貨幣供應增加 50,000 港元",
+              "第一類與第二類貨幣供應同時增加 50,000 港元",
+              "第一類與第二類貨幣供應同時不變"
+            ],
+            answer: 0,
+            explanation: "儲蓄存款不屬第一類貨幣供應，轉入活期存款後第一類貨幣供應增加 50,000 港元；兩者皆屬第二類貨幣供應，互相抵銷後第二類不變。"
+          },
+          {
+            id: "u3-q4",
+            stem: "假設某經濟體的公眾持有現金為 200 萬元、銀行儲備為 100 萬元、法定儲備比率為 20%，且銀行沒有持有超額儲備。該經濟體的總貨幣供應是多少？",
+            options: [
+              "300 萬元",
+              "500 萬元",
+              "700 萬元",
+              "1,500 萬元"
+            ],
+            answer: 2,
+            explanation: "總存款 = 儲備 ÷ 法定儲備比率 = 100 ÷ 0.2 = 500 萬元；總貨幣供應 = 公眾持有現金 + 總存款 = 200 + 500 = 700 萬元。"
+          },
+          {
+            id: "u3-q5",
+            stem: "若法定儲備比率為 25%，但商業銀行選擇長期保留額外 5% 的超額儲備，而公眾不持有現金，則該銀行體系的實際銀行乘數是多少？",
+            options: [
+              "約 3.33",
+              "4.00",
+              "5.00",
+              "20.00"
+            ],
+            answer: 0,
+            explanation: "實際儲備比率 = 25% + 5% = 30% = 0.3，故實際銀行乘數 = 1 ÷ 0.3 ≈ 3.33。"
+          }
+        ],
+        shortQuestions: [
+          {
+            id: "u3-sq1",
+            heading: "短題一｜提款後的超額儲備與最大總存款（4 分｜存款創造計算）",
+            scenario: "假設香港某銀行體系的總資產負債表如下（單位：萬港元），法定儲備比率為 20%，且公眾並不持有額外現金。現有一名客戶向銀行提取 50 萬港元現金後不再存入銀行體系；其後，銀行將所有剩餘超額儲備盡數借出。",
+            tableHtml: `<table class="table-dse mt-2 bg-white rounded-lg overflow-hidden"><thead><tr><th>資產（萬港元）</th><th>金額</th><th>負債（萬港元）</th><th>金額</th></tr></thead><tbody><tr><td>儲備</td><td>300</td><td>存款</td><td>1,000</td></tr><tr><td>貸款</td><td>700</td><td></td><td></td></tr></tbody></table>`,
+            question: "（一）計算提取 50 萬港元現金後（銀行尚未調整貸款前），該銀行體系的即時超額儲備。（2 分）　（二）計算信用創造完成後，最終的最大可能總存款。（2 分）",
+            points: [
+              "提取 50 萬港元現金後，儲備減至 250 萬港元，總存款同時減至 950 萬港元；新的法定儲備 = 950 × 20% = 190 萬港元。[1]",
+              "即時超額儲備 = 250 − 190 = 60 萬港元。[1]",
+              "銀行最大乘數 = 1 ÷ 20% = 5，可額外創造存款 = 60 × 5 = 300 萬港元。[1]",
+              "最終最大可能總存款 = 950 + 300 = 1,250 萬港元（亦可直接以 250 ÷ 20% = 1,250 萬港元驗算）。[1]"
+            ],
+            traps: [
+              "原本超額儲備是 100 萬港元，切勿直接計算「100 − 50 = 50 萬港元」，忘記存款同減 50 萬港元會令法定儲備少 10 萬港元。",
+              "要分清題目問的是「最終總存款（1,250 萬港元）」還是「額外創造額（300 萬港元）」。"
+            ]
+          },
+          {
+            id: "u3-sq2",
+            heading: "短題二｜法定儲備比率上調下的信用收縮（4 分｜收縮計算必練）",
+            scenario: "假設某銀行體系起初沒有超額儲備，法定儲備比率為 20%，並持有 600 萬港元儲備、2,400 萬港元貸款及 3,000 萬港元總存款。現中央銀行將法定儲備比率上調至 25%，而公眾不持有現金。",
+            tableHtml: `<table class="table-dse mt-2 bg-white rounded-lg overflow-hidden"><thead><tr><th>資產（萬港元）</th><th>金額</th><th>負債（萬港元）</th><th>金額</th></tr></thead><tbody><tr><td>儲備</td><td>600</td><td>存款</td><td>3,000</td></tr><tr><td>貸款</td><td>2,400</td><td></td><td></td></tr></tbody></table>`,
+            question: "計算信用收縮完成後，該銀行體系的（一）總存款減少金額，及（二）最終總貸款金額。（4 分）",
+            points: [
+              "新法定儲備比率為 25% 時，原有 600 萬港元儲備最多可支持的總存款 = 600 ÷ 25% = 2,400 萬港元。[1]",
+              "總存款減少金額（信用收縮額）= 3,000 − 2,400 = 600 萬港元。[1]",
+              "由於儲備金額維持 600 萬港元不變，銀行體系最終的總貸款 = 最終總存款 − 儲備 = 2,400 − 600。[1]",
+              "最終總貸款金額 = 1,800 萬港元（比原有 2,400 萬港元減少 600 萬港元）。[1]"
+            ],
+            traps: [
+              "上調法定儲備比率不會直接改變「銀行儲備（600 萬）」，而是降低乘數（由 5 降至 4），從而引發存款與貸款收縮。",
+              "若公眾沒有現金漏出，總存款收縮額（600 萬）必等於總貸款收縮額（600 萬），切記兩邊同步核對。"
+            ]
+          }
+        ],
+        framework: {
+          title: "「資產負債表：存款創造與信用收縮」四步框架",
+          steps: [
+            {
+              step: "步驟 1｜先求法定與原超額儲備",
+              body: "列明「法定儲備 = 總存款 × 法定儲備比率」，再以「實際儲備 − 法定儲備」求出變動前的超額儲備。"
+            },
+            {
+              step: "步驟 2｜分辨「提款／存款」還是「改比率」",
+              body: "提款／存款會同步改變儲備與總存款；上調／下調法定儲備比率則儲備不變，只改變最大銀行乘數。"
+            },
+            {
+              step: "步驟 3｜用「新儲備 ÷ 新比率」先鎖定終點",
+              body: "在沒有現金漏出且貸足假設下，最終總存款必等於「新儲備 ÷ 新法定儲備比率」，最容易避免中間加減出錯。"
+            },
+            {
+              step: "步驟 4｜核對擴張／收縮與貸款總額",
+              body: "貸款 = 總存款 − 儲備；最後確認寫清楚問的是「變動量（創造／收縮額）」還是「最終總額」，並附上貨幣單位。"
+            }
+          ]
+        }
+      }
+    ];
+
+    const STORAGE_KEY = "dse_econ_daily_task_v1";
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    function loadState() {
+      const defaults = { activeUnitId: UNITS[0].id, units: {} };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return { ...defaults, ...parsed, units: parsed.units || {} };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    const flippedMap = {};
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function getCurrentUnit() {
+      return UNITS.find(u => u.id === state.activeUnitId) || UNITS[0];
+    }
+
+    function getShortQuestions(unit) {
+      if (Array.isArray(unit.shortQuestions) && unit.shortQuestions.length > 0) {
+        return unit.shortQuestions;
+      }
+      return [{ id: unit.id + "-sq1", ...unit.shortQuestion }];
+    }
+
+    function getUnitProgress(unitId) {
+      if (!state.units[unitId]) {
+        state.units[unitId] = {
+          drawingChecks: {},
+          cardsMastered: {},
+          mcqSelected: {},
+          mcqGraded: {},
+          shortQDoneMap: {},
+          shortQOpenMap: {},
+          shortQDone: false,
+          frameworkDone: false,
+          markingOpen: false
+        };
+      }
+      const p = state.units[unitId];
+      if (!p.shortQDoneMap) p.shortQDoneMap = {};
+      if (!p.shortQOpenMap) p.shortQOpenMap = {};
+      return p;
+    }
+
+    function applyTheme(unit) {
+      const t = unit.theme || {
+        headerClass: "bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-800 text-white",
+        bodyClass: "bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300",
+        barClass: "bg-emerald-400",
+        cardBackClass: "bg-indigo-950 text-white",
+        copyBtnClass: "bg-white text-indigo-950 hover:bg-indigo-50",
+        gradeBtnClass: "bg-indigo-600 hover:bg-indigo-700 text-white",
+        badgeBg: "bg-indigo-100 text-indigo-800",
+        frameAccent: "text-violet-900",
+        accentBorder: "border-indigo-200",
+        styleTag: "經典配色"
+      };
+      document.getElementById("heroHeader").className = "theme-header " + t.headerClass;
+      document.getElementById("pageBody").className = t.bodyClass;
+      document.getElementById("overallBar").className = "theme-accent-bar h-full rounded-full " + t.barClass;
+      document.getElementById("copyStudentBtn").className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition " + t.copyBtnClass;
+      document.getElementById("gradeAllBtn").className = "px-3.5 py-1.5 rounded-xl text-xs font-semibold transition " + t.gradeBtnClass;
+      document.getElementById("drawingSectionBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + t.badgeBg;
+      document.getElementById("mcqSectionBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + t.badgeBg;
+      document.getElementById("shortSectionBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + t.badgeBg;
+      document.getElementById("frameworkSectionBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + t.badgeBg;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2400);
+    }
+
+    function renderUnitSwitcher() {
+      const switcher = document.getElementById("unitSwitcher");
+      if (UNITS.length <= 1) {
+        switcher.classList.add("hidden");
+        switcher.classList.remove("flex");
+        return;
+      }
+      switcher.classList.remove("hidden");
+      switcher.classList.add("flex");
+      switcher.innerHTML = UNITS.map(u => {
+        const active = u.id === state.activeUnitId;
+        return `
+          <button
+            type="button"
+            data-unit-id="${escapeHtml(u.id)}"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              active
+                ? "bg-white text-indigo-950 shadow-sm"
+                : "bg-white/10 text-indigo-100 hover:bg-white/20"
+            }"
+          >
+            ${escapeHtml(u.step)}｜${escapeHtml(u.title)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateProgressBar() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+
+      const dTotal = unit.drawing.checklist.length;
+      const dDone = unit.drawing.checklist.filter((_, idx) => Boolean(prog.drawingChecks[idx])).length;
+
+      const cTotal = unit.flashcards.length;
+      const cDone = unit.flashcards.filter(fc => Boolean(prog.cardsMastered[fc.id])).length;
+
+      const qTotal = unit.mcqs.length;
+      const qDone = unit.mcqs.filter(q => prog.mcqGraded[q.id]).length;
+      const qCorrect = unit.mcqs.filter(q => prog.mcqGraded[q.id] && prog.mcqSelected[q.id] === q.answer).length;
+
+      const sqList = getShortQuestions(unit);
+      const sqTotal = sqList.length;
+      const sqDone = sqList.filter(sq => Boolean(prog.shortQDoneMap[sq.id] || (sqList.length === 1 && prog.shortQDone))).length;
+      const totalItems = dTotal + cTotal + qTotal + sqTotal + 1;
+      const doneItems = dDone + cDone + qDone + sqDone + (prog.frameworkDone ? 1 : 0);
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      document.getElementById("statDrawing").textContent = `${dDone}/${dTotal}`;
+      document.getElementById("statCards").textContent = `${cDone}/${cTotal}`;
+      document.getElementById("statMcq").textContent = `${qDone}/${qTotal}`;
+      document.getElementById("drawingProgress").textContent = `已檢核 ${dDone} / ${dTotal} 項`;
+      document.getElementById("cardsProgress").textContent = `已掌握 ${cDone} / ${cTotal} 張`;
+      document.getElementById("overallSummary").textContent = `已完成 ${doneItems} / ${totalItems} 項（${pct}%）`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+
+      const scoreBadge = document.getElementById("mcqScoreBadge");
+      if (qDone === 0) {
+        scoreBadge.textContent = "得分：尚未批改";
+        scoreBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
+      } else {
+        scoreBadge.textContent = `得分：${qCorrect} / ${qTotal}`;
+        scoreBadge.className = qCorrect === qTotal
+          ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+          : "px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800";
+      }
+    }
+
+    function renderDrawing() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("drawingTitle").textContent = unit.drawing.title;
+      document.getElementById("drawingPrompt").textContent = unit.drawing.prompt;
+      document.getElementById("drawingChecklist").innerHTML = unit.drawing.checklist.map((text, idx) => {
+        const checked = Boolean(prog.drawingChecks[idx]);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+            checked ? "border-emerald-200 bg-emerald-50/50" : "border-slate-200 hover:bg-slate-50"
+          }">
+            <input
+              type="checkbox"
+              data-drawing-idx="${idx}"
+              class="mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0"
+              ${checked ? "checked" : ""}
+            />
+            <span class="text-sm leading-snug ${checked ? "line-through text-slate-400" : "text-slate-700"}">${escapeHtml(text)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function renderFlashcards() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("flashcardsGrid").innerHTML = unit.flashcards.map(card => {
+        const isFlipped = Boolean(flippedMap[card.id]);
+        const isMastered = Boolean(prog.cardsMastered[card.id]);
+        return `
+          <div class="flex flex-col gap-2">
+            <div class="perspective-1000 h-48 cursor-pointer flip-card ${isFlipped ? "flipped" : ""}" data-card-id="${escapeHtml(card.id)}">
+              <div class="flip-inner relative w-full h-full">
+                <!-- 正面 -->
+                <div class="flip-face absolute inset-0 bg-white rounded-2xl border ${
+                  isMastered ? "border-amber-300 bg-amber-50/20" : "border-slate-200"
+                } p-5 shadow-sm flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">提示卡</span>
+                    <span>點擊翻面</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 text-center leading-snug px-2">${escapeHtml(card.front)}</h3>
+                  <p class="text-center text-xs text-indigo-600 font-medium">查看評分關鍵字與失分陷阱 →</p>
+                </div>
+                <!-- 背面 -->
+                <div class="flip-face flip-back absolute inset-0 ${escapeHtml((unit.theme && unit.theme.cardBackClass) || "bg-indigo-950 text-white")} rounded-2xl p-5 shadow-sm flex flex-col justify-between overflow-y-auto">
+                  <div class="space-y-2.5">
+                    <div>
+                      <p class="text-[11px] font-bold text-emerald-300 mb-0.5">標準評分關鍵字</p>
+                      <p class="text-xs sm:text-sm leading-snug text-white">${escapeHtml(card.keywords)}</p>
+                    </div>
+                    <div class="border-t border-indigo-800/80 pt-2">
+                      <p class="text-[11px] font-bold text-amber-300 mb-0.5">最常見失分陷阱</p>
+                      <p class="text-xs leading-snug text-indigo-100">${escapeHtml(card.trap)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-master-card="${escapeHtml(card.id)}"
+              class="py-1.5 px-3 text-xs font-semibold rounded-xl border transition ${
+                isMastered
+                  ? "bg-amber-100 border-amber-300 text-amber-900"
+                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100"
+              }"
+            >
+              ${isMastered ? "已掌握此卡 ✓" : "標記為已掌握"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMcqs() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      document.getElementById("mcqList").innerHTML = unit.mcqs.map((q, qIdx) => {
+        const selected = prog.mcqSelected[q.id];
+        const graded = Boolean(prog.mcqGraded[q.id]);
+        const isCorrect = graded && selected === q.answer;
+        return `
+          <article class="rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 bg-slate-50/40">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-bold text-slate-900 leading-relaxed">第 ${qIdx + 1} 題：${escapeHtml(q.stem)}</p>
+              ${graded ? `
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                }">${isCorrect ? "答對 ✓" : "答錯 ✕"}</span>
+              ` : ""}
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              ${q.options.map((opt, optIdx) => {
+                const isSelected = selected === optIdx;
+                let cls = "border-slate-200 bg-white hover:border-indigo-300 text-slate-700";
+                if (graded) {
+                  if (optIdx === q.answer) {
+                    cls = "border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold";
+                  } else if (isSelected && optIdx !== q.answer) {
+                    cls = "border-rose-400 bg-rose-50 text-rose-900";
+                  } else {
+                    cls = "border-slate-200 bg-white text-slate-500";
+                  }
+                } else if (isSelected) {
+                  cls = "border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold";
+                }
+                return `
+                  <button
+                    type="button"
+                    data-mcq-id="${escapeHtml(q.id)}"
+                    data-opt-idx="${optIdx}"
+                    class="w-full text-left flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}"
+                  >
+                    <span class="font-bold shrink-0">${OPTION_LETTERS[optIdx]}.</span>
+                    <span class="leading-snug">${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                data-grade-mcq="${escapeHtml(q.id)}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50 transition"
+              >
+                ${graded ? "已批改" : "批改此題"}
+              </button>
+            </div>
+
+            ${graded ? `
+              <div class="rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed border ${
+                isCorrect ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"
+              }">
+                <strong class="font-bold">正確答案：${OPTION_LETTERS[q.answer]}。</strong>
+                ${escapeHtml(q.explanation)}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderShortAndFramework() {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      const sqList = getShortQuestions(unit);
+      const sqDoneCount = sqList.filter(sq => Boolean(prog.shortQDoneMap[sq.id] || (sqList.length === 1 && prog.shortQDone))).length;
+      document.getElementById("shortProgress").textContent = `已完成 ${sqDoneCount} / ${sqList.length} 題`;
+
+      document.getElementById("shortQuestionsContainer").innerHTML = sqList.map(sq => {
+        const isDone = Boolean(prog.shortQDoneMap[sq.id] || (sqList.length === 1 && prog.shortQDone));
+        const isOpen = Boolean(prog.shortQOpenMap[sq.id] || (sqList.length === 1 && prog.markingOpen));
+        return `
+          <article class="rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3.5 bg-slate-50/40">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(sq.heading)}</h3>
+              <label class="inline-flex items-center gap-2 cursor-pointer bg-white border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">
+                <input type="checkbox" data-sq-done="${escapeHtml(sq.id)}" class="w-4 h-4 accent-emerald-600 rounded" ${isDone ? "checked" : ""} />
+                <span class="text-xs font-semibold text-slate-700">${isDone ? "已完成" : "標記完成"}</span>
+              </label>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-sm leading-relaxed">
+              <p class="text-slate-700">${escapeHtml(sq.scenario)}</p>
+              ${sq.tableHtml || ""}
+              <p class="font-bold text-slate-900">問題：${escapeHtml(sq.question)}</p>
+            </div>
+            <button
+              type="button"
+              data-sq-toggle="${escapeHtml(sq.id)}"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-100 transition"
+            >
+              <span>${isOpen ? "收起參考答案與評分重點" : "展開參考答案與評分重點"}</span>
+              <span>${isOpen ? "▲" : "▼"}</span>
+            </button>
+            <div class="${isOpen ? "" : "hidden"} space-y-3 pt-1">
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-emerald-900">參考答案與逐分關鍵點</h4>
+                <ol class="space-y-2 text-sm text-slate-800 list-decimal pl-5 leading-relaxed">
+                  ${sq.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+                </ol>
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-1.5">
+                <h4 class="text-sm font-bold text-amber-900">考官失分提示（四級升五級關鍵）</h4>
+                <ul class="space-y-1.5 text-sm text-amber-950/90 list-disc pl-5 leading-relaxed">
+                  ${sq.traps.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const frameAccent = (unit.theme && unit.theme.frameAccent) || "text-violet-900";
+      document.getElementById("frameworkTitle").textContent = unit.framework.title;
+      document.getElementById("frameworkDoneCheck").checked = Boolean(prog.frameworkDone);
+      document.getElementById("frameworkSteps").innerHTML = unit.framework.steps
+        .map(st => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold ${escapeHtml(frameAccent)}">${escapeHtml(st.step)}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(st.body)}</p>
+          </div>
+        `).join("");
+    }
+
+    function renderAll() {
+      const unit = getCurrentUnit();
+      document.getElementById("stageBadge").textContent = unit.stage;
+      document.getElementById("courseProgressBadge").textContent = `課程進度 ${unit.step}`;
+      document.getElementById("unitTitle").textContent = unit.title;
+      document.getElementById("encouragementText").textContent = unit.encouragement;
+      document.title = `每日溫習任務｜${unit.title}`;
+      applyTheme(unit);
+
+      renderUnitSwitcher();
+      renderDrawing();
+      renderFlashcards();
+      renderMcqs();
+      renderShortAndFramework();
+      updateProgressBar();
+    }
+
+    function buildStudentCopyText() {
+      const unit = getCurrentUnit();
+      const lines = [
+        `【DSE 經濟每日溫習任務｜進度 ${unit.step}】`,
+        `階段：${unit.stage}`,
+        unit.title,
+        "",
+        "給同學的一句話：",
+        unit.encouragement,
+        "",
+        "今日任務清單：",
+        "[ ] 完成 5 分鐘畫圖練習",
+        "[ ] 溫習 4 張高頻關鍵詞提示卡",
+        "[ ] 完成 5 題卷一程度選擇題",
+        "[ ] 完成 1 題卷二甲部短題",
+        "",
+        "━━━━━━━━━━━━━━",
+        "一、每日 5 分鐘畫圖練習",
+        "━━━━━━━━━━━━━━",
+        `題目：${unit.drawing.prompt}`,
+        "自檢 4 點：",
+        ...unit.drawing.checklist.map(c => `[ ] ${c}`),
+        "",
+        "━━━━━━━━━━━━━━",
+        "二、高頻關鍵詞提示卡",
+        "━━━━━━━━━━━━━━",
+        ...unit.flashcards.map((f, i) => `${i + 1}. ${f.front}：${f.keywords}`),
+        "",
+        "━━━━━━━━━━━━━━",
+        "三、卷一程度選擇題（5 題）",
+        "━━━━━━━━━━━━━━",
+        ...unit.mcqs.flatMap((q, i) => [
+          `${i + 1}. ${q.stem}`,
+          ...q.options.map((opt, oi) => `${OPTION_LETTERS[oi]}. ${opt}`),
+          ""
+        ]),
+        "━━━━━━━━━━━━━━",
+        "四、卷二甲部高頻短題",
+        "━━━━━━━━━━━━━━",
+        ...getShortQuestions(unit).flatMap((sq, i) => [
+          `【${sq.heading}】`,
+          sq.scenario,
+          `問題：${sq.question}`,
+          ""
+        ])
+      ];
+      return lines.join("\n");
+    }
+
+    // 事件綁定
+    document.getElementById("unitSwitcher").addEventListener("click", e => {
+      const btn = e.target.closest("[data-unit-id]");
+      if (!btn) return;
+      state.activeUnitId = btn.dataset.unitId;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("drawingChecklist").addEventListener("change", e => {
+      if (!e.target.matches("[data-drawing-idx]")) return;
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.drawingChecks[e.target.dataset.drawingIdx] = e.target.checked;
+      saveState();
+      renderDrawing();
+      updateProgressBar();
+    });
+
+    document.getElementById("flashcardsGrid").addEventListener("click", e => {
+      const masterBtn = e.target.closest("[data-master-card]");
+      if (masterBtn) {
+        const id = masterBtn.dataset.masterCard;
+        const prog = getUnitProgress(getCurrentUnit().id);
+        prog.cardsMastered[id] = !prog.cardsMastered[id];
+        saveState();
+        renderFlashcards();
+        updateProgressBar();
+        return;
+      }
+      const card = e.target.closest(".flip-card");
+      if (card) {
+        const id = card.dataset.cardId;
+        flippedMap[id] = !flippedMap[id];
+        card.classList.toggle("flipped", flippedMap[id]);
+      }
+    });
+
+    document.getElementById("mcqList").addEventListener("click", e => {
+      const optBtn = e.target.closest("[data-mcq-id]");
+      if (optBtn) {
+        const qId = optBtn.dataset.mcqId;
+        const optIdx = Number(optBtn.dataset.optIdx);
+        const prog = getUnitProgress(getCurrentUnit().id);
+        prog.mcqSelected[qId] = optIdx;
+        prog.mcqGraded[qId] = false;
+        saveState();
+        renderMcqs();
+        updateProgressBar();
+        return;
+      }
+      const gradeBtn = e.target.closest("[data-grade-mcq]");
+      if (gradeBtn) {
+        const qId = gradeBtn.dataset.gradeMcq;
+        const prog = getUnitProgress(getCurrentUnit().id);
+        if (typeof prog.mcqSelected[qId] !== "number") {
+          showToast("請先選擇一個答案（A–D）");
+          return;
+        }
+        prog.mcqGraded[qId] = true;
+        saveState();
+        renderMcqs();
+        updateProgressBar();
+      }
+    });
+
+    document.getElementById("gradeAllBtn").addEventListener("click", () => {
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      let gradedCount = 0;
+      unit.mcqs.forEach(q => {
+        if (typeof prog.mcqSelected[q.id] === "number") {
+          prog.mcqGraded[q.id] = true;
+          gradedCount += 1;
+        }
+      });
+      if (gradedCount === 0) {
+        showToast("請先作答最少一題選擇題");
+        return;
+      }
+      saveState();
+      renderMcqs();
+      updateProgressBar();
+      showToast(`已批改 ${gradedCount} 題選擇題`);
+    });
+
+    document.getElementById("shortQuestionsContainer").addEventListener("click", e => {
+      const toggleBtn = e.target.closest("[data-sq-toggle]");
+      if (!toggleBtn) return;
+      const sqId = toggleBtn.dataset.sqToggle;
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.shortQOpenMap[sqId] = !prog.shortQOpenMap[sqId];
+      if (getShortQuestions(getCurrentUnit()).length === 1) {
+        prog.markingOpen = prog.shortQOpenMap[sqId];
+      }
+      saveState();
+      renderShortAndFramework();
+    });
+
+    document.getElementById("shortQuestionsContainer").addEventListener("change", e => {
+      if (!e.target.matches("[data-sq-done]")) return;
+      const sqId = e.target.dataset.sqDone;
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.shortQDoneMap[sqId] = e.target.checked;
+      if (getShortQuestions(getCurrentUnit()).length === 1) {
+        prog.shortQDone = e.target.checked;
+      }
+      saveState();
+      renderShortAndFramework();
+      updateProgressBar();
+    });
+
+    document.getElementById("frameworkDoneCheck").addEventListener("change", e => {
+      const prog = getUnitProgress(getCurrentUnit().id);
+      prog.frameworkDone = e.target.checked;
+      saveState();
+      updateProgressBar();
+    });
+
+    document.getElementById("copyStudentBtn").addEventListener("click", async () => {
+      const text = buildStudentCopyText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製學生版純文字，可直接貼上發放");
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已複製學生版純文字，可直接貼上發放");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const unitId = getCurrentUnit().id;
+      delete state.units[unitId];
+      saveState();
+      renderAll();
+      showToast("已重設本單元進度");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
