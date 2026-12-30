@@ -38,6 +38,7 @@
     .theme-font-serif h1, .theme-font-serif h2 { letter-spacing: 0.01em; }
     .theme-card-sharp article, .theme-card-sharp section { border-radius: 1.25rem; }
   </style>
+  <script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body id="pageBody" class="bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300">
   <!-- 浮動提示訊息 -->
@@ -136,6 +137,13 @@
         <div class="flex items-center gap-2">
           <span id="mcqScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">得分：尚未批改</span>
           <button
+            id="retryWrongBtn"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition"
+          >
+            重做錯題
+          </button>
+          <button
             id="gradeAllBtn"
             type="button"
             class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition"
@@ -179,6 +187,29 @@
           </button>
         </div>
         <p id="submitFeedback" class="hidden text-xs font-medium"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-200/70">
+          <button
+            id="toggleDailyLbBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition"
+          >
+            睇今日匿名榜（前 10 名）
+          </button>
+          <button
+            id="copyDailyBackupBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-medium hover:bg-slate-50 transition"
+          >
+            複製紀錄（留底／備份）
+          </button>
+        </div>
+        <div id="dailyLbPanel" class="hidden rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">本單元即時匿名龍虎榜</span>
+            <button id="refreshDailyLbBtn" type="button" class="text-xs text-indigo-600 font-semibold hover:underline">重新整理</button>
+          </div>
+          <div id="dailyLbList" class="text-xs text-slate-600">載入中…</div>
+        </div>
       </div>
     </section>
 
@@ -719,6 +750,294 @@
             }
           ]
         }
+      },
+      {
+        id: "macro-u4",
+        step: "4 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元四：總需求與總供應",
+        theme: {
+          headerClass: "bg-gradient-to-br from-amber-950 via-orange-900 to-amber-700 text-white",
+          bodyClass: "bg-amber-50/40 text-slate-800 min-h-screen transition-colors duration-300",
+          barClass: "bg-amber-300",
+          cardBackClass: "bg-amber-950 text-white",
+          copyBtnClass: "bg-white text-amber-950 hover:bg-amber-50",
+          gradeBtnClass: "bg-amber-700 hover:bg-amber-800 text-white",
+          badgeBg: "bg-amber-100 text-amber-900",
+          frameAccent: "text-amber-900",
+          accentBorder: "border-amber-200",
+          styleTag: "琥珀暖陽配色"
+        },
+        encouragement: "去到第 4 站啦！總需求同總供應圖係宏觀經濟嘅萬能工具，只要分清「邊個因素郁邊條線」同埋長期自我調節方向，之後嘅政策題都會變得超順手。",
+        drawing: {
+          title: "短期均衡與市場自我調節（通脹差距）",
+          prompt: "假設某經濟起初處於長期均衡。突然出口需求大幅上升，導致短期內出現通貨膨脹差距。試繪畫總需求與總供應圖，標示短期均衡及政府不干預下長期自我調節至充分就業的過程。",
+          checklist: [
+            "座標軸標籤：縱軸標示「一般物價水平」，橫軸標示「實質產出」，原點標示 0。",
+            "初期與短期曲線：畫出長期總供應曲線（垂直）、短期總供應曲線（右上傾斜）及總需求曲線向右移至新線，標示原物價與新物價、充分就業產出與短期較高產出。",
+            "自我調節移動方向：於短期總供應曲線左方畫出向上／向左移的新短期總供應曲線並附箭咀，回到長期總供應垂直線上。",
+            "重點區域標示：清楚標示充分就業產出與短期較高產出之間的水平距離為「通貨膨脹差距」。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "u4-fc1",
+            front: "總需求的四大組成部分",
+            keywords: "私人消費開支（C）、投資開支（I）、政府開支（G）及淨出口（NX = 出口 − 進口）。",
+            trap: "誤將政府派發現金津貼直接計入政府開支 G；現金津貼屬轉移支付，會透過增加可支配收入刺激私人消費 C。"
+          },
+          {
+            id: "u4-fc2",
+            front: "短期總供應曲線移動因素",
+            keywords: "生產要素價格（工資、原料、能源價格）、間接稅與補貼變動、生產力及技術改變（短期內亦會令短期總供應與長期總供應同移）。",
+            trap: "看到「一般物價水平上升」就以為整條短期總供應曲線右移；物價自身改變只會引起沿線移動。"
+          },
+          {
+            id: "u4-fc3",
+            front: "長期總供應曲線移動因素",
+            keywords: "資源數量（勞動力、自然資源、資本累積）、資源質素（教育培訓）、生產技術突破及制度效率提升。",
+            trap: "以為短期內工資上升或原油加價會令長期總供應曲線左移；一般而言這些主要影響短期總供應。"
+          },
+          {
+            id: "u4-fc4",
+            front: "通貨膨脹差距與通縮（衰退）差距",
+            keywords: "短期均衡產出大於充分就業產出屬通脹差距（勞動市場過熱、工資上升）；短期均衡產出小於充分就業產出屬通縮差距（失業高企、工資下跌）。",
+            trap: "將「通脹差距」與「通脹率正在上升」混為一談，其實兩者是不同層次的概念。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "u4-q1",
+            stem: "第 1 題：在其他因素不變下，下列哪項會導致某經濟的總需求曲線向右移？",
+            options: [
+              "一般物價水平下跌",
+              "本地企業對未來經濟前景轉趨樂觀",
+              "進口原油價格急劇上升",
+              "政府減少基礎建設投資"
+            ],
+            answer: 1,
+            explanation: "企業預期樂觀會增加投資開支（I），令整條總需求曲線向右移。一般物價水平下跌只會引起沿線移動；原油加價影響短期總供應。"
+          },
+          {
+            id: "u4-q2",
+            stem: "第 2 題：某經濟的國際原材料價格突然急升。在其他因素不變下，短期內一般物價水平及實質產出會如何變動？",
+            options: [
+              "物價水平上升；實質產出上升",
+              "物價水平下跌；實質產出上升",
+              "物價水平上升；實質產出下跌",
+              "物價水平下跌；實質產出下跌"
+            ],
+            answer: 2,
+            explanation: "原材料價格急升推高生產成本，短期總供應向左移，導致滯脹：一般物價水平上升而實質產出下跌。"
+          },
+          {
+            id: "u4-q3",
+            stem: "第 3 題：假設某經濟原本處於通貨膨脹差距。若政府不作任何干預，市場長期自行調節回充分就業水平時，下列哪項正確？",
+            options: [
+              "工資上升，短期總供應向左移，一般物價水平進一步上升",
+              "工資下降，短期總供應向右移，一般物價水平下跌",
+              "總需求向左移，實質產出與物價水平同跌",
+              "長期總供應向右移，充分就業產出上升"
+            ],
+            answer: 1 - 1,
+            explanation: "通脹差距代表勞動市場過熱，工資及要素價格上升推高生產成本，令短期總供應向左移直至產出回到充分就業水平，一般物價水平進一步上升。"
+          },
+          {
+            id: "u4-q4",
+            stem: "第 4 題：某經濟的出口突然增加，同時政府宣布增加科技研發資助提升生產技術。在兩者發生後的長期內，若只考慮上述因素，充分就業產出水平會：",
+            options: [
+              "上升",
+              "下降",
+              "維持不變",
+              "未能確定"
+            ],
+            answer: 0,
+            explanation: "出口增加主要影響總需求，但生產技術提升會令長期總供應向右移，因此長期充分就業產出水平必然上升。"
+          },
+          {
+            id: "u4-q5",
+            stem: "第 5 題：在總需求與總供應圖中，若「一般物價水平上升」令家庭持有的貨幣實質購買力下降，因而減少消費開支。這項機制稱為：",
+            options: [
+              "利率效應",
+              "財富效應",
+              "匯率效應",
+              "乘數效應"
+            ],
+            answer: 1,
+            explanation: "物價上升削弱貨幣及固定面值資產的實質購買力，令消費者感覺較窮而減少消費（沿總需求曲線向左上方移動），這稱為財富效應。"
+          }
+        ],
+        shortQuestions: [
+          {
+            id: "u4-sq1",
+            heading: "短題｜不利供應衝擊後的短期影響與自我調節（4 分）",
+            scenario: "假設某經濟原本處於長期均衡。其後，主要能源供應中斷令生產成本大幅上升。",
+            question: "解釋上述事件在（一）短期內如何影響一般物價水平與實質產出，及（二）在政府不作干預下，長期市場如何自行調節回充分就業水平。（4 分）",
+            points: [
+              "短期內，能源成本上升令短期總供應曲線向左移。[1]",
+              "導致一般物價水平上升，實質產出下跌（出現通縮／衰退差距）。[1]",
+              "長期內，高失業壓力促使工資及其他要素價格下降，生產成本隨之降低。[1]",
+              "短期總供應曲線向右移回原來位置，產出恢復充分就業水平，一般物價水平回落至原水平。[1]"
+            ],
+            traps: [
+              "不要誤將能源價格上升畫成總需求左移，否則物價變化方向會完全錯掉。",
+              "自我調節機制必須交代「工資／要素價格變動 → 生產成本 → 短期總供應移動」這條完整因果鏈。"
+            ]
+          }
+        ],
+        framework: {
+          title: "「總需求與總供應圖」分析四步框架",
+          steps: [
+            { step: "步驟 1｜交代起始狀態", body: "先寫明經濟起初處於「長期均衡／通脹差距／通縮差距」，並加上「在其他因素不變下」。" },
+            { step: "步驟 2｜判斷衝擊影響邊條線", body: "消費、投資、政府開支、淨出口影響總需求；要素成本及間接稅影響短期總供應；技術及資源量影響長期總供應。" },
+            { step: "步驟 3｜寫明短期結果", body: "交代新短期均衡中一般物價水平及實質產出的升跌，以及是否出現通脹或通縮差距。" },
+            { step: "步驟 4｜補充長期自我調節（如題目要求）", body: "通脹差距 → 工資升 → 短期總供應左移（物價再升）；通縮差距 → 工資跌 → 短期總供應右移（物價下跌）。" }
+          ]
+        }
+      },
+      {
+        id: "macro-u5",
+        step: "5 / 13",
+        stage: "宏觀經濟階段",
+        title: "單元五：財政政策與貨幣政策",
+        theme: {
+          headerClass: "bg-gradient-to-br from-indigo-950 via-violet-900 to-purple-800 text-white",
+          bodyClass: "bg-indigo-50/40 text-slate-800 min-h-screen transition-colors duration-300",
+          barClass: "bg-violet-300",
+          cardBackClass: "bg-indigo-950 text-white",
+          copyBtnClass: "bg-white text-indigo-950 hover:bg-indigo-50",
+          gradeBtnClass: "bg-indigo-700 hover:bg-indigo-800 text-white",
+          badgeBg: "bg-indigo-100 text-indigo-900",
+          frameAccent: "text-indigo-900",
+          accentBorder: "border-indigo-200",
+          styleTag: "紫藍政策配色"
+        },
+        encouragement: "推進到第 5 站！財政政策與貨幣政策幾乎年年必考，分清「邊個工具郁邊條線」同「派錢唔等於政府直接消費」，呢一課絕對係穩袋分數嘅黃金位，加油！",
+        drawing: {
+          title: "擴張性財政與貨幣政策（縮窄通縮差距）",
+          prompt: "假設某經濟目前正處於通縮（衰退）差距。為刺激經濟，政府增加公共基建開支，同時中央銀行在公開市場買入政府債券。試繪畫總需求與總供應圖，說明上述兩項措施如何一同促使該經濟在短期內恢復至充分就業產出水平。",
+          checklist: [
+            "座標軸標籤：縱軸標示「一般物價水平」，橫軸標示「實質產出」，原點標示 0。",
+            "曲線與初期均衡：畫出初期總需求曲線、短期總供應曲線及垂直的長期總供應曲線，並標示短期均衡產出位於充分就業產出左方。",
+            "曲線移動方向與新均衡：畫出向右移的新總需求曲線並附上向右箭咀，清楚標示較高的新一般物價水平及恢復後的充分就業產出。",
+            "重點區域標示：清楚標示初期產出與充分就業產出之間的水平距離為「通縮（衰退）差距」。"
+          ]
+        },
+        flashcards: [
+          {
+            id: "u5-fc1",
+            front: "財政政策與轉移支付",
+            keywords: "政府開支（G）、稅收（T）、直接影響總需求、轉移支付（如現金津貼）、增加可支配收入、刺激私人消費開支（C）。",
+            trap: "誤將政府派發現金津貼直接寫成「政府開支 G 上升」；現金津貼不直接計入 G，須透過 C 刺激總需求。"
+          },
+          {
+            id: "u5-fc2",
+            front: "公開市場操作",
+            keywords: "中央銀行、買入／出售政府債券、銀行體系儲備、貨幣供應、市場利率、借貸及投資成本。",
+            trap: "混淆買賣債券方向：記住「買債放水（貨幣供應升）、賣債收水（貨幣供應跌）」。"
+          },
+          {
+            id: "u5-fc3",
+            front: "擴張性政策與市場自我調節",
+            keywords: "通縮差距、工資下跌、短期總供應右移、物價下跌（自我調節）對比總需求右移、物價上升（擴張性政策）。",
+            trap: "誤答「兩者均令產出回到充分就業水平，故最終一般物價水平相同」。"
+          },
+          {
+            id: "u5-fc4",
+            front: "法定儲備比率與銀行乘數",
+            keywords: "法定儲備比率（rr）、超額儲備（er）、銀行乘數 1 / (rr + er)、信貸創造、最高存款總額。",
+            trap: "誤以為下調法定儲備比率會令銀行「總儲備金額」立即增加；改變的是超額儲備比例與乘數。"
+          }
+        ],
+        mcqs: [
+          {
+            id: "u5-q1",
+            stem: "第 1 題：某經濟面臨放緩，政府向合資格市民發放一筆過現金津貼。在其他因素不變下，下列哪項最準確？",
+            options: [
+              "政府開支直接上升，總需求曲線向右移",
+              "市民可支配收入增加令私人消費上升，總需求曲線向右移",
+              "生產成本下降，短期總供應曲線向右移",
+              "銀行體系儲備增加，貨幣供應上升"
+            ],
+            answer: 1,
+            explanation: "現金津貼屬轉移支付，不直接計入政府開支 G，而是透過增加可支配收入刺激私人消費開支 C，令總需求向右移。"
+          },
+          {
+            id: "u5-q2",
+            stem: "第 2 題：某經濟正處於通貨膨脹差距。若中央銀行在公開市場出售政府債券，在其他因素不變下，下列哪項最可能發生？",
+            options: [
+              "銀行儲備上升，市場利率下跌，總需求向左移",
+              "銀行儲備下跌，市場利率上升，總需求向左移",
+              "銀行儲備下跌，市場利率上升，短期總供應向左移",
+              "銀行儲備上升，市場利率下跌，總需求向右移"
+            ],
+            answer: 1,
+            explanation: "賣出債券抽走市場資金，銀行儲備與貨幣供應減少、利率上升，抑制消費與投資，總需求向左移。"
+          },
+          {
+            id: "u5-q3",
+            stem: "第 3 題：某經濟原本處於長期均衡。若政府同時增加公共基建開支並下調利得稅稅率，短期內會出現：",
+            options: [
+              "一般物價水平上升，實質產出下降",
+              "一般物價水平下跌，實質產出上升",
+              "一般物價水平上升，實質產出上升，並出現通貨膨脹差距",
+              "長期總供應曲線向左移，充分就業產出水平下降"
+            ],
+            answer: 2,
+            explanation: "增加基建開支推高 G，下調利得稅鼓勵投資 I，兩者均推動總需求右移，短期物價與實質產出同升並出現通脹差距。"
+          },
+          {
+            id: "u5-q4",
+            stem: "第 4 題：某經濟處於通縮差距。比較「擴張性財政政策」與「市場自我調節」，在兩者均令產出回到充分就業水平後，下列哪項正確？",
+            options: [
+              "擴張性財政政策下的一般物價水平較高",
+              "市場自我調節下的一般物價水平較高",
+              "兩種方法最終導致的充分就業產出水平不同",
+              "兩種方法最終導致的一般物價水平相同"
+            ],
+            answer: 0,
+            explanation: "擴張性財政政策推高總需求令物價上升；自我調節則因工資下跌令短期總供應右移、物價下跌。故前者最終物價較高。"
+          },
+          {
+            id: "u5-q5",
+            stem: "第 5 題：銀行體系並無超額儲備，公眾不持有現金。若法定儲備比率由 20% 調低至 10%，完成信貸創造後：",
+            options: [
+              "銀行體系原本持有的總儲備立即增加一倍",
+              "銀行乘數上升，但最高貨幣供應增幅保持不變",
+              "銀行初期出現超額儲備，存款總額上限增加一倍",
+              "銀行立即收緊貸款，令市場利率上升"
+            ],
+            answer: 2,
+            explanation: "總儲備金額維持不變，但一半法定儲備轉為超額儲備；乘數由 5 升至 10，存款總額上限最多增加一倍。"
+          }
+        ],
+        shortQuestions: [
+          {
+            id: "u5-sq1",
+            heading: "短題｜貨幣政策工具與自我調節物價比較（5 分）",
+            scenario: "假設某小型開放經濟的貨幣當局並非實施聯繫匯率制度，且該經濟目前正處於通縮（衰退）差距。",
+            question: "（一）除下調法定儲備比率外，列舉兩項擴張性貨幣政策工具。（2 分）　（二）「改由市場自我調節至充分就業，最終物價必定低於推行擴張性財政政策。」你是否同意？試解釋。（3 分）",
+            points: [
+              "在公開市場買入政府債券。[1]",
+              "下調貼現率。[1]",
+              "同意。自我調節下，高失業令工資及要素價格下跌，生產成本下降促使短期總供應右移，一般物價水平下跌。[1]",
+              "擴張性財政政策刺激總需求右移，恢復充分就業期間一般物價水平上升，故自我調節的最終物價必定較低。[1]"
+            ],
+            traps: [
+              "若在（一）列舉「下調法定儲備比率」則該項不給分。",
+              "必須寫出「工資下跌 → 生產成本下降 → 短期總供應右移」的完整因果鏈，不能只說「郁唔同線」。"
+            ]
+          }
+        ],
+        framework: {
+          title: "「擴張性／緊縮性政策」分析四步框架",
+          steps: [
+            { step: "步驟 1｜點出政策工具", body: "列明財政工具（政府開支／稅率／轉移支付）或貨幣工具（買賣債券／貼現率／法定儲備比率）。" },
+            { step: "步驟 2｜寫出傳導機制", body: "貨幣政策須寫「銀行儲備 → 貨幣供應 → 利率 → 消費與投資」；財政政策須區分直接 G 與透過收入影響的 C。" },
+            { step: "步驟 3｜標示曲線移動", body: "擴張性政策令總需求右移；緊縮性政策令總需求左移。" },
+            { step: "步驟 4｜交代最終均衡與差距", body: "說明實質產出與一般物價水平的變化方向，以及對通脹或通縮差距的影響。" }
+          ]
+        }
       }
     ];
 
@@ -850,6 +1169,7 @@
     }
 
     function updateProgressBar() {
+      if (typeof updateRetryWrongBtn === "function") updateRetryWrongBtn();
       const unit = getCurrentUnit();
       const prog = getUnitProgress(unit.id);
 
@@ -1169,7 +1489,118 @@
       if (!btn) return;
       state.activeUnitId = btn.dataset.unitId;
       saveState();
-      renderAll();
+  
+    // --- 輕量版互動升級：重做錯題、備份複製、可收合即時匿名榜 ---
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const copyDailyBackupBtn = document.getElementById("copyDailyBackupBtn");
+    const toggleDailyLbBtn = document.getElementById("toggleDailyLbBtn");
+    const refreshDailyLbBtn = document.getElementById("refreshDailyLbBtn");
+    const dailyLbPanel = document.getElementById("dailyLbPanel");
+    const dailyLbList = document.getElementById("dailyLbList");
+
+    function updateRetryWrongBtn() {
+      if (!retryWrongBtn) return;
+      const unit = getCurrentUnit();
+      const prog = getUnitProgress(unit.id);
+      const wrongCount = unit.mcqs.filter(q => prog.mcqGraded[q.id] && prog.mcqSelected[q.id] !== undefined && prog.mcqSelected[q.id] !== q.answer).length;
+      if (wrongCount > 0) {
+        retryWrongBtn.textContent = `重做錯題（${wrongCount}）`;
+        retryWrongBtn.classList.remove("hidden");
+      } else {
+        retryWrongBtn.classList.add("hidden");
+      }
+    }
+
+    if (retryWrongBtn) {
+      retryWrongBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        const prog = getUnitProgress(unit.id);
+        unit.mcqs.forEach(q => {
+          if (prog.mcqGraded[q.id] && prog.mcqSelected[q.id] !== q.answer) {
+            delete prog.mcqSelected[q.id];
+            delete prog.mcqGraded[q.id];
+          }
+        });
+        saveState();
+        renderMcqs();
+        updateProgressBar();
+        updateRetryWrongBtn();
+        showToast("已解鎖錯題，即刻再戰一次！");
+      });
+    }
+
+    if (copyDailyBackupBtn) {
+      copyDailyBackupBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        const prog = getUnitProgress(unit.id);
+        const cls = studentClassEl.value.trim() || "未填班別";
+        const no = studentNoEl.value.trim() || "未填學號";
+        let score = 0;
+        let answered = 0;
+        const lines = unit.mcqs.map((q, idx) => {
+          const sel = prog.mcqSelected[q.id];
+          if (sel !== undefined) {
+            answered++;
+            const ok = sel === q.answer;
+            if (ok) score++;
+            return `Q${idx + 1}:${OPTION_LETTERS[sel]}(${ok ? "對" : "錯"})`;
+          }
+          return `Q${idx + 1}:未答`;
+        });
+        const dTotal = unit.drawing.checklist.length;
+        const dDone = unit.drawing.checklist.filter((_, idx) => Boolean(prog.drawingChecks[idx])).length;
+        const text = `【DSE 每日任務｜${unit.step} ${unit.title}】\n${cls} ${no}｜得分 ${score}/${unit.mcqs.length}（已答 ${answered} 題）｜畫圖檢核 ${dDone}/${dTotal}\n${lines.join(" ")}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("已複製今日紀錄（留底備份）")).catch(() => showToast("未能存取剪貼簿"));
+        } else {
+          showToast("未能存取剪貼簿");
+        }
+      });
+    }
+
+    async function loadDailyLeaderboard() {
+      if (!dailyLbList) return;
+      const unit = getCurrentUnit();
+      dailyLbList.textContent = "正在讀取即時匿名榜…";
+      try {
+        const url = `${SCORE_SHEET_URL}?action=leaderboard&unit=${encodeURIComponent(`${unit.step} ${unit.title}`)}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          if (data.items.length === 0) {
+            dailyLbList.textContent = "目前本單元暫未有同學提交紀錄，快啲成為第一位！";
+            return;
+          }
+          dailyLbList.innerHTML = data.items.slice(0, 10).map((item, idx) =>
+            `<div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
+              <span><strong>#${idx + 1}</strong> ${item.alias || `匿名同學 #${idx + 1}`}</span>
+              <span class="font-bold text-indigo-700">${item.score}/${item.total || unit.mcqs.length}</span>
+            </div>`
+          ).join("");
+          return;
+        }
+        throw new Error("Invalid");
+      } catch (e) {
+        dailyLbList.textContent = "暫未能讀取後台榜單，確認試算表指令碼已加入讀取功能並更新部署。";
+      }
+    }
+
+    if (toggleDailyLbBtn && dailyLbPanel) {
+      toggleDailyLbBtn.addEventListener("click", () => {
+        const isHidden = dailyLbPanel.classList.contains("hidden");
+        dailyLbPanel.classList.toggle("hidden");
+        toggleDailyLbBtn.textContent = isHidden ? "收起匿名榜" : "睇今日匿名榜（前 10 名）";
+        if (isHidden) loadDailyLeaderboard();
+      });
+    }
+
+    if (refreshDailyLbBtn) {
+      refreshDailyLbBtn.addEventListener("click", loadDailyLeaderboard);
+    }
+
+    renderAll();
+    updateRetryWrongBtn();
     });
 
     document.getElementById("drawingChecklist").addEventListener("change", e => {
@@ -1377,7 +1808,7 @@
         unitTitle: `${unit.step} ${unit.title}`,
         score,
         total: unit.mcqs.length,
-        answers: answerSummary,
+        answers: `${answerSummary} | 評級=${score}/${unit.mcqs.length}`,
         drawingDone: `${dDone}/${dTotal}`
       };
 
