@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="briefing">
+<title>HKDSE 經濟科 Day 1 特訓：CH1–CH2 基礎經濟概念</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Semantic & UI Harmony Tokens */
+  --positive: #1d6b4b;
+  --positive-bg: #e7f4ee;
+  --positive-border: #8ec9ae;
+  --error-bg: #fdeceb;
+  --error-border: #f3b5b0;
+  --warning: #8f5400;
+  --warning-bg: #fdf3dc;
+  --gold-soft: #f5e6c4;
+  --secondary-soft: #e6eff2;
+  --border-input: #c8c4b8;
+  --focus: #1f4e5f;
+  --shadow-elev: 0 2px 8px rgba(23, 24, 26, 0.05);
+
+  /* 3. Type Scale (Focused Tool) */
+  --display-size:  clamp(1.65rem, 1.3rem + 1.4vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size:  clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size:    0.75rem;
+
+  /* 4. Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* 5. Motion */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Celebration Fireworks Canvas */
+#celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Briefing Dossier Header & Section Bar */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+
+.hero-header {
+  display: grid;
+  gap: var(--space-md);
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Prominent Top Student Entry + HUD Card */
+.command-deck {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-elev);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.65fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.name-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.input-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.label-tag {
+  background: var(--gold-soft);
+  color: var(--tertiary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--badge-radius);
+}
+.name-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+.text-input {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  background: var(--background);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--rounded);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.text-input:hover {
+  border-color: var(--on-surface);
+}
+.text-input:focus {
+  border-color: var(--secondary);
+  background: var(--surface-container-low);
+}
+.name-feedback {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  min-height: 1.25rem;
+}
+.name-feedback.active {
+  color: var(--positive);
+  font-weight: 600;
+}
+
+/* HUD Metrics Strip */
+.hud-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.hud-tile {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hud-tile-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.hud-tile-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin-top: var(--space-xs);
+}
+.hud-tile-val.accent {
+  color: var(--secondary);
+}
+.hud-tile-val.streak-hot {
+  color: var(--tertiary);
+}
+
+/* Section Headers */
+.section-block {
+  display: grid;
+  gap: var(--space-md);
+}
+.section-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-sub {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  text-decoration: none;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--border-input);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--on-surface);
+}
+.btn-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1.5px solid var(--outline);
+  font-weight: 700;
+}
+.btn-gold:hover:not(:disabled) {
+  background: var(--on-surface);
+  color: var(--primary-container);
+}
+.btn-danger-outline {
+  background: var(--surface-container-low);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+
+/* Figure Cards */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-elev);
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.study-card-full {
+  grid-column: 1 / -1;
+}
+.study-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--secondary-soft);
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--badge-radius);
+}
+.card-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.callout-rule {
+  background: var(--surface-container);
+  border-left: 4px solid var(--primary-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  margin-block: var(--space-sm);
+}
+.callout-rule strong {
+  color: var(--on-surface);
+}
+.callout-teal {
+  background: var(--secondary-soft);
+  border-left: 4px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  margin-block: var(--space-sm);
+}
+
+/* Chain Diagram SVG wrapper */
+.chain-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  margin-bottom: var(--space-md);
+  overflow-x: auto;
+}
+
+/* Interactive Opportunity Cost Simulator */
+.sim-panel {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.sim-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.sim-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-input);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.sim-btn:hover {
+  border-color: var(--on-surface);
+}
+.sim-btn.active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.sim-option-card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.sim-option-card.is-chosen {
+  border-color: var(--secondary);
+  background: var(--secondary-soft);
+}
+.sim-option-card.is-opp-cost {
+  border-color: var(--tertiary);
+  background: var(--gold-soft);
+}
+.sim-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-xs);
+}
+.sim-tag-chosen { background: var(--secondary); color: var(--on-primary); }
+.sim-tag-cost { background: var(--primary-container); color: var(--on-primary-container); }
+.sim-tag-other { background: var(--surface-container-high); color: var(--on-surface-variant); }
+
+.sim-verdict {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+}
+
+/* Comparison Tables */
+.briefing-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-sm);
+}
+.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  font-size: 0.9375rem;
+}
+.briefing-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1.5px solid var(--outline);
+  background: var(--surface-container);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--on-surface);
+}
+.briefing-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+
+/* Goods Quick Classifier Widget */
+.classifier-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.classifier-item {
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--border-input);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.classifier-item:hover {
+  border-color: var(--secondary);
+  background: var(--surface-container-low);
+}
+.classifier-item.revealed {
+  background: var(--surface-container-low);
+  border-color: var(--secondary);
+}
+.classifier-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.classifier-hint {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  font-weight: 600;
+}
+.classifier-ans {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  border-top: 1px dashed var(--outline-variant);
+  padding-top: var(--space-xs);
+}
+
+/* Three Basic Economic Problems Strip */
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.problem-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-top: 3px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.problem-box.highlight-whom {
+  border-top-color: var(--primary-container);
+  background: var(--surface-container-low);
+}
+.problem-box h4 {
+  margin: 0 0 var(--space-xs) 0;
+  font-family: var(--font-headline);
+  font-size: 1.0625rem;
+  color: var(--on-surface);
+}
+.problem-box p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Quiz Section */
+.quiz-shell {
+  display: grid;
+  gap: var(--space-md);
+}
+.quiz-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  background: var(--surface-container);
+  padding: var(--space-sm);
+  border-radius: var(--rounded-lg);
+  border: var(--card-border);
+}
+.q-pill {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-input);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.q-pill:hover {
+  border-color: var(--on-surface);
+}
+.q-pill.is-current {
+  box-shadow: 0 0 0 2px var(--outline);
+  font-weight: 700;
+}
+.q-pill.is-correct {
+  background: var(--positive-bg);
+  color: var(--positive);
+  border-color: var(--positive-border);
+}
+.q-pill.is-wrong {
+  background: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.quiz-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-elev);
+  display: grid;
+  gap: var(--space-md);
+}
+.quiz-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.quiz-topic-badge {
+  background: var(--gold-soft);
+  color: var(--tertiary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--badge-radius);
+}
+.quiz-q-stem {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--on-surface);
+  margin: 0;
+  white-space: pre-line;
+}
+
+.options-stack {
+  display: grid;
+  gap: var(--space-sm);
+}
+.option-btn {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  border-color: var(--secondary);
+}
+.option-btn:disabled {
+  cursor: default;
+}
+.option-letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.option-btn.opt-correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+}
+.option-btn.opt-correct .option-letter {
+  background: var(--positive);
+  color: var(--on-primary);
+}
+.option-btn.opt-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+.option-btn.opt-wrong .option-letter {
+  background: var(--error);
+  color: var(--on-error);
+}
+.option-btn.opt-dim {
+  opacity: 0.72;
+}
+
+/* Emotional Burst Banner & Explanation Drawer */
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  animation: popIn var(--dur-short) var(--ease-out);
+}
+.feedback-banner.is-correct {
+  background: var(--positive-bg);
+  border: 1.5px solid var(--positive-border);
+  color: var(--on-surface);
+}
+.feedback-banner.is-wrong {
+  background: var(--warning-bg);
+  border: 1.5px solid var(--primary-container);
+  color: var(--on-surface);
+}
+.feedback-headline {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.feedback-banner.is-correct .feedback-headline { color: var(--positive); }
+.feedback-banner.is-wrong .feedback-headline { color: var(--tertiary); }
+
+.explanation-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.trap-box {
+  background: var(--surface-container-low);
+  border-left: 4px solid var(--error);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+}
+.option-breakdown-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 0.9375rem;
+}
+
+.quiz-footer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--outline-variant);
+}
+
+/* All-15 Review Drawer */
+.review-all-panel {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.review-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Paper 2 Accordion */
+.accordion-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+.accordion-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elev);
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 56px;
+  background: var(--surface-container-low);
+  border: 0;
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.accordion-trigger:hover {
+  background: var(--surface-container);
+}
+.accordion-trigger-main {
+  display: grid;
+  gap: var(--space-xs);
+}
+.accordion-q-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.accordion-q-prompt {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+.accordion-chevron {
+  flex: 0 0 auto;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--secondary);
+  background: var(--secondary-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--rounded);
+}
+.accordion-body {
+  border-top: 1px solid var(--outline-variant);
+  padding: var(--space-lg);
+  background: var(--background);
+}
+.dual-track-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-md);
+}
+.track-box {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.track-box.lv2 {
+  border-top: 3px solid var(--secondary);
+}
+.track-box.lv4 {
+  border-top: 3px solid var(--primary-container);
+}
+.track-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-sm);
+}
+.track-badge.lv2 { background: var(--secondary-soft); color: var(--secondary); }
+.track-badge.lv4 { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* Settlement & Achievement Certificate */
+.settlement-card {
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-elev);
+  display: grid;
+  gap: var(--space-lg);
+}
+.settlement-locked {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.badge-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-left: 6px solid var(--primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.badge-emblem {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--rounded-lg);
+}
+.badge-info {
+  flex: 1 1 260px;
+  display: grid;
+  gap: var(--space-xs);
+}
+.badge-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.stats-4col {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.stat-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.stat-box-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--secondary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.weakness-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Giant Copy Button */
+.btn-copy-giant {
+  width: 100%;
+  min-height: 64px;
+  padding: 1rem 1.5rem;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-copy-giant:hover {
+  background: var(--on-surface);
+  color: var(--primary-container);
+}
+.btn-copy-giant:active {
+  transform: translateY(1px);
+}
+.copy-status-msg {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--positive);
+  min-height: 1.4rem;
+}
+.settlement-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Leaderboard */
+.leaderboard-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-elev);
+  display: grid;
+  gap: var(--space-md);
+}
+.lb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--secondary);
+}
+.lb-row-me {
+  background: var(--gold-soft);
+  font-weight: 700;
+}
+.lb-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--badge-radius);
+}
+.lb-tag-me { background: var(--primary-container); color: var(--on-primary-container); }
+.lb-tag-bench { background: var(--surface-container-high); color: var(--on-surface-variant); }
+
+.tabular-num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.footer-note {
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-xl);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 820px) {
+  .command-deck { grid-template-columns: 1fr; }
+  .hud-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-grid { grid-template-columns: 1fr; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .dual-track-grid { grid-template-columns: 1fr; }
+  .stats-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .name-input-row {
+    flex-direction: column;
+  }
+  .settlement-card {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:  0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior:     auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+<div class="page-grid">
+
+  <!-- HEADER & PROMINENT STUDENT NAME INPUT -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">HKDSE 經濟科 · DAY 1 特訓</span>
+        <span class="dossier-meta">CH1–CH2 基礎經濟概念 · 免登入互動測驗與學習卡</span>
+      </div>
+      <span class="dossier-meta" id="header-save-status">狀態：就緒</span>
+    </div>
+
+    <div>
+      <h1 class="title">基礎經濟概念實戰檔案：稀少性、機會成本與物品分類</h1>
+      <p class="standfirst">從核心定義到考評局誘答陷阱——互動精讀學習卡、15 題卷一 MC 即時爆擊測驗、卷二 LV2/LV4+ 雙軌框架與全班匿名龍虎榜</p>
+    </div>
+
+    <div class="command-deck">
+      <div class="name-form-group">
+        <label class="input-label" for="student-name-input">
+          考生姓名 / 暱稱
+          <span class="label-tag">免登入即時記分</span>
+        </label>
+        <div class="name-input-row">
+          <input
+            type="text"
+            id="student-name-input"
+            class="text-input"
+            maxlength="24"
+            placeholder="例如：陳大文 / 經濟戰神"
+            oninput="handleNameInput(this.value)"
+          >
+          <button type="button" class="btn btn-primary" onclick="confirmStudentName()">登錄名字</button>
+        </div>
+        <div id="name-feedback" class="name-feedback">輸入名字後將自動顯示於成就徽章、成績卡及龍虎榜</div>
+      </div>
+
+      <div class="hud-strip" aria-label="測驗即時儀表板">
+        <div class="hud-tile">
+          <span class="hud-tile-label">答題進度</span>
+          <span class="hud-tile-val" id="hud-progress">0 / 15</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-tile-label">目前得分</span>
+          <span class="hud-tile-val accent" id="hud-score">0 / 15</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-tile-label">特訓用時</span>
+          <span class="hud-tile-val" id="hud-timer">00:00</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-tile-label">連勝爆擊</span>
+          <span class="hud-tile-val streak-hot" id="hud-streak">0 🔥</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 01: INTERACTIVE STUDY CARDS (CH1-CH2) -->
+  <section class="section-block" aria-labelledby="sec1-heading">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">01 · 核心學習卡</span>
+        <span class="dossier-meta">CH1 稀少性與機會成本 · CH2 物品分類與三大基本經濟問題</span>
+      </div>
+    </div>
+    <div class="section-title-row">
+      <h2 class="section-heading" id="sec1-heading">考前必讀：CH1–CH2 核心概念與互動模擬</h2>
+      <p class="section-sub">先點擊下方模擬器與分類器鎖定考點，再挑戰 15 題實戰 MC</p>
+    </div>
+
+    <div class="study-grid">
+      <!-- Study Card 1: CH1 -->
+      <article class="figure-card study-card-full">
+        <div class="study-card-header">
+          <span class="index-num">CH1</span>
+          <h3 class="card-title">稀少性、選擇與機會成本（含選項價值變動模擬器）</h3>
+        </div>
+
+        <div class="chain-box">
+          <svg viewBox="0 0 880 92" width="100%" height="92" aria-hidden="true" style="min-width: 600px; display: block;">
+            <rect x="8" y="14" width="165" height="64" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="90" y="39" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">慾望無窮 + 資源有限</text>
+            <text x="90" y="61" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">經濟問題的根源</text>
+
+            <line x1="173" y1="46" x2="215" y2="46" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="215,41 225,46 215,51" fill="var(--outline)"/>
+
+            <rect x="227" y="14" width="165" height="64" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="309" y="39" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--secondary)">稀少性 Scarcity</text>
+            <text x="309" y="61" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">人人皆面對（包括富豪）</text>
+
+            <line x1="392" y1="46" x2="434" y2="46" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="434,41 444,46 434,51" fill="var(--outline)"/>
+
+            <rect x="446" y="14" width="165" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="528" y="39" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">選擇 Choice</text>
+            <text x="528" y="61" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">無法同時滿足所有慾望</text>
+
+            <line x1="611" y1="46" x2="653" y2="46" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="653,41 663,46 653,51" fill="var(--outline)"/>
+
+            <rect x="665" y="14" width="205" height="64" rx="4" fill="var(--gold-soft)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="767" y="39" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">機會成本 Opportunity Cost</text>
+            <text x="767" y="61" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--tertiary)">被放棄選項中價值最高者</text>
+          </svg>
+        </div>
+
+        <div class="callout-rule">
+          <strong>DSE 官方核心定義：</strong>機會成本（或簡稱成本）是指我們作出選擇時，<strong>在被放棄的選擇中，價值最高的一個</strong>（即所放棄的最佳選項）。切記：並非所有被放棄選項的總和！且必須計入貨幣成本（如門票費）及非貨幣成本（如時間成本／放棄的工資）。
+        </div>
+
+        <div class="sim-panel">
+          <div>
+            <strong>互動情境實驗室：選項價值變動或選擇改變，如何影響機會成本？</strong>
+            <div class="section-sub">假設思朗原初的優先排序為：1. 去日本旅行（$8,000） ＞ 2. 買新平板電腦（$5,000） ＞ 3. 報讀攝影課程（$3,500）。點擊不同考題情境即時驗證：</div>
+          </div>
+
+          <div class="sim-btn-group" role="group" aria-label="機會成本變動情境">
+            <button type="button" class="sim-btn active" id="sim-btn-base" onclick="setOppScenario('base')">原初選擇（選首選）</button>
+            <button type="button" class="sim-btn" id="sim-btn-chosenUp" onclick="setOppScenario('chosenUp')">情境 A：首選價值上升</button>
+            <button type="button" class="sim-btn" id="sim-btn-secondUp" onclick="setOppScenario('secondUp')">情境 B：次選價值上升</button>
+            <button type="button" class="sim-btn" id="sim-btn-thirdSmall" onclick="setOppScenario('thirdSmall')">情境 C：第三選擇微升</button>
+            <button type="button" class="sim-btn" id="sim-btn-thirdPass" onclick="setOppScenario('thirdPass')">情境 D：第三選擇反超次選</button>
+            <button type="button" class="sim-btn" id="sim-btn-switch" onclick="setOppScenario('switch')">情境 E：改選次選</button>
+          </div>
+
+          <div class="sim-grid" id="sim-cards-grid"></div>
+          <div class="sim-verdict" id="sim-verdict-box"></div>
+        </div>
+      </article>
+
+      <!-- Study Card 2: CH2 Free vs Economic Goods -->
+      <article class="figure-card">
+        <div class="study-card-header">
+          <span class="index-num">CH2-A</span>
+          <h3 class="card-title">物品分類（一）：免費物品 vs 經濟物品</h3>
+        </div>
+        <div class="briefing-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>免費物品 (Free Goods)</th>
+                <th>經濟物品 (Economic Goods)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>數量與慾望</strong></td>
+                <td>數量<strong>足以</strong>滿足所有人慾望；人們不希望得到更多</td>
+                <td>數量<strong>不足以</strong>滿足所有人慾望；人們希望得到更多</td>
+              </tr>
+              <tr>
+                <td><strong>稀少性與成本</strong></td>
+                <td>無稀少性；生產與獲取的<strong>機會成本為零</strong></td>
+                <td>具稀少性；生產須分配稀少資源，<strong>機會成本大於零</strong></td>
+              </tr>
+              <tr>
+                <td><strong>典型例子</strong></td>
+                <td>平地的大氣空氣、海洋中的天然海水、天然沙灘的沙</td>
+                <td>食物、房屋、額菲爾士峰的氧氣筒、酒家魚缸內的海水</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-rule">
+          <strong>必考陷阱：「免費（不收費）」≠「免費物品」！</strong><br>
+          免費派發的報紙、政府免費疫苗、商場免費膠袋雖然對用家收費 $0，但生產過程消耗了稀少資源（紙張、醫護、原料），數量不足以滿足所有人，故全屬<strong>經濟物品</strong>！
+        </div>
+      </article>
+
+      <!-- Study Card 3: CH2 Private vs Public Goods -->
+      <article class="figure-card">
+        <div class="study-card-header">
+          <span class="index-num">CH2-B</span>
+          <h3 class="card-title">物品分類（二）：私用品 vs 共用品</h3>
+        </div>
+        <div class="callout-teal">
+          <strong>兩大關鍵特徵精準分工：</strong>
+          <ul style="margin: 0.35rem 0 0 1.15rem; padding: 0;">
+            <li><strong>「消費上的競爭性」</strong>：區分私用品與共用品的<strong>最重要劃分特徵</strong>。指某人享用某物品時，會否減少其他人可享用該物品的數量。</li>
+            <li><strong>「排他性」</strong>：用於分辨市場上<strong>能否向用家收費</strong>。指能否以可負擔成本排除非付費者享用。</li>
+          </ul>
+        </div>
+        <div class="briefing-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>特徵</th>
+                <th>私用品 (Private Goods)</th>
+                <th>共用品 (Public Goods)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>消費競爭性</strong></td>
+                <td><strong>具競爭性</strong>（一人享用會減少他人可用量）</td>
+                <td><strong>具非競爭性</strong>（一人享用不減少他人可用量）</td>
+              </tr>
+              <tr>
+                <td><strong>排他性</strong></td>
+                <td><strong>具可排他性</strong>（可阻止非付費者使用並收費）</td>
+                <td><strong>具不可排他性</strong>（難以收費，易出現免費乘車者）</td>
+              </tr>
+              <tr>
+                <td><strong>常見例子</strong></td>
+                <td>數碼光碟、藥物、公營醫院病床、公立學校學位</td>
+                <td>英語知識、免費軟件、燈塔信號、國防、未加密電視廣播</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Study Card 4: Interactive Classifier + Three Basic Problems -->
+      <article class="figure-card study-card-full">
+        <div class="study-card-header">
+          <span class="index-num">CH2-C</span>
+          <h3 class="card-title">DSE 物品屬性 6 連擊快測 ＋ 三大基本經濟問題</h3>
+        </div>
+
+        <div>
+          <strong>點擊以下 6 個經典 DSE 物品例子，立即顯示分類答案與考評理據：</strong>
+          <div class="classifier-list" id="classifier-grid"></div>
+        </div>
+
+        <div style="margin-top: var(--space-lg);">
+          <strong style="display: block; margin-bottom: var(--space-sm);">三大基本經濟問題 (Three Basic Economic Problems)：</strong>
+          <div class="problems-grid">
+            <div class="problem-box">
+              <h4>01 生產甚麼 (What to produce)</h4>
+              <p>決定生產<strong>哪些物品和服務</strong>，以及每種物品的<strong>產量</strong>（例：將地皮用來興建公屋還是私人寫字樓）。</p>
+            </div>
+            <div class="problem-box">
+              <h4>02 怎樣生產 (How to produce)</h4>
+              <p>決定採用<strong>哪種生產方法</strong>及生產要素組合（例：茶餐廳引入自動炒菜機，以資本取代部分人手）。</p>
+            </div>
+            <div class="problem-box highlight-whom">
+              <h4>03 為誰生產 (For whom to produce)</h4>
+              <p>決定社會的產出<strong>如何分配給不同人士</strong>。關鍵考點為分配機制：<strong>價格機制</strong>（價高者得，按購買力分配）vs <strong>非價格競爭</strong>（先到先得按時間成本、抽籤、政府配給）。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 02: 15-QUESTION DSE PAPER 1 MC QUIZ -->
+  <section class="section-block" id="quiz-section" aria-labelledby="sec2-heading">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">02 · 卷一 MC 實戰</span>
+        <span class="dossier-meta">15 題高鑑別度 DSE 題庫 · 即時批改、爆擊回饋與誘答陷阱剖析</span>
+      </div>
+      <span class="dossier-meta" id="quiz-completion-label">尚未完成全部 15 題</span>
+    </div>
+    <div class="section-title-row">
+      <h2 class="section-heading" id="sec2-heading">15 題 DSE 卷一 MC 互動小測</h2>
+      <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary" onclick="toggleReviewAll()">檢視全部 15 題總覽</button>
+      </div>
+    </div>
+
+    <div class="quiz-shell">
+      <div class="quiz-nav-grid" id="quiz-nav-pills" role="navigation" aria-label="題目快速導航"></div>
+
+      <div class="quiz-card" id="active-quiz-card">
+        <div class="quiz-meta-row">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="index-num" id="q-number-badge">Q01 / 15</span>
+            <span class="quiz-topic-badge" id="q-topic-badge">CH1 · 稀少性本質</span>
+          </div>
+          <span class="dossier-meta" id="q-status-badge">請選擇最佳答案</span>
+        </div>
+
+        <p class="quiz-q-stem" id="q-stem-text"></p>
+
+        <div class="options-stack" id="q-options-stack"></div>
+
+        <div id="q-feedback-area" hidden></div>
+
+        <div class="quiz-footer-controls">
+          <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="goToQuestion(currentQIndex - 1)">← 上一題</button>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" id="btn-jump-unanswered" onclick="jumpToNextUnanswered()">跳至未答題目</button>
+            <button type="button" class="btn btn-primary" id="btn-next-q" onclick="goToQuestion(currentQIndex + 1)">下一題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="review-all-container" class="review-all-panel" hidden></div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: PAPER 2 SHORT QUESTIONS ACCORDION -->
+  <section class="section-block" aria-labelledby="sec3-heading">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">03 · 卷二短問答</span>
+        <span class="dossier-meta">折疊式雙軌作答框架 · LV2 保底關鍵字 vs LV4+ 摘星得分結構</span>
+      </div>
+    </div>
+    <div class="section-title-row">
+      <h2 class="section-heading" id="sec3-heading">卷二短問答：LV2 保底 vs LV4+ 摘星雙軌對照</h2>
+      <p class="section-sub">點擊展開考題，對照考評局得分點（含機會成本計算及「為誰生產」分配機制）</p>
+    </div>
+
+    <div class="accordion-stack" id="paper2-accordion"></div>
+  </section>
+
+  <!-- SECTION 04: SETTLEMENT, ACHIEVEMENT BADGE & COPY SCORE CARD -->
+  <section class="section-block" id="settlement-section" aria-labelledby="sec4-heading">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">04 · 特訓結算</span>
+        <span class="dossier-meta">成就徽章頒發 · 弱題剖析 · 一鍵複製成績卡</span>
+      </div>
+    </div>
+    <div class="section-title-row">
+      <h2 class="section-heading" id="sec4-heading">成績結算與「經濟學基礎解碼大師」認證</h2>
+    </div>
+
+    <div id="settlement-locked-view" class="settlement-locked">
+      <div>
+        <strong style="font-size: 1.0625rem; display: block;">尚有題目未完成，完成全部 15 題 MC 即刻解鎖滿屏煙花慶祝與成績卡！</strong>
+        <span class="section-sub" id="settlement-remaining-text">目前進度：0 / 15 題。</span>
+      </div>
+      <button type="button" class="btn btn-gold" onclick="jumpToNextUnansweredAndScroll()">繼續完成餘下題目 →</button>
+    </div>
+
+    <div id="settlement-unlocked-view" class="settlement-card" hidden>
+      <div class="badge-hero">
+        <div class="badge-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="28" r="20" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <circle cx="32" cy="28" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M23 44 L19 59 L27 54 L32 60 L37 54 L45 59 L41 44" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="32,18 35,24 42,25 37,30 38,37 32,33 26,37 27,30 22,25 29,24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <span class="dossier-pill" style="width: fit-content;">ACHIEVEMENT UNLOCKED · DAY 1 通關認證</span>
+          <h3 class="badge-title" id="cert-badge-title">🏅 經濟學基礎解碼大師 — 考生：匿名考生</h3>
+          <p class="section-sub" id="cert-level-desc">評級：計算中…</p>
+        </div>
+      </div>
+
+      <div class="stats-4col">
+        <div class="stat-box">
+          <span class="hud-tile-label">總得分 (滿分 15)</span>
+          <div class="stat-box-val" id="res-score">0 / 15</div>
+        </div>
+        <div class="stat-box">
+          <span class="hud-tile-label">準確率</span>
+          <div class="stat-box-val" id="res-accuracy">0%</div>
+        </div>
+        <div class="stat-box">
+          <span class="hud-tile-label">完成用時</span>
+          <div class="stat-box-val" id="res-time">00:00</div>
+        </div>
+        <div class="stat-box">
+          <span class="hud-tile-label">預測表現評級</span>
+          <div class="stat-box-val" id="res-grade">LV2</div>
+        </div>
+      </div>
+
+      <div class="weakness-panel" id="res-weakness-box"></div>
+
+      <div>
+        <button type="button" class="btn-copy-giant" onclick="copyScoreCard()">
+          📋 一鍵複製成績卡（含姓名、得分、用時、評級與弱題剖析）
+        </button>
+        <div id="copy-status-msg" class="copy-status-msg" role="status"></div>
+      </div>
+
+      <div class="settlement-actions-row">
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" onclick="triggerFireworksCelebration()">🎆 重放炫彩煙花動畫</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadScoreCardTxt()">⬇ 下載文字成績單 (.txt)</button>
+        </div>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-quiz" onclick="handleResetQuiz(this)">重新挑戰 15 題</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: ANONYMOUS CLASS LEADERBOARD -->
+  <section class="section-block" aria-labelledby="sec5-heading">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">05 · 全班匿名龍虎榜</span>
+        <span class="dossier-meta">按最高分數及最短用時即時排名 · 支援匿名代號顯示</span>
+      </div>
+    </div>
+    <div class="section-title-row">
+      <h2 class="section-heading" id="sec5-heading">全班匿名龍虎榜 (Leaderboard)</h2>
+      <p class="section-sub">完成全部 15 題後系統會自動登錄成績，與全班基準表現比較速度與準確率</p>
+    </div>
+
+    <div class="leaderboard-card">
+      <div class="lb-controls">
+        <label class="checkbox-label">
+          <input type="checkbox" id="lb-anon-toggle" onchange="toggleLeaderboardAnon(this.checked)">
+          以匿名代號上榜（隱藏真實姓名，顯示為「匿名考生 #XXXX」）
+        </label>
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="btn-post-lb" onclick="submitToLeaderboardManually()">立即更新龍虎榜紀錄</button>
+        </div>
+      </div>
+
+      <div class="briefing-table-wrap">
+        <table class="briefing-table" aria-label="全班匿名龍虎榜排名">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>考生顯示名稱</th>
+              <th>身份 / 來源</th>
+              <th>得分</th>
+              <th>完成用時</th>
+              <th>評級</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
+      <div id="lb-status-msg" class="section-sub"></div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <span>內容依據：香港中學文憑考試（HKDSE）經濟科課程及評估指引、基礎經濟概念核心課程要點編製。</span>
+    <span>免登入本地及沙盒狀態自動儲存 · Day 1 CH1–CH2</span>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// 1. DATA: CH1 Simulator, CH2 Classifier, 15 DSE MCQs, Paper 2 Accordions
+// =========================================================================
+
+const OPP_SCENARIOS = {
+  base: {
+    chosenIdx: 0,
+    options: [
+      { title: `去日本旅行`, value: 8000, status: `首選（已選擇）` },
+      { title: `買新平板電腦`, value: 5000, status: `次選（被放棄最高價值）` },
+      { title: `報讀攝影課程`, value: 3500, status: `第三選擇（被放棄）` }
+    ],
+    verdict: `<strong>機會成本 ＝「買新平板電腦」（價值 $5,000）</strong>。思朗選擇去日本旅行時，雖然同時放棄了平板電腦和攝影課程，但機會成本只計算「被放棄選項中價值最高的一個」，並非兩者相加（$8,500）。`
+  },
+  chosenUp: {
+    chosenIdx: 0,
+    options: [
+      { title: `去日本旅行（酒店免費升級！）`, value: 9500, status: `首選（已選擇）` },
+      { title: `買新平板電腦`, value: 5000, status: `次選（被放棄最高價值）` },
+      { title: `報讀攝影課程`, value: 3500, status: `第三選擇（被放棄）` }
+    ],
+    verdict: `<strong>結論：機會成本「維持不變」（仍是 $5,000 的平板電腦）！</strong><br>考評局高頻陷阱：已選項目（去日本旅行）自身質素或價值上升，只會增加選擇它的收益／滿足感，並<strong>不會改變</strong>被放棄的最佳選項價值，因此機會成本不變！`
+  },
+  secondUp: {
+    chosenIdx: 0,
+    options: [
+      { title: `去日本旅行`, value: 8000, status: `首選（已選擇）` },
+      { title: `買新平板電腦（功能大升級！）`, value: 6800, status: `次選（價值上升）` },
+      { title: `報讀攝影課程`, value: 3500, status: `第三選擇（被放棄）` }
+    ],
+    verdict: `<strong>結論：機會成本「上升」（由 $5,000 升至 $6,800）！</strong><br>只要思朗依然維持原選擇（去日本旅行），他所放棄的最高價值選項仍然是買新平板電腦；由於該被放棄選項的價值上升，選擇去日本旅行的機會成本隨之上升。`
+  },
+  thirdSmall: {
+    chosenIdx: 0,
+    options: [
+      { title: `去日本旅行`, value: 8000, status: `首選（已選擇）` },
+      { title: `買新平板電腦`, value: 5000, status: `次選（被放棄最高價值）` },
+      { title: `報讀攝影課程（贈送菲林）`, value: 4200, status: `第三選擇（仍低於次選）` }
+    ],
+    verdict: `<strong>結論：機會成本「維持不變」（仍是 $5,000 的平板電腦）！</strong><br>雖然第三選擇（攝影課程）的價值升至 $4,200，但依然低於次選（$5,000），所以「被放棄選項中價值最高的一個」沒有改變，機會成本保持不變！`
+  },
+  thirdPass: {
+    chosenIdx: 0,
+    options: [
+      { title: `去日本旅行`, value: 8000, status: `首選（已選擇）` },
+      { title: `買新平板電腦`, value: 5000, status: `原次選` },
+      { title: `報讀攝影課程（名師加碼指導！）`, value: 6200, status: `躍升為被放棄最高價值` }
+    ],
+    verdict: `<strong>結論：機會成本「上升」（由 $5,000 升至 $6,200）！</strong><br>第三選擇（攝影課程）升值至 $6,200，超越了原本的次選（平板電腦 $5,000），成為新的「被放棄選項中價值最高者」，因此機會成本上升！`
+  },
+  switch: {
+    chosenIdx: 1,
+    options: [
+      { title: `去日本旅行`, value: 8000, status: `已放棄（變成最高價值）` },
+      { title: `買新平板電腦`, value: 5000, status: `改選此項` },
+      { title: `報讀攝影課程`, value: 3500, status: `已放棄` }
+    ],
+    verdict: `<strong>結論：機會成本「改變」（變成放棄「去日本旅行」，價值 $8,000）！</strong><br>一旦選擇改變（改選平板電腦），原先的首選「去日本旅行」便成為被放棄的選項，而且其價值（$8,000）高於攝影課程（$3,500），故機會成本變成去日本旅行。`
+  }
+};
+
+const CLASSIFIER_EXAMPLES = [
+  {
+    title: `額菲爾士峰上的氧氣筒空氣`,
+    badge: `經濟物品 ＋ 私用品`,
+    reason: `高山空氣稀薄，氧氣筒數量不足以滿足所有人慾望，製造及運送涉及稀少資源（經濟物品）；且一人吸用會減少他人可用氧氣（具消費競爭性＋可排他）。`
+  },
+  {
+    title: `海鮮酒家魚缸內的海水`,
+    badge: `經濟物品 ＋ 私用品`,
+    reason: `海洋中的海水是免費物品，但抽運並過濾到酒家魚缸的海水消耗了資源，數量有限（經濟物品）；酒家魚缸水量有限且可阻止他人取用（私用品）。`
+  },
+  {
+    title: `政府派發的免費口罩`,
+    badge: `經濟物品 ＋ 私用品`,
+    reason: `「不收費 ≠ 免費物品」！生產口罩消耗布料與機器，數量不足以滿足所有人（經濟物品）；戴上一個口罩便減少他人可用的數量（具消費競爭性）。`
+  },
+  {
+    title: `免費無加密大氣電波電視廣播`,
+    badge: `經濟物品 ＋ 共用品`,
+    reason: `製作節目與發射訊號消耗稀少資源（經濟物品）；但多一個人收看不會減少其他人可接收的訊號（非競爭性），且無法低成本阻止觀眾接收（不可排他）。`
+  },
+  {
+    title: `英語知識 / 免費開源軟件`,
+    badge: `經濟物品 ＋ 共用品`,
+    reason: `編寫及整理知識耗費人類時間與資源（經濟物品）；多人同時學習英語或使用軟件不會減少別人可用份量（非競爭性），難以完全排除他人使用（不可排他）。`
+  },
+  {
+    title: `海洋中的天然海水`,
+    badge: `免費物品`,
+    reason: `大自然存在且數量極龐大，足以滿足所有人對它的慾望，沒有人願意付出任何代價獲取更多，生產與獲取的機會成本為零。`
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    id: 1,
+    topic: `CH1 · 稀少性本質`,
+    stem: `下列哪項關於「稀少性」(Scarcity) 的陳述是正確的？`,
+    options: [
+      `富豪擁有龐大財富，因此他們無須面對稀少性問題。`,
+      `只有發展中國家才受稀少性困擾，發達國家已解決稀少性。`,
+      `只要社會上存在稀少性，人們便必須作出選擇。`,
+      `凡是不需要付費購買的物品，皆沒有稀少性。`
+    ],
+    correct: 2,
+    trap: `考生常誤以為「有錢就沒有稀少性」或「免費等於沒有稀少性」。事實上，人的慾望無窮，即使是世界首富，每天也只有 24 小時和有限資源，同樣要面對稀少性。`,
+    breakdown: [
+      `A 錯誤：富豪的時間與資源相對於無窮慾望仍然有限，仍須面對稀少性。`,
+      `B 錯誤：稀少性是全人類及所有經濟體共同面對的永恆問題，與富裕程度無關。`,
+      `C 正確：因為資源有限而慾望無窮（稀少性），人們無法滿足所有慾望，必須作出選擇。`,
+      `D 錯誤：免費派發的經濟物品（如免費報紙）仍消耗稀少資源，同樣具有稀少性。`
+    ]
+  },
+  {
+    id: 2,
+    topic: `CH1 · 機會成本定義`,
+    stem: `志軒只可從以下三項禮物中選擇一項作為生日禮物，其優先次序如下：\n首選：智能電話（價值 $6,000）\n次選：藍牙耳機（價值 $1,500）\n第三選擇：手錶（價值 $1,000）\n\n若志軒最終選擇了智能電話，他的機會成本是：`,
+    options: [
+      `藍牙耳機和手錶兩者的總和（$2,500）。`,
+      `藍牙耳機（$1,500）。`,
+      `手錶（$1,000）。`,
+      `智能電話（$6,000）。`
+    ],
+    correct: 1,
+    trap: `最經典的「將所有被放棄選項加總」陷阱！因為選擇智能電話時，在單選限制下你本來也只能二選一（耳機或手錶），不能同時擁有兩者，故放棄的只是價值最高的那一個。`,
+    breakdown: [
+      `A 錯誤：機會成本只計算被放棄選項中價值最高的一個，不可把所有放棄選項相加。`,
+      `B 正確：被放棄的選項有「藍牙耳機」和「手錶」，其中價值較高者為藍牙耳機（$1,500）。`,
+      `C 錯誤：手錶不是被放棄選項中價值最高的一個。`,
+      `D 錯誤：智能電話是已選項目帶來的收益，不是被放棄的成本。`
+    ]
+  },
+  {
+    id: 3,
+    topic: `CH1 · 被放棄選項價值變動`,
+    stem: `家欣決定在星期六兼職賺取工資，她其次的選擇是留在家中溫習經濟科，第三選擇是與朋友看電影。後來經濟科老師突然宣布下星期一舉行重要測驗，令溫習的價值大幅上升（但家欣依然決定去兼職）。\n\n上述事件會如何影響家欣星期六做兼職的機會成本？`,
+    options: [
+      `機會成本會上升。`,
+      `機會成本會下降。`,
+      `機會成本會維持不變。`,
+      `無法確定，視乎看電影的票價而定。`
+    ],
+    correct: 0,
+    trap: `部分同學看到「家欣依然決定去兼職」便誤以為機會成本沒有變。記住：選擇沒變，但「被放棄的最佳選項（溫習）」本身變得更值錢，因此放棄它的代價（機會成本）上升了！`,
+    breakdown: [
+      `A 正確：家欣選擇做兼職，所放棄的最高價值選項是「溫習經濟科」。測驗提前令溫習的價值上升，因此她做兼職的機會成本上升。`,
+      `B 錯誤：被放棄最佳選項的價值上升，成本只會上升不會下降。`,
+      `C 錯誤：只有當「已選項目」自身價值變動，或「低於次選的其他選項」微升時，機會成本才維持不變。`,
+      `D 錯誤：看電影是第三選擇，其票價並未改變溫習作為最高價值被放棄選項的地位。`
+    ]
+  },
+  {
+    id: 4,
+    topic: `CH1 · 已選項目質素變動陷阱`,
+    stem: `陳先生每日上班可選擇乘搭港鐵（首選）或駕私家車（次選）。某天早上他決定乘搭港鐵，但入閘後才發現車廂冷氣故障，令他感到非常悶熱不適（假設行車時間及車費完全沒有改變）。\n\n這宗冷氣故障事件對陳先生該次乘搭港鐵的機會成本有何影響？`,
+    options: [
+      `上升，因為乘車體驗變差帶來額外痛苦。`,
+      `下降，因為港鐵的服務質素降低。`,
+      `維持不變，因為被放棄的最佳選項（駕車）價值沒有改變。`,
+      `變成零，因為他會後悔沒有駕車。`
+    ],
+    correct: 2,
+    trap: `80% 考生極易把「收益減少（體驗變差）」與「機會成本上升」混淆！請分清兩者：冷氣壞了減少了搭港鐵的滿足感（收益下降），但並沒有改變「駕車」的價值，故機會成本不變！（註：若是行車時間延長，因佔用額外時間，機會成本才會上升。）`,
+    breakdown: [
+      `A 錯誤：悶熱不適是已選項目（搭港鐵）的收益下降，並非被放棄選項（駕車）的價值上升。`,
+      `B 錯誤：已選項目質素降低不會減低被放棄選項的價值。`,
+      `C 正確：機會成本是在被放棄的選擇中價值最高的一個（即駕私家車）。由於駕車的價值及乘車所需時間均沒有改變，機會成本維持不變。`,
+      `D 錯誤：機會成本依然存在（放棄了駕車）。`
+    ]
+  },
+  {
+    id: 5,
+    topic: `CH1 · 選擇改變與選項重排`,
+    stem: `某人週末活動的喜好排序原為：(1) 郊外露營 ＞ (2) 逛大型商場 ＞ (3) 在家看劇。適逢大型商場舉行年度大減價，令他改變主意，決定去「逛大型商場」。\n\n他現時去逛大型商場的機會成本是甚麼？`,
+    options: [
+      `在家看劇。`,
+      `郊外露營。`,
+      `郊外露營和在家看劇的總和。`,
+      `年度大減價節省的金額。`
+    ],
+    correct: 1,
+    trap: `題目看似問「次選」，但要看清主角「實際選了哪一項」！當他改選了原本排第 2 的「逛大型商場」，原本排第 1 的「郊外露營」就變成了被放棄的最高價值選項！`,
+    breakdown: [
+      `A 錯誤：在家看劇原本排第 3，價值低於郊外露營。`,
+      `B 正確：他實際選擇了「逛大型商場」，在被放棄的兩個選項（郊外露營與在家看劇）中，價值最高的是「郊外露營」。`,
+      `C 錯誤：機會成本不可把所有被放棄選項加起來。`,
+      `D 錯誤：減價優惠是逛商場的吸引力（收益），不是成本。`
+    ]
+  },
+  {
+    id: 6,
+    topic: `CH1 · 免費贈品與總機會成本計算`,
+    stem: `小美排隊 2 小時換領一張「免費」主題樂園門票，排隊期間放棄了本來可賺取 $180 的補習工作。入場前她已獲悉該門票印有個人資料而不能轉售或轉讓。入場後她花了 $120 購買園區紀念品。小美前往主題樂園遊玩的總機會成本包括：\n(1) 放棄了的 $180 補習收入\n(2) 購買紀念品的 $120 支出\n(3) 該張免費門票原價 $450`,
+    options: [
+      `只有 (1)`,
+      `只有 (1)、(2)`,
+      `只有 (2)、(3)`,
+      `(1)、(2) 及 (3)`
+    ],
+    correct: 1,
+    trap: `門票不可轉售且免費換領，小美並無為門票放棄任何金錢或轉售價值，故原價 $450 不計入成本！但排隊放棄的時間收入 ($180) 及園內額外消費 ($120) 均屬實際放棄的價值，兩者都必須計算！`,
+    breakdown: [
+      `A 錯誤：忽略了入場後額外購買紀念品的 $120 貨幣成本（若不去樂園便無須花這 $120）。`,
+      `B 正確：前往樂園的機會成本包括非貨幣時間成本（$180 補習收入）及貨幣成本（$120 紀念品支出）。門票本身免費且不能轉售，不涉及放棄其他選項的價值。`,
+      `C 錯誤：遺漏了時間成本，且錯誤計入門票原價。`,
+      `D 錯誤：不可轉售的免費門票原價並非機會成本。`
+    ]
+  },
+  {
+    id: 7,
+    topic: `CH2 · 免費物品 vs 經濟物品`,
+    stem: `在經濟學上，下列哪項屬於「免費物品」(Free good)？`,
+    options: [
+      `超級市場在收銀處免費派發給顧客的環保袋。`,
+      `政府為合資格長者免費接種的季節性流感疫苗。`,
+      `太平洋深海中的天然海水。`,
+      `連鎖咖啡店在開幕日於街頭免費派發的試飲咖啡。`
+    ],
+    correct: 2,
+    trap: `看到「免費」兩個字就選 A、B 或 D 是 CH2 最大死穴！「免費派發」只代表消費者不用付錢（貨幣價格為零），但生產這些物品都需要消耗稀少資源，全部都是經濟物品！`,
+    breakdown: [
+      `A 錯誤：環保袋需用布料與人工生產，數量不足以滿足所有人慾望，是經濟物品。`,
+      `B 錯誤：疫苗研發、製造及醫護接種均涉及極大稀少資源，屬經濟物品。`,
+      `C 正確：海洋中的天然海水數量足以滿足所有人對它的慾望，無須分配稀少資源生產，獲取的機會成本為零，屬於免費物品。`,
+      `D 錯誤：試飲咖啡消耗咖啡豆、紙杯與店員時間，屬於經濟物品。`
+    ]
+  },
+  {
+    id: 8,
+    topic: `CH2 · 免費與經濟物品之轉化`,
+    stem: `同一種物質在不同情況下，可以由「免費物品」轉變為「經濟物品」。下列哪項情境最能說明這種轉變？`,
+    options: [
+      `建築公司從天然海灘挖掘海沙，並運往地盤用作填海及製造混凝土。`,
+      `書局在季末清貨時，將原價 $100 的參考書以半價出售。`,
+      `康文署宣布轄下所有收費公眾泳池在全民運動日免費開放。`,
+      `一場大雨過後，香港市區的空氣污染指數顯著下降。`
+    ],
+    correct: 0,
+    trap: `選項 C 具極強干擾性：公眾泳池本來已是經濟物品（興建及維護需用資源），免費開放只改變了收費方式，並沒有令它由免費物品變成經濟物品。`,
+    breakdown: [
+      `A 正確：在天然沙灘上的沙是免費物品；但當海沙被挖掘、運輸並用於填海或建築時，獲取它涉及稀少資源及機會成本，數量亦不足以滿足工程慾望，便轉變為經濟物品（對應教材圖 1.7）。`,
+      `B 錯誤：參考書從頭到尾都是經濟物品，減價不改變其物品類別。`,
+      `C 錯誤：泳池本身由稀少資源建成，即使免費入場仍是經濟物品。`,
+      `D 錯誤：平地的大氣空氣在雨前雨後都足以滿足人類呼吸慾望，仍屬免費物品。`
+    ]
+  },
+  {
+    id: 9,
+    topic: `CH2 · 經濟物品的核心準則`,
+    stem: `為甚麼在海鮮酒家魚缸內使用的海水屬於「經濟物品」，而非「免費物品」？`,
+    options: [
+      `因為該批海水的數量不足以滿足所有人對它的慾望，且獲取過程須分配稀少資源。`,
+      `因為酒家需要向供應商支付金錢購買該批海水。`,
+      `因為經過過濾的海水對海鮮有害，人們不想得到更多。`,
+      `因為魚缸內的海水在消費上具競爭性。`
+    ],
+    correct: 0,
+    trap: `注意選項 B 是「結果」而不是經濟學定義的「原因」！一種物品是經濟物品，根本原因在於「數量不足以滿足所有人慾望」及「生產／獲取須付出機會成本」，而非單純「有標價」。`,
+    breakdown: [
+      `A 正確：完全符合經濟物品的定義——數量不足以滿足所有人慾望（人們希望得到更多），且抽運、過濾及儲存涉及稀少資源與機會成本。`,
+      `B 錯誤：需要付錢是經濟物品常見的市場現象，但不是判定經濟物品的根本定義（不收費也可以是經濟物品）。`,
+      `C 錯誤：若人們完全不想得到它，就根本不是「物品」(good)。`,
+      `D 錯誤：消費競爭性是用來區分「私用品」與「共用品」的特徵，不是區分「經濟物品」與「免費物品」的特徵。`
+    ]
+  },
+  {
+    id: 10,
+    topic: `CH2 · 私用品 vs 共用品（最重要特徵）`,
+    stem: `在經濟學上，區分「私用品」(Private good) 與「共用品」(Public good) 的最重要劃分特徵是甚麼？`,
+    options: [
+      `該物品是由私人企業還是政府部門生產。`,
+      `消費者享用該物品時是否需要支付貨幣價格。`,
+      `該物品在消費上是否具競爭性。`,
+      `該物品是否具備實體形態。`
+    ],
+    correct: 2,
+    trap: `許多同學誤以為「政府提供的＝共用品，私人公司賣的＝私用品」或「付費＝私用品」。其實公營學校學位由政府免費提供，卻依然是私用品！劃分核心永遠看「消費競爭性」！`,
+    breakdown: [
+      `A 錯誤：政府也可提供私用品（如公屋、公營病床），私人也可提供具非競爭性的服務。`,
+      `B 錯誤：是否收費與排他性及行政決定有關，並非劃分私用品與共用品的首要準則。`,
+      `C 正確：「消費上的競爭性」（某人享用時會否減少其他人可享用的數量）是區分私用品與共用品的最重要特徵。`,
+      `D 錯誤：免費軟件、英語知識沒有實體形態，屬共用品；但電影院戲票或私人音樂會門票亦非實物物品，卻具消費競爭性，屬私用品。`
+    ]
+  },
+  {
+    id: 11,
+    topic: `CH2 · 共用品性質辨析`,
+    stem: `某電視台透過免費、無加密的大氣電波向全港播放新聞節目。下列哪些關於該大氣電波電視廣播訊號的陳述是正確的？\n(1) 它在消費上具非競爭性\n(2) 它在消費上具不可排他性\n(3) 它是一種免費物品`,
+    options: [
+      `只有 (1)`,
+      `只有 (1)、(2)`,
+      `只有 (2)、(3)`,
+      `(1)、(2) 及 (3)`
+    ],
+    correct: 1,
+    trap: `切勿把「共用品 (Public good)」與「免費物品 (Free good)」混為一談！共用品雖然可以讓多人同時免費收看，但製作節目和廣播耗用了大量稀少資源，故它依然是「經濟物品」！`,
+    breakdown: [
+      `A 錯誤：漏了 (2)，大氣電波無加密廣播無法以低成本阻止任何人接收，具不可排他性。`,
+      `B 正確：多一戶收看不會減少其他家庭可接收的訊號（非競爭性），且無法阻止未付費者接收（不可排他性），屬共用品；但製作及播放耗用稀少資源，故不是免費物品。`,
+      `C 錯誤：電視廣播不是免費物品，(3) 不正確。`,
+      `D 錯誤：(3) 混淆了共用品與免費物品的概念。`
+    ]
+  },
+  {
+    id: 12,
+    topic: `CH2 · 公營物品 ≠ 共用品陷阱`,
+    stem: `某社區圖書館由政府全資興建及營運，免費開放予市民借閱館內實體圖書，每位讀者每次最多可借閱 5 本。該圖書館內的實體圖書屬於：`,
+    options: [
+      `免費物品及共用品`,
+      `經濟物品及共用品`,
+      `經濟物品及私用品`,
+      `免費物品及私用品`
+    ],
+    correct: 2,
+    trap: `「政府免費提供」令大量考生錯選 B！請拆解實體圖書的本質：這本小說被你借回家後，其他市民在同一時間就不能借走同一本書（具消費競爭性），且圖書館可要求拍卡核實（具可排他性），因此是私用品！`,
+    breakdown: [
+      `A 錯誤：買書與建館耗用稀少資源，不是免費物品；圖書亦具競爭性，不是共用品。`,
+      `B 錯誤：政府營運且免費不代表它是共用品，實體圖書在消費上具競爭性及可排他性。`,
+      `C 正確：圖書數量有限且生產成本大於零（經濟物品）；一名讀者借走某本書便會減少其他人可即時借閱該書的數量（具消費競爭性），且可排除未持證者借書（可排他性），故屬私用品。`,
+      `D 錯誤：圖書並非免費物品。`
+    ]
+  },
+  {
+    id: 13,
+    topic: `CH2 · 排他性與市場收費`,
+    stem: `街道上的路燈照明服務通常由政府透過稅收撥款提供，而極少由私人廠商逐次向行人收費提供，最主要的原因是該照明服務：`,
+    options: [
+      `在消費上具不可排他性，私人廠商難以低成本阻止非付費者享用。`,
+      `屬於免費物品，因此私人廠商無法定價。`,
+      `生產成本過於低廉，私人廠商不屑經營。`,
+      `只惠及低收入人士，沒有商業價值。`
+    ],
+    correct: 0,
+    trap: `緊扣「排他性」與「收費能力」的因果關係！「消費非競爭性」代表多一個人享用無額外邊際成本，而「不可排他性」才是導致私人市場無法有效收費（出現免費乘車者 Free-rider）的最直接障礙！`,
+    breakdown: [
+      `A 正確：排他性是用來分辨物品能否在市場上收費的關鍵。路燈一旦亮起，廠商難以用可負擔的成本排除不付錢的路人使用光線（不可排他性），導致難以收費。`,
+      `B 錯誤：路燈消耗電力與燈柱設備，屬經濟物品。`,
+      `C 錯誤：路燈電費與維修並不低廉，主因是無法向受益者逐一收費。`,
+      `D 錯誤：所有夜間使用道路的行人及駕駛者均受惠。`
+    ]
+  },
+  {
+    id: 14,
+    topic: `CH2 · 三大基本經濟問題（怎樣生產）`,
+    stem: `為應對人手短缺及提升營運效率，某大型連鎖製衣廠決定減少一半車衣工人，並添置多部全自動縫紉機械進行生產。這項決定主要處理了哪個基本經濟問題？`,
+    options: [
+      `生產甚麼 (What to produce)`,
+      `怎樣生產 (How to produce)`,
+      `為誰生產 (For whom to produce)`,
+      `何時生產 (When to produce)`
+    ],
+    correct: 1,
+    trap: `只要題目提及「以機械／資本代替人手／勞工」、「轉用更環保原料」、「外判工序」，全都是改變生產要素組合或生產方法，屬於「怎樣生產」！`,
+    breakdown: [
+      `A 錯誤：題目並無提及轉產其他款式或改變服裝產量，故不屬「生產甚麼」。`,
+      `B 正確：由較多勞工轉為使用較多自動機械（由勞工密集轉為資本密集），正正涉及選擇哪種生產方法及生產要素組合，即「怎樣生產」。`,
+      `C 錯誤：題目沒有提及成衣如何分配給不同消費者。`,
+      `D 錯誤：「何時生產」並非三大基本經濟問題之一。`
+    ]
+  },
+  {
+    id: 15,
+    topic: `CH2 · 三大基本經濟問題（為誰生產）`,
+    stem: `某人氣歌手的演唱會門票嚴重供不應求。主辦機構決定取消過往的「公開抽籤」售票方式，改為將門票以「價高者得」的公開拍賣方式出售。\n\n上述售票制度的改變，直接處理了哪個基本經濟問題？`,
+    options: [
+      `生產甚麼`,
+      `怎樣生產`,
+      `為誰生產`,
+      `應否生產`
+    ],
+    correct: 2,
+    trap: `凡是改變「誰可以買到／獲得物品」的機制——例如由排隊先到先得、抽籤、計分制，改為價格機制（價高者得）——全數處理「為誰生產」這個分配問題！`,
+    breakdown: [
+      `A 錯誤：演唱會場次及門票總數並無改變，故不是「生產甚麼」。`,
+      `B 錯誤：售票分配方式的改變並不涉及表演製作的要素組合，不是「怎樣生產」。`,
+      `C 正確：「為誰生產」是指決定產品如何分配給社會上不同人士。由「抽籤」改為「價高者得」，改變了分配準則，令願意且有能力支付最高價格的人獲得門票。`,
+      `D 錯誤：「應否生產」並非三大基本經濟問題之一。`
+    ]
+  }
+];
+
+const PAPER2_QUESTIONS = [
+  {
+    id: `p2-q1`,
+    tag: `題型 01 · CH1 機會成本`,
+    title: `機會成本定義與選項價值變動分析（4 分）`,
+    prompt: `俊傑計劃星期日做補習（可賺取 $400），其次選是留在家中打機，第三選擇是到公園跑步。後來天氣突然轉差，公園停止開放。解釋這會否影響俊傑做補習的機會成本。（4 分）`,
+    lv2Points: [
+      `結論：不會影響 / 維持不變（1 分）`,
+      `定義關鍵字：「機會成本是在被放棄的選擇中，價值最高的一個」（1 分）`,
+      `指出次選：做補習放棄的最佳選項仍是「留在家中打機」`
+    ],
+    lv4Framework: [
+      `<strong>步驟 1（準確定義扣題）</strong>：機會成本是指我們作出選擇時，<strong>在被放棄的選擇中，價值最高的一個</strong>。（1 分）`,
+      `<strong>步驟 2（鎖定原初最佳被放棄選項）</strong>：俊傑選擇做補習，他所放棄的最高價值選項是「留在家中打機」。（1 分）`,
+      `<strong>步驟 3（嚴謹比較變動影響）</strong>：公園停止開放只降低或取消了第三選擇（到公園跑步）的價值，並<strong>沒有改變「留在家中打機」的價值</strong>，故被放棄選項中價值最高者沒有改變。（1 分）`,
+      `<strong>步驟 4（清晰結論）</strong>：因此，這<strong>不會影響</strong>俊傑做補習的機會成本（機會成本維持不變）。（1 分）`
+    ]
+  },
+  {
+    id: `p2-q2`,
+    tag: `題型 02 · CH2 物品分類`,
+    title: `免費派發物品：經濟物品 vs 私用品雙重判定（5 分）`,
+    prompt: `某地區政府為鼓勵環保，向市民免費派發可重用購物袋。(a) 解釋為何該免費派發的購物袋並非「免費物品」。（2 分） (b) 解釋該購物袋屬於「私用品」還是「共用品」。（3 分）`,
+    lv2Points: [
+      `(a) 屬「經濟物品」／數量不足以滿足所有人慾望／生產有成本`,
+      `(b) 屬「私用品」／在消費上具「競爭性」（一人用其他人便少一個）／具「可排他性」`
+    ],
+    lv4Framework: [
+      `<strong>(a) 駁斥「免費＝免費物品」（2 分）</strong>：雖然購物袋不向市民收費，但其數量<strong>不足以滿足所有人對它的慾望</strong>（人們仍希望得到更多），且生產該批購物袋須消耗稀少資源，<strong>機會成本大於零</strong>，故屬於經濟物品而非免費物品。`,
+      `<strong>(b) 私用品兩大特徵齊備（3 分）</strong>：該購物袋屬於<strong>私用品</strong>。（1 分）`,
+      `・<strong>具消費競爭性（最重要特徵）</strong>：某位市民取用並使用一個購物袋後，便<strong>會減少</strong>其他人可享用的數量。（1 分）`,
+      `・<strong>具可排他性（分辨能否收費）</strong>：派發機構可以可負擔成本阻止未領取或未付費者使用該購物袋。（1 分）`
+    ]
+  },
+  {
+    id: `p2-q3`,
+    tag: `題型 03 · CH2 基本經濟問題`,
+    title: `「為誰生產」與分配機制比較（4 分）`,
+    prompt: `某著名拉麵店每天只限量供應 50 碗招牌拉麵，過往以「先到先得」方式分配，現改為接受網上高價預訂（價高者得）。(a) 這項改變處理了哪個基本經濟問題？（1 分） (b) 試比較兩種分配機制如何決定上述問題的結果。（3 分）`,
+    lv2Points: [
+      `(a) 為誰生產（1 分）`,
+      `(b) 決定物品分配給誰／先到先得看誰肯排隊（時間）／價高者得看誰肯出高價（購買力）`
+    ],
+    lv4Framework: [
+      `<strong>(a) 準確定位（1 分）</strong>：這項改變主要處理了<strong>「為誰生產」(For whom to produce)</strong> 這個基本經濟問題。`,
+      `<strong>(b) 雙軌機制對比得分點（3 分）</strong>：「為誰生產」是指決定社會所生產的物品與服務<strong>如何分配給不同人士</strong>。（1 分）`,
+      `・<strong>非價格競爭（「先到先得」）</strong>：拉麵會分配給願意付出最多<strong>時間成本</strong>排隊等候的消費者。（1 分）`,
+      `・<strong>價格機制（「價高者得」）</strong>：拉麵則會分配給<strong>願意且有能力支付最高貨幣價格</strong>（較高購買力）的消費者。（1 分）`
+    ]
+  }
+];
+
+const PRAISE_MESSAGES = [
+  `⚡ 完美掌握概念！離 Level 5 又近一步！`,
+  `🔥 連環爆擊！DSE 伏位完全難唔倒你！`,
+  `🎯 思路超清晰！這題定義同陷阱一擊即破！`,
+  `✨ 滿分直覺！你已經睇穿出題老師嘅誘答設計！`,
+  `🚀 節奏極佳！穩紮穩打衝上 LV4+ 摘星軌道！`
+];
+
+const ENCOURAGE_MESSAGES = [
+  `💪 踩中 80% 考生常犯陷阱！現在修正，DSE 就穩拿這分了！`,
+  `🌱 唔緊要！實戰前發現盲點係最好嘅事，睇清陷阱下次必中！`,
+  `🧭 差少少咋！記住下方「誘答陷阱剖析」，呢分好快追返！`,
+  `🛠️ 呢條係經典高鑑別度考題！釐清呢個關鍵字就唔會再中伏！`
+];
+
+const BENCHMARK_ENTRIES = [
+  { id: `bench-1`, displayName: `匿名基準 #104 (LV5+ 滿分參考)`, isMe: false, isBenchmark: true, score: 15, timeSec: 195, grade: `LV5+` },
+  { id: `bench-2`, displayName: `匿名基準 #218 (LV4 摘星參考)`, isMe: false, isBenchmark: true, score: 12, timeSec: 268, grade: `LV4` },
+  { id: `bench-3`, displayName: `匿名基準 #309 (LV3 穩健參考)`, isMe: false, isBenchmark: true, score: 9, timeSec: 340, grade: `LV3` },
+  { id: `bench-4`, displayName: `匿名基準 #412 (LV2 保底參考)`, isMe: false, isBenchmark: true, score: 6, timeSec: 410, grade: `LV2` }
+];
+
+// =========================================================================
+// 2. APPLICATION STATE
+// =========================================================================
+
+let appState = {
+  studentName: ``,
+  currentQIndex: 0,
+  answers: {},         // { "1": chosenIndex, ... }
+  elapsedSeconds: 0,
+  timerStarted: false,
+  quizCompleted: false,
+  maxStreak: 0,
+  currentStreak: 0,
+  showReviewAll: false,
+  anonLeaderboard: false,
+  leaderboardEntries: [], // User's recorded attempts
+  revealedClassifiers: {},
+  openAccordions: { "p2-q1": true }
+};
+
+let currentQIndex = 0;
+let timerIntervalId = null;
+let animId = null;
+let fireworkParticles = [];
+let fireworksActiveUntil = 0;
+
+// =========================================================================
+// 3. STATE PERSISTENCE HELPERS (notebookAppApi)
+// =========================================================================
+
+async function saveState() {
+  const statusEl = document.getElementById(`header-save-status`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+      if (statusEl) statusEl.textContent = `狀態：已自動儲存`;
+    } catch (e) {
+      if (statusEl) statusEl.textContent = `狀態：本地運行中`;
+    }
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = {
+          ...appState,
+          ...saved,
+          answers: saved.answers || {},
+          leaderboardEntries: Array.isArray(saved.leaderboardEntries) ? saved.leaderboardEntries : [],
+          revealedClassifiers: saved.revealedClassifiers || {},
+          openAccordions: saved.openAccordions || { "p2-q1": true }
+        };
+        currentQIndex = Number.isInteger(appState.currentQIndex) ? appState.currentQIndex : 0;
+        if (currentQIndex < 0 || currentQIndex >= QUIZ_QUESTIONS.length) currentQIndex = 0;
+      }
+    } catch (e) {
+      // Fallback to default state
+    }
+  }
+
+  const nameInput = document.getElementById(`student-name-input`);
+  if (nameInput) nameInput.value = appState.studentName || ``;
+  updateNameFeedbackUI();
+
+  const anonBox = document.getElementById(`lb-anon-toggle`);
+  if (anonBox) anonBox.checked = Boolean(appState.anonLeaderboard);
+
+  setOppScenario(`base`);
+  renderClassifierGrid();
+  renderPaper2Accordion();
+  renderQuizNavPills();
+  renderActiveQuestion();
+  updateHUD();
+  updateSettlementView();
+  renderLeaderboard();
+
+  if (appState.timerStarted && !appState.quizCompleted) {
+    startTimer();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+// =========================================================================
+// 4. NAME ENTRY & TIMER
+// =========================================================================
+
+function getDisplayStudentName() {
+  const trimmed = (appState.studentName || ``).trim();
+  return trimmed.length > 0 ? trimmed : `匿名考生`;
+}
+
+function handleNameInput(val) {
+  appState.studentName = val;
+  updateNameFeedbackUI();
+  updateSettlementView();
+  saveState();
+}
+
+function confirmStudentName() {
+  const input = document.getElementById(`student-name-input`);
+  if (!input) return;
+  appState.studentName = input.value.trim();
+  input.value = appState.studentName;
+  updateNameFeedbackUI(true);
+  updateSettlementView();
+  if (appState.quizCompleted) {
+    upsertMyLeaderboardEntry();
+  }
+  saveState();
+}
+
+function updateNameFeedbackUI(explicitSave) {
+  const fb = document.getElementById(`name-feedback`);
+  if (!fb) return;
+  const trimmed = (appState.studentName || ``).trim();
+  if (trimmed.length > 0) {
+    fb.textContent = explicitSave
+      ? `✅ 已成功登錄考生「${trimmed}」！祝你今天特訓順利！`
+      : `已登錄考生：「${trimmed}」`;
+    fb.classList.add(`active`);
+  } else {
+    fb.textContent = `輸入名字後將自動顯示於成就徽章、成績卡及龍虎榜`;
+    fb.classList.remove(`active`);
+  }
+}
+
+function startTimer() {
+  if (timerIntervalId !== null) return;
+  appState.timerStarted = true;
+  timerIntervalId = setInterval(function () {
+    if (!appState.quizCompleted) {
+      appState.elapsedSeconds += 1;
+      const timerEl = document.getElementById(`hud-timer`);
+      if (timerEl) timerEl.textContent = formatTimeMMSS(appState.elapsedSeconds);
+      if (appState.elapsedSeconds % 10 === 0) {
+        saveState();
+      }
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerIntervalId !== null) {
+    clearInterval(timerIntervalId);
+    timerIntervalId = null;
+  }
+}
+
+function formatTimeMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(mins).padStart(2, `0`)}:${String(rem).padStart(2, `0`)}`;
+}
+
+function formatTimeChinese(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${mins} 分 ${String(rem).padStart(2, `0`)} 秒`;
+}
+
+// =========================================================================
+// 5. STUDY CARDS: CH1 SIMULATOR & CH2 CLASSIFIER
+// =========================================================================
+
+function setOppScenario(key) {
+  const data = OPP_SCENARIOS[key];
+  if (!data) return;
+
+  const keys = Object.keys(OPP_SCENARIOS);
+  for (let i = 0; i < keys.length; i++) {
+    const btn = document.getElementById(`sim-btn-${keys[i]}`);
+    if (btn) {
+      if (keys[i] === key) btn.classList.add(`active`);
+      else btn.classList.remove(`active`);
+    }
+  }
+
+  // Find highest value among abandoned options
+  let maxAbandonedVal = -1;
+  let maxAbandonedIdx = -1;
+  for (let i = 0; i < data.options.length; i++) {
+    if (i !== data.chosenIdx && data.options[i].value > maxAbandonedVal) {
+      maxAbandonedVal = data.options[i].value;
+      maxAbandonedIdx = i;
+    }
+  }
+
+  const grid = document.getElementById(`sim-cards-grid`);
+  if (grid) {
+    let html = ``;
+    for (let i = 0; i < data.options.length; i++) {
+      const opt = data.options[i];
+      const isChosen = i === data.chosenIdx;
+      const isOppCost = i === maxAbandonedIdx;
+      const cardClass = isChosen ? `sim-option-card is-chosen` : (isOppCost ? `sim-option-card is-opp-cost` : `sim-option-card`);
+      const tagClass = isChosen ? `sim-tag sim-tag-chosen` : (isOppCost ? `sim-tag sim-tag-cost` : `sim-tag sim-tag-other`);
+      const tagText = isChosen ? `✓ 實際選擇` : (isOppCost ? `★ 機會成本（放棄中最高）` : `被放棄（非最高）`);
+
+      html += `
+        <div class="${cardClass}">
+          <span class="${tagClass}">${tagText}</span>
+          <div style="font-weight: 700; font-size: 0.95rem;">${opt.title}</div>
+          <div class="tabular-num" style="font-family: var(--font-label); font-size: 1.05rem; font-weight: 600; margin-top: 0.25rem;">主觀價值：$${opt.value.toLocaleString()}</div>
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+
+  const verdictEl = document.getElementById(`sim-verdict-box`);
+  if (verdictEl) verdictEl.innerHTML = data.verdict;
+}
+
+function renderClassifierGrid() {
+  const container = document.getElementById(`classifier-grid`);
+  if (!container) return;
+  let html = ``;
+  for (let i = 0; i < CLASSIFIER_EXAMPLES.length; i++) {
+    const item = CLASSIFIER_EXAMPLES[i];
+    const isRevealed = Boolean(appState.revealedClassifiers[i]);
+    html += `
+      <button type="button" class="classifier-item ${isRevealed ? `revealed` : ``}" onclick="toggleClassifierItem(${i})">
+        <span class="classifier-title">${item.title}</span>
+        <span class="classifier-hint">${isRevealed ? `分類：${item.badge}` : `點擊揭曉分類與理據 →`}</span>
+        ${isRevealed ? `<span class="classifier-ans">${item.reason}</span>` : ``}
+      </button>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function toggleClassifierItem(idx) {
+  appState.revealedClassifiers[idx] = !appState.revealedClassifiers[idx];
+  renderClassifierGrid();
+  saveState();
+}
+
+// =========================================================================
+// 6. 15-QUESTION DSE MC QUIZ LOGIC
+// =========================================================================
+
+function getQuizStats() {
+  let answeredCount = 0;
+  let correctCount = 0;
+  const wrongIds = [];
+
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const q = QUIZ_QUESTIONS[i];
+    const chosen = appState.answers[String(q.id)];
+    if (chosen !== undefined && chosen !== null) {
+      answeredCount += 1;
+      if (chosen === q.correct) {
+        correctCount += 1;
+      } else {
+        wrongIds.push(q.id);
+      }
+    }
+  }
+  return { answeredCount, correctCount, wrongIds };
+}
+
+function updateHUD() {
+  const stats = getQuizStats();
+  const progEl = document.getElementById(`hud-progress`);
+  const scoreEl = document.getElementById(`hud-score`);
+  const timerEl = document.getElementById(`hud-timer`);
+  const streakEl = document.getElementById(`hud-streak`);
+  const compLabel = document.getElementById(`quiz-completion-label`);
+
+  if (progEl) progEl.textContent = `${stats.answeredCount} / 15`;
+  if (scoreEl) scoreEl.textContent = `${stats.correctCount} / 15`;
+  if (timerEl) timerEl.textContent = formatTimeMMSS(appState.elapsedSeconds);
+  if (streakEl) streakEl.textContent = `${appState.currentStreak} 🔥`;
+  if (compLabel) {
+    compLabel.textContent = stats.answeredCount === 15
+      ? `已完成全部 15 題！總分 ${stats.correctCount} / 15`
+      : `已完成 ${stats.answeredCount} / 15 題`;
+  }
+}
+
+function renderQuizNavPills() {
+  const container = document.getElementById(`quiz-nav-pills`);
+  if (!container) return;
+  let html = ``;
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const q = QUIZ_QUESTIONS[i];
+    const chosen = appState.answers[String(q.id)];
+    let cls = `q-pill`;
+    if (i === currentQIndex) cls += ` is-current`;
+    if (chosen !== undefined && chosen !== null) {
+      cls += (chosen === q.correct) ? ` is-correct` : ` is-wrong`;
+    }
+    html += `<button type="button" class="${cls}" onclick="goToQuestion(${i})" aria-label="第 ${q.id} 題">Q${q.id}</button>`;
+  }
+  container.innerHTML = html;
+}
+
+function renderActiveQuestion() {
+  const q = QUIZ_QUESTIONS[currentQIndex];
+  if (!q) return;
+
+  const numBadge = document.getElementById(`q-number-badge`);
+  const topicBadge = document.getElementById(`q-topic-badge`);
+  const statusBadge = document.getElementById(`q-status-badge`);
+  const stemEl = document.getElementById(`q-stem-text`);
+  const optionsStack = document.getElementById(`q-options-stack`);
+  const fbArea = document.getElementById(`q-feedback-area`);
+  const prevBtn = document.getElementById(`btn-prev-q`);
+  const nextBtn = document.getElementById(`btn-next-q`);
+
+  const chosen = appState.answers[String(q.id)];
+  const isAnswered = chosen !== undefined && chosen !== null;
+  const letters = [`A`, `B`, `C`, `D`];
+
+  if (numBadge) numBadge.textContent = `Q${String(q.id).padStart(2, `0`)} / 15`;
+  if (topicBadge) topicBadge.textContent = q.topic;
+  if (statusBadge) {
+    if (!isAnswered) {
+      statusBadge.textContent = `請選擇最佳答案`;
+    } else if (chosen === q.correct) {
+      statusBadge.textContent = `✓ 已作答：答對`;
+    } else {
+      statusBadge.textContent = `✕ 已作答：需修正概念`;
+    }
+  }
+  if (stemEl) stemEl.textContent = q.stem;
+
+  if (optionsStack) {
+    let optsHtml = ``;
+    for (let idx = 0; idx < q.options.length; idx++) {
+      let btnCls = `option-btn`;
+      if (isAnswered) {
+        if (idx === q.correct) btnCls += ` opt-correct`;
+        else if (idx === chosen && chosen !== q.correct) btnCls += ` opt-wrong`;
+        else btnCls += ` opt-dim`;
+      }
+      optsHtml += `
+        <button type="button" class="${btnCls}" ${isAnswered ? `disabled` : ``} onclick="submitAnswer(${idx})">
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${q.options[idx]}</span>
+        </button>
+      `;
+    }
+    optionsStack.innerHTML = optsHtml;
+  }
+
+  if (fbArea) {
+    if (!isAnswered) {
+      fbArea.hidden = true;
+      fbArea.innerHTML = ``;
+    } else {
+      const isRight = chosen === q.correct;
+      const msg = isRight
+        ? PRAISE_MESSAGES[(q.id + appState.currentStreak) % PRAISE_MESSAGES.length]
+        : ENCOURAGE_MESSAGES[q.id % ENCOURAGE_MESSAGES.length];
+
+      let breakdownHtml = ``;
+      for (let b = 0; b < q.breakdown.length; b++) {
+        breakdownHtml += `<li>${q.breakdown[b]}</li>`;
+      }
+
+      fbArea.hidden = false;
+      fbArea.innerHTML = `
+        <div class="feedback-banner ${isRight ? `is-correct` : `is-wrong`}" role="status">
+          <div class="feedback-headline">${msg}</div>
+          <div>正確答案為 <strong>選項 ${letters[q.correct]}</strong>。${isRight && appState.currentStreak >= 2 ? `（目前連勝 ${appState.currentStreak} 題！）` : ``}</div>
+        </div>
+        <div class="explanation-box">
+          <div class="trap-box">
+            <strong>🚨 誘答陷阱剖析：</strong>${q.trap}
+          </div>
+          <div>
+            <strong>逐項選項詳解：</strong>
+            <ul class="option-breakdown-list">${breakdownHtml}</ul>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  if (prevBtn) prevBtn.disabled = currentQIndex === 0;
+  if (nextBtn) {
+    if (currentQIndex === QUIZ_QUESTIONS.length - 1) {
+      const stats = getQuizStats();
+      if (stats.answeredCount === 15) {
+        nextBtn.textContent = `前往結算成績卡 ↓`;
+        nextBtn.disabled = false;
+      } else {
+        nextBtn.textContent = `最後一題`;
+        nextBtn.disabled = true;
+      }
+    } else {
+      nextBtn.textContent = `下一題 →`;
+      nextBtn.disabled = false;
+    }
+  }
+}
+
+function goToQuestion(idx) {
+  const stats = getQuizStats();
+  if (idx >= QUIZ_QUESTIONS.length && stats.answeredCount === 15) {
+    const settleEl = document.getElementById(`settlement-section`);
+    if (settleEl) settleEl.scrollIntoView({ behavior: `smooth` });
+    return;
+  }
+  if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+  currentQIndex = idx;
+  appState.currentQIndex = idx;
+  renderQuizNavPills();
+  renderActiveQuestion();
+  saveState();
+}
+
+function jumpToNextUnanswered() {
+  for (let offset = 1; offset <= QUIZ_QUESTIONS.length; offset++) {
+    const candidateIdx = (currentQIndex + offset) % QUIZ_QUESTIONS.length;
+    const q = QUIZ_QUESTIONS[candidateIdx];
+    if (appState.answers[String(q.id)] === undefined) {
+      goToQuestion(candidateIdx);
+      return;
+    }
+  }
+  const settleEl = document.getElementById(`settlement-section`);
+  if (settleEl) settleEl.scrollIntoView({ behavior: `smooth` });
+}
+
+function jumpToNextUnansweredAndScroll() {
+  jumpToNextUnanswered();
+  const quizEl = document.getElementById(`quiz-section`);
+  if (quizEl) quizEl.scrollIntoView({ behavior: `smooth` });
+}
+
+function submitAnswer(chosenIdx) {
+  const q = QUIZ_QUESTIONS[currentQIndex];
+  if (!q) return;
+  if (appState.answers[String(q.id)] !== undefined) return;
+
+  if (!appState.timerStarted) {
+    startTimer();
+  }
+
+  appState.answers[String(q.id)] = chosenIdx;
+  if (chosenIdx === q.correct) {
+    appState.currentStreak += 1;
+    if (appState.currentStreak > appState.maxStreak) {
+      appState.maxStreak = appState.currentStreak;
+    }
+  } else {
+    appState.currentStreak = 0;
+  }
+
+  const stats = getQuizStats();
+  const justCompleted = !appState.quizCompleted && stats.answeredCount === QUIZ_QUESTIONS.length;
+
+  if (justCompleted) {
+    appState.quizCompleted = true;
+    stopTimer();
+    upsertMyLeaderboardEntry();
+  }
+
+  renderQuizNavPills();
+  renderActiveQuestion();
+  updateHUD();
+  if (appState.showReviewAll) renderReviewAll();
+  updateSettlementView();
+  renderLeaderboard();
+  saveState();
+
+  if (justCompleted) {
+    triggerFireworksCelebration();
+  }
+}
+
+function toggleReviewAll() {
+  appState.showReviewAll = !appState.showReviewAll;
+  const container = document.getElementById(`review-all-container`);
+  if (!container) return;
+  if (appState.showReviewAll) {
+    container.hidden = false;
+    renderReviewAll();
+  } else {
+    container.hidden = true;
+  }
+}
+
+function renderReviewAll() {
+  const container = document.getElementById(`review-all-container`);
+  if (!container) return;
+  const letters = [`A`, `B`, `C`, `D`];
+  let html = ``;
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const q = QUIZ_QUESTIONS[i];
+    const chosen = appState.answers[String(q.id)];
+    const isAnswered = chosen !== undefined && chosen !== null;
+    const statusText = !isAnswered
+      ? `未作答`
+      : (chosen === q.correct ? `✓ 答對（選 ${letters[chosen]}）` : `✕ 答錯（選 ${letters[chosen]} / 正確 ${letters[q.correct]}）`);
+    html += `
+      <div class="review-item">
+        <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+          <strong>Q${q.id} · ${q.topic}</strong>
+          <span style="font-weight:700; color:${!isAnswered ? `var(--on-surface-variant)` : (chosen === q.correct ? `var(--positive)` : `var(--error)`)};">${statusText}</span>
+        </div>
+        <div style="font-size:0.9375rem;">${q.stem.replace(/\n/g, ` `)}</div>
+        ${isAnswered ? `<div style="font-size:0.875rem; color:var(--on-surface-variant);"><strong>陷阱剖析：</strong>${q.trap}</div>` : ``}
+        <div>
+          <button type="button" class="btn btn-secondary" style="font-size:0.875rem;" onclick="goToQuestion(${i})">跳至此題</button>
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// =========================================================================
+// 7. PAPER 2 ACCORDION
+// =========================================================================
+
+function renderPaper2Accordion() {
+  const container = document.getElementById(`paper2-accordion`);
+  if (!container) return;
+  let html = ``;
+  for (let i = 0; i < PAPER2_QUESTIONS.length; i++) {
+    const item = PAPER2_QUESTIONS[i];
+    const isOpen = Boolean(appState.openAccordions[item.id]);
+
+    let lv2List = ``;
+    for (let j = 0; j < item.lv2Points.length; j++) {
+      lv2List += `<li>${item.lv2Points[j]}</li>`;
+    }
+    let lv4List = ``;
+    for (let k = 0; k < item.lv4Framework.length; k++) {
+      lv4List += `<li>${item.lv4Framework[k]}</li>`;
+    }
+
+    html += `
+      <div class="accordion-card">
+        <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${item.id}')">
+          <div class="accordion-trigger-main">
+            <span class="quiz-topic-badge" style="width: fit-content;">${item.tag}</span>
+            <span class="accordion-q-title">${item.title}</span>
+            <span class="accordion-q-prompt">${item.prompt}</span>
+          </div>
+          <span class="accordion-chevron">${isOpen ? `收起框架 ▲` : `展開雙軌框架 ▼`}</span>
+        </button>
+        <div class="accordion-body" ${isOpen ? `` : `hidden`}>
+          <div class="dual-track-grid">
+            <div class="track-box lv2">
+              <span class="track-badge lv2">LV2 保底關鍵字</span>
+              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.35rem; font-size:0.9375rem;">
+                ${lv2List}
+              </ul>
+            </div>
+            <div class="track-box lv4">
+              <span class="track-badge lv4">LV4+ 摘星雙軌作答框架</span>
+              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.45rem; font-size:0.9375rem;">
+                ${lv4List}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function toggleAccordion(id) {
+  appState.openAccordions[id] = !appState.openAccordions[id];
+  renderPaper2Accordion();
+  saveState();
+}
+
+// =========================================================================
+// 8. SETTLEMENT, GRADE EVALUATION & COPY SCORE CARD
+// =========================================================================
+
+function evaluateGrade(score) {
+  if (score >= 14) return { code: `LV5+`, label: `LV5+ 經濟學霸（概念無懈可擊）` };
+  if (score >= 11) return { code: `LV4`, label: `LV4 摘星實力（成功避開大部分陷阱）` };
+  if (score >= 8)  return { code: `LV3`, label: `LV3 穩健進階（基本功紮實，可再修補盲點）` };
+  if (score >= 5)  return { code: `LV2`, label: `LV2 保底達標（需重溫 CH1–CH2 關鍵定義）` };
+  return { code: `LV1`, label: `基礎起步階段（建議重新細讀學習卡與陷阱剖析）` };
+}
+
+function updateSettlementView() {
+  const stats = getQuizStats();
+  const lockedEl = document.getElementById(`settlement-locked-view`);
+  const unlockedEl = document.getElementById(`settlement-unlocked-view`);
+  const remText = document.getElementById(`settlement-remaining-text`);
+
+  if (remText) {
+    remText.textContent = `目前進度：${stats.answeredCount} / 15 題（尚餘 ${15 - stats.answeredCount} 題）。`;
+  }
+
+  if (!appState.quizCompleted && stats.answeredCount < 15) {
+    if (lockedEl) lockedEl.hidden = false;
+    if (unlockedEl) unlockedEl.hidden = true;
+    return;
+  }
+
+  if (lockedEl) lockedEl.hidden = true;
+  if (unlockedEl) unlockedEl.hidden = false;
+
+  const gradeInfo = evaluateGrade(stats.correctCount);
+  const accuracy = Math.round((stats.correctCount / 15) * 100);
+  const name = getDisplayStudentName();
+
+  const badgeTitle = document.getElementById(`cert-badge-title`);
+  const levelDesc = document.getElementById(`cert-level-desc`);
+  const resScore = document.getElementById(`res-score`);
+  const resAcc = document.getElementById(`res-accuracy`);
+  const resTime = document.getElementById(`res-time`);
+  const resGrade = document.getElementById(`res-grade`);
+  const weakBox = document.getElementById(`res-weakness-box`);
+
+  if (badgeTitle) badgeTitle.textContent = `🏅 經濟學基礎解碼大師 — 考生：${name}`;
+  if (levelDesc) levelDesc.textContent = `CH1–CH2 實力評級：${gradeInfo.label}（最高連勝 ${appState.maxStreak} 題）`;
+  if (resScore) resScore.textContent = `${stats.correctCount} / 15`;
+  if (resAcc) resAcc.textContent = `${accuracy}%`;
+  if (resTime) resTime.textContent = formatTimeMMSS(appState.elapsedSeconds);
+  if (resGrade) resGrade.textContent = gradeInfo.code;
+
+  if (weakBox) {
+    if (stats.wrongIds.length === 0) {
+      weakBox.innerHTML = `<strong>🎯 弱題剖析：零失誤！</strong><span>全數 15 題 CH1–CH2 基礎經濟概念與誘答陷阱完美過關！</span>`;
+    } else {
+      let itemsHtml = ``;
+      for (let i = 0; i < stats.wrongIds.length; i++) {
+        const qId = stats.wrongIds[i];
+        const qObj = QUIZ_QUESTIONS.find(function (x) { return x.id === qId; });
+        if (qObj) {
+          itemsHtml += `<li><strong>Q${qObj.id}（${qObj.topic}）</strong>：${qObj.trap}</li>`;
+        }
+      }
+      weakBox.innerHTML = `
+        <strong>🔎 弱題剖析（共 ${stats.wrongIds.length} 題需重點複習）：</strong>
+        <ul style="margin:0; padding-left:1.25rem; display:grid; gap:0.35rem; font-size:0.9375rem;">${itemsHtml}</ul>
+      `;
+    }
+  }
+}
+
+function buildFormattedScoreReport() {
+  const stats = getQuizStats();
+  const gradeInfo = evaluateGrade(stats.correctCount);
+  const accuracy = Math.round((stats.correctCount / 15) * 100);
+  const name = getDisplayStudentName();
+
+  let weakLines = ``;
+  if (stats.wrongIds.length === 0) {
+    weakLines = `・零失誤！全數 15 題 CH1–CH2 基礎經濟概念完美掌握！`;
+  } else {
+    const arr = [];
+    for (let i = 0; i < stats.wrongIds.length; i++) {
+      const qObj = QUIZ_QUESTIONS.find(function (x) { return x.id === stats.wrongIds[i]; });
+      if (qObj) arr.push(`・Q${qObj.id} [${qObj.topic}]：${qObj.trap}`);
+    }
+    weakLines = arr.join(`\n`);
+  }
+
+  return `========================================
+📊 HKDSE 經濟科 Day 1 特訓成績卡
+========================================
+👤 考生姓名：${name}
+📚 課題範圍：CH1–CH2 基礎經濟概念
+🎯 測驗得分：${stats.correctCount} / 15（正確率 ${accuracy}%）
+⏱️ 完成用時：${formatTimeChinese(appState.elapsedSeconds)}
+🔥 最高連勝：${appState.maxStreak} 題
+🏆 表現評級：${gradeInfo.code} — ${gradeInfo.label}
+🏅 成就徽章：經濟學基礎解碼大師
+----------------------------------------
+🔎 弱題剖析與重點修正：
+${weakLines}
+========================================`;
+}
+
+async function copyScoreCard() {
+  const report = buildFormattedScoreReport();
+  const msgEl = document.getElementById(`copy-status-msg`);
+
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+    try {
+      await navigator.clipboard.writeText(report);
+      copied = true;
+    } catch (e) {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    try {
+      const ta = document.createElement(`textarea`);
+      ta.value = report;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand(`copy`);
+      document.body.removeChild(ta);
+    } catch (e) {
+      copied = false;
+    }
+  }
+
+  if (msgEl) {
+    msgEl.textContent = copied
+      ? `✅ 已成功複製成績卡至剪貼簿！可直接貼上到 WhatsApp / 課堂筆記！`
+      : `⚠️ 瀏覽器剪貼簿受限，建議使用下方「下載文字成績單 (.txt)」保存報告。`;
+  }
+}
+
+function downloadScoreCardTxt() {
+  const report = buildFormattedScoreReport();
+  const safeName = getDisplayStudentName().replace(/\s+/g, `_`);
+  const filename = `HKDSE_Econ_Day1_${safeName}.txt`;
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: report,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+    return;
+  }
+
+  const blob = new Blob([report], { type: `text/plain;charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement(`a`);
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function handleResetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再按一次確認重設所有答題`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `重新挑戰 15 題`;
+
+  stopTimer();
+  appState.answers = {};
+  appState.currentQIndex = 0;
+  currentQIndex = 0;
+  appState.elapsedSeconds = 0;
+  appState.timerStarted = false;
+  appState.quizCompleted = false;
+  appState.currentStreak = 0;
+  appState.maxStreak = 0;
+
+  const copyMsg = document.getElementById(`copy-status-msg`);
+  if (copyMsg) copyMsg.textContent = ``;
+
+  renderQuizNavPills();
+  renderActiveQuestion();
+  updateHUD();
+  if (appState.showReviewAll) renderReviewAll();
+  updateSettlementView();
+  saveState();
+
+  const quizEl = document.getElementById(`quiz-section`);
+  if (quizEl) quizEl.scrollIntoView({ behavior: `smooth` });
+}
+
+// =========================================================================
+// 9. ANONYMOUS CLASS LEADERBOARD
+// =========================================================================
+
+function getAnonMaskName(rawName) {
+  let hash = 1000;
+  for (let i = 0; i < rawName.length; i++) {
+    hash = (hash * 31 + rawName.charCodeAt(i)) % 9000 + 1000;
+  }
+  return `匿名考生 #${hash}`;
+}
+
+function upsertMyLeaderboardEntry() {
+  const stats = getQuizStats();
+  if (stats.answeredCount < 15) return false;
+  const gradeInfo = evaluateGrade(stats.correctCount);
+  const rawName = getDisplayStudentName();
+  const displayName = appState.anonLeaderboard ? getAnonMaskName(rawName) : rawName;
+
+  const newEntry = {
+    id: `me-latest`,
+    displayName: displayName,
+    rawName: rawName,
+    isMe: true,
+    isBenchmark: false,
+    score: stats.correctCount,
+    timeSec: Math.max(1, appState.elapsedSeconds),
+    grade: gradeInfo.code
+  };
+
+  const filtered = appState.leaderboardEntries.filter(function (item) { return item.id !== `me-latest`; });
+  filtered.push(newEntry);
+  appState.leaderboardEntries = filtered;
+  return true;
+}
+
+function submitToLeaderboardManually() {
+  const msgEl = document.getElementById(`lb-status-msg`);
+  const stats = getQuizStats();
+  if (stats.answeredCount < 15) {
+    if (msgEl) msgEl.textContent = `請先完成全部 15 題卷一 MC（目前尚欠 ${15 - stats.answeredCount} 題），即可登錄成績至龍虎榜！`;
+    return;
+  }
+  upsertMyLeaderboardEntry();
+  renderLeaderboard();
+  saveState();
+  if (msgEl) msgEl.textContent = `✅ 已更新你在全班匿名龍虎榜的排名紀錄！`;
+}
+
+function toggleLeaderboardAnon(checked) {
+  appState.anonLeaderboard = Boolean(checked);
+  if (appState.quizCompleted) {
+    upsertMyLeaderboardEntry();
+  }
+  renderLeaderboard();
+  saveState();
+}
+
+function renderLeaderboard() {
+  const tbody = document.getElementById(`leaderboard-tbody`);
+  if (!tbody) return;
+
+  const combined = BENCHMARK_ENTRIES.concat(appState.leaderboardEntries || []);
+  combined.sort(function (a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.timeSec - b.timeSec;
+  });
+
+  let html = ``;
+  for (let i = 0; i < combined.length; i++) {
+    const row = combined[i];
+    const rankNum = i + 1;
+    const rankIcon = rankNum === 1 ? `🥇 #1` : (rankNum === 2 ? `🥈 #2` : (rankNum === 3 ? `🥉 #3` : `#${rankNum}`));
+    const tagHtml = row.isMe
+      ? `<span class="lb-tag lb-tag-me">你的最新紀錄</span>`
+      : `<span class="lb-tag lb-tag-bench">全班基準線</span>`;
+
+    html += `
+      <tr class="${row.isMe ? `lb-row-me` : ``}">
+        <td class="tabular-num">${rankIcon}</td>
+        <td>${row.displayName}</td>
+        <td>${tagHtml}</td>
+        <td class="tabular-num">${row.score} / 15</td>
+        <td class="tabular-num">${formatTimeMMSS(row.timeSec)}</td>
+        <td class="tabular-num"><strong>${row.grade}</strong></td>
+      </tr>
+    `;
+  }
+  tbody.innerHTML = html;
+}
+
+// =========================================================================
+// 10. FULL-SCREEN FIREWORKS & CONFETTI CELEBRATION ENGINE
+// =========================================================================
+
+function triggerFireworksCelebration() {
+  if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+    return;
+  }
+  const canvas = document.getElementById(`celebration-canvas`);
+  if (!canvas) return;
+  const ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  canvas.width = window.innerWidth || 1024;
+  canvas.height = window.innerHeight || 768;
+
+  const palette = [`#f2b705`, `#1f4e5f`, `#1d6b4b`, `#b84a39`, `#d99000`, `#17181a`];
+  fireworkParticles = [];
+  fireworksActiveUntil = Date.now() + 4200;
+
+  function spawnBurst(cx, cy, count) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.5 + Math.random() * 6.5;
+      fireworkParticles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 4 + Math.random() * 4,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: 1,
+        decay: 0.012 + Math.random() * 0.01,
+        isRibbon: Math.random() > 0.55,
+        rot: Math.random() * Math.PI
+      });
+    }
+  }
+
+  function spawnConfettiRain(count) {
+    for (let i = 0; i < count; i++) {
+      fireworkParticles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 2.5 + Math.random() * 3.5,
+        size: 6 + Math.random() * 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: 1,
+        decay: 0.004 + Math.random() * 0.004,
+        isRibbon: true,
+        rot: Math.random() * Math.PI
+      });
+    }
+  }
+
+  // Initial bursts across screen
+  spawnBurst(canvas.width * 0.25, canvas.height * 0.32, 48);
+  spawnBurst(canvas.width * 0.75, canvas.height * 0.28, 48);
+  spawnBurst(canvas.width * 0.5, canvas.height * 0.22, 56);
+  spawnConfettiRain(70);
+
+  let frameCount = 0;
+  cancelAnimationFrame(animId);
+
+  function renderFrame() {
+    frameCount += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (Date.now() < fireworksActiveUntil && frameCount % 38 === 0) {
+      spawnBurst(
+        canvas.width * (0.18 + Math.random() * 0.64),
+        canvas.height * (0.18 + Math.random() * 0.35),
+        42
+      );
+      spawnConfettiRain(24);
+    }
+
+    for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+      const p = fireworkParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.09;
+      p.vx *= 0.99;
+      p.alpha -= p.decay;
+      p.rot += 0.08;
+
+      if (p.alpha <= 0 || p.y > canvas.height + 40) {
+        fireworkParticles.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      if (p.isRibbon) {
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.55);
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (fireworkParticles.length > 0 || Date.now() < fireworksActiveUntil) {
+      animId = requestAnimationFrame(renderFrame);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  animId = requestAnimationFrame(renderFrame);
+}
+
+// =========================================================================
+// 11. BOOTSTRAP
+// =========================================================================
+
+document.addEventListener(`DOMContentLoaded`, function () {
+  initApp();
+});
+</script>
+</body>
+</html>
