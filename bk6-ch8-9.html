@@ -1001,6 +1001,8 @@
       }
     }
   </style>
+  <script data-goatcounter="https://pseconfkc.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -1729,6 +1731,26 @@
           </div>
           <div id="report-feedback-msg" class="inline-msg info" style="display: none; margin-top: var(--space-sm);"></div>
         </div>
+      </div>
+
+      <div class="leaf-panel" style="background: var(--secondary-container); border-top-color: var(--secondary);">
+        <h3>直接提交成績給老師（自動飛入 Google 試算表）</h3>
+        <p class="section-lead" style="margin-bottom: var(--space-md);">填妥班別與學號後按提交（會與全站其他課題共用記憶），系統會自動傳送你的選擇題得分、逐題對錯、結構題得分、考點核對及閃卡進度。</p>
+        <div class="controls-row">
+          <div class="field-group" style="flex: 1 1 180px;">
+            <label class="field-label" for="sheet-class-input">班別</label>
+            <input id="sheet-class-input" type="text" maxlength="20" class="input-control" placeholder="例如：5A">
+          </div>
+          <div class="field-group" style="flex: 1 1 180px;">
+            <label class="field-label" for="sheet-no-input">學號</label>
+            <input id="sheet-no-input" type="text" maxlength="20" class="input-control" placeholder="例如：12">
+          </div>
+          <button type="button" id="sheet-submit-btn" class="btn btn-primary" onclick="submitToTeacherSheet()">
+            <i data-lucide="send" aria-hidden="true"></i>
+            提交成績給老師
+          </button>
+        </div>
+        <div id="sheet-submit-feedback" class="inline-msg info" style="display: none; margin-top: var(--space-sm);" aria-live="polite"></div>
       </div>
 
       <footer class="source-footer">
@@ -3098,7 +3120,93 @@
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
+    /* =====================================================================
+       12. Google 試算表自動交分（全站共用同一網址及班別學號記憶）
+       ===================================================================== */
+    const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxgBHJzcaEvi4bO_qDDodGxj1ElrZeq4pib4g1_Wa-46Cv4bThYVx9oaZLLWZzPY554jw/exec";
+
+    function initStudentIdentityFields() {
+      const classEl = document.getElementById(`sheet-class-input`);
+      const noEl = document.getElementById(`sheet-no-input`);
+      if (!classEl || !noEl) return;
+      try {
+        classEl.value = localStorage.getItem(`dse_econ_student_class`) || ``;
+        noEl.value = localStorage.getItem(`dse_econ_student_no`) || ``;
+      } catch (e) {}
+      classEl.addEventListener(`input`, function () {
+        try { localStorage.setItem(`dse_econ_student_class`, classEl.value.trim()); } catch (e) {}
+      });
+      noEl.addEventListener(`input`, function () {
+        try { localStorage.setItem(`dse_econ_student_no`, noEl.value.trim()); } catch (e) {}
+      });
+    }
+
+    async function submitToTeacherSheet() {
+      const classEl = document.getElementById(`sheet-class-input`);
+      const noEl = document.getElementById(`sheet-no-input`);
+      const btn = document.getElementById(`sheet-submit-btn`);
+      const fb = document.getElementById(`sheet-submit-feedback`);
+      if (!classEl || !noEl || !btn || !fb) return;
+
+      const className = classEl.value.trim();
+      const studentNo = noEl.value.trim();
+      if (!className || !studentNo) {
+        fb.style.display = `block`;
+        fb.className = `inline-msg err`;
+        fb.textContent = `請先填寫班別及學號，再按提交成績。`;
+        return;
+      }
+
+      const s = computeScoreBreakdown();
+      const mcCorrectCount = MC_QUESTIONS.filter((q) => appState.mcAnswers[q.id] === q.correct).length;
+      const lqScore = s.quizPoints - mcCorrectCount;
+      const mcSummary = MC_QUESTIONS.map((q, idx) => {
+        const chosen = appState.mcAnswers[q.id];
+        if (!chosen) return `Q${idx + 1}:未答`;
+        return `Q${idx + 1}:${chosen}(${chosen === q.correct ? `對` : `錯`})`;
+      }).join(` `);
+
+      const code = `DSE-ECON-BK6-${encodeUtf8Base64(JSON.stringify(appState))}`;
+      const payload = {
+        className: className,
+        studentNo: studentNo,
+        unitTitle: `第六冊 第8-9課｜貨幣與銀行及貨幣供應與創造`,
+        score: s.quizPoints,
+        total: MC_QUESTIONS.length + LQ_QUESTIONS.length,
+        answers: `${mcSummary} ｜結構題:${lqScore}/${LQ_QUESTIONS.length} ｜掌握度:${s.pct}% ｜進度碼:${code.slice(0, 48)}...`,
+        drawingDone: `考點${s.chkDone}/${TOPIC_CHECKLIST.length} 閃卡${s.fcDone}/${FLASHCARDS_DATA.length}`
+      };
+
+      btn.disabled = true;
+      btn.textContent = `傳送中…`;
+      fb.style.display = `block`;
+      fb.className = `inline-msg info`;
+      fb.textContent = `正在傳送成績至老師的試算表…`;
+
+      try {
+        await fetch(SCORE_SHEET_URL, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { "Content-Type": `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        fb.className = `inline-msg ok`;
+        fb.textContent = `已成功提交！${className} ${studentNo}｜得分 ${s.quizPoints}/${MC_QUESTIONS.length + LQ_QUESTIONS.length}（掌握度 ${s.pct}%）`;
+        launchConfetti(55);
+        showCheerBanner(`已成功交分`, `你的成績與溫習進度已自動傳送至老師的試算表！`);
+      } catch (err) {
+        fb.className = `inline-msg err`;
+        fb.textContent = `傳送失敗，請檢查網絡連線後再試。`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = `提交成績給老師`;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+      initStudentIdentityFields();
+    });
   </script>
 </body>
 </html>
