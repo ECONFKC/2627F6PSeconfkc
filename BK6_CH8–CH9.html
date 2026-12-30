@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>香港中學文憑試經濟科：貨幣與銀行及貨幣供應與創造溫習專頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e2ede8;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-container: #f9e6e6;
+      --on-error: #f7f4ec;
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --gold-bright: #d4af37;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-num: 'Libre Caslon Text', 'Noto Serif TC', serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.325rem);
+      --body-size: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --navy-band-rule: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Toast feedback banner */
+    .cheer-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 9998;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      max-width: min(380px, calc(100vw - 2rem));
+      box-shadow: var(--leaf-underline);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .cheer-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .cheer-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+    }
+
+    .cheer-banner-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg);
+      border-bottom: var(--navy-band-rule);
+    }
+
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0.02em;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-band .lede {
+      color: var(--title-lede);
+      margin: 0;
+      max-width: 62ch;
+      font-size: var(--body-size);
+    }
+
+    .title-status-panel {
+      background: color-mix(in srgb, var(--primary) 82%, var(--on-primary));
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .status-label {
+      font-size: var(--label-size);
+      color: var(--title-brass);
+      font-weight: 500;
+    }
+
+    .status-value {
+      font-family: var(--font-num);
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: color-mix(in srgb, var(--primary) 65%, var(--on-surface));
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--outline);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .title-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Contents Navigation Bar */
+    .contents-bar {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .contents-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .contents-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contents-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out);
+      display: inline-block;
+      min-height: 36px;
+      line-height: 28px;
+    }
+
+    .contents-links a:hover,
+    .contents-links a:focus-visible {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Section Structure */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-lead {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Figure Cards */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-num);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Leaf Panels */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--leaf-underline);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-balanced {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-on-navy {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .btn-on-navy:hover {
+      background: color-mix(in srgb, var(--outline) 22%, var(--primary));
+    }
+
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-positive {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-positive:hover {
+      background: color-mix(in srgb, var(--secondary) 86%, var(--on-surface));
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Stamps / Tags */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .stamp-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .stamp-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .stamp-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--surface-container) 35%, var(--surface-container-low));
+    }
+
+    .num-cell {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .total-row td {
+      border-top: var(--brass-rule);
+      font-weight: 700;
+      background: var(--surface-container-low);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--primary-container);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-control {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Callouts */
+    .callout-note {
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: var(--leaf-underline);
+    }
+
+    .callout-trap {
+      border-left: 4px solid var(--error);
+      background: var(--error-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .callout-formula {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+
+    .callout-trap .callout-title {
+      color: var(--error);
+    }
+
+    /* Sub-headings */
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p { margin: 0 0 var(--space-sm) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Interactive Segmented Selector */
+    .seg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* M1/M2/M3 Schematic */
+    .schematic-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Balance Sheet Display */
+    .bs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .bs-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .bs-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .bs-col-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .bs-line {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      padding: 2px 0;
+    }
+
+    .bs-val {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1200px;
+    }
+
+    .flashcard-card {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--leaf-underline);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .flashcard-card:hover {
+      background: var(--surface-container-low);
+      outline: 1px solid var(--outline);
+    }
+
+    .flashcard-card.flipped {
+      border-top-color: var(--outline);
+      background: color-mix(in srgb, var(--surface-container) 35%, var(--surface-container-low));
+    }
+
+    .flashcard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .flashcard-front-q {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+      line-height: 1.45;
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+    }
+
+    .flashcard-back-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Quiz Options */
+    .quiz-q-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.selected-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-opt-btn.reveal-correct {
+      border: 2px solid var(--secondary);
+    }
+
+    .quiz-opt-letter {
+      font-family: var(--font-num);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .inline-msg {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+    }
+
+    .inline-msg.ok {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-left: 3px solid var(--secondary);
+    }
+
+    .inline-msg.err {
+      background: var(--error-container);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+
+    .inline-msg.info {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 820px) {
+      .title-band-inner,
+      .two-col-asymmetric,
+      .bs-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .contents-bar { padding: var(--space-sm) var(--space-md); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .leaf-panel, .flashcard-card, .quiz-q-card { padding: var(--space-md); }
+      .cheer-banner { left: var(--space-md); right: var(--space-md); bottom: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div id="cheer-banner" class="cheer-banner" role="status" aria-live="polite">
+    <i data-lucide="award" aria-hidden="true"></i>
+    <div>
+      <p id="cheer-title" class="cheer-banner-title">表現出色</p>
+      <p id="cheer-text" class="cheer-banner-text">繼續保持專注，向奪星目標穩步邁進。</p>
+    </div>
+  </div>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">香港中學文憑試經濟科・第六冊第八至九課精讀專頁</p>
+        <h1>貨幣與銀行及貨幣供應與創造</h1>
+        <p class="lede">嚴格採用香港考試及評核局官方繁體中文經濟科專業用語編訂。整合歷屆考情比重、貨幣四大功能作答模板、香港三級銀行判定、資產轉移雙重追蹤、銀行信貸創造推演、互動閃卡及實戰試題檢測，助你精準掌握每一分。</p>
+      </div>
+
+      <div class="title-status-panel" aria-label="個人溫習進度總覽">
+        <div class="status-row">
+          <span class="status-label">綜合溫習掌握度</span>
+          <span id="overall-pct" class="status-value">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-bar-wrap">
+          <div id="overall-bar" class="progress-fill"></div>
+        </div>
+        <div class="status-row">
+          <span class="status-label" id="overall-detail">考點核對 0/8・閃卡 0/12・測驗 0/12</span>
+        </div>
+        <div class="title-quick-actions">
+          <a href="#progress-center" class="btn btn-on-navy">
+            <i data-lucide="key-round" aria-hidden="true"></i>
+            生成或匯入進度碼
+          </a>
+          <a href="#quiz-lab" class="btn btn-on-navy">
+            <i data-lucide="pen-tool" aria-hidden="true"></i>
+            立即實戰測驗
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="contents-bar" aria-label="課文導覽目錄">
+    <div class="contents-inner">
+      <span class="contents-title">速讀導覽</span>
+      <ul class="contents-links">
+        <li><a href="#exam-overview">考情比重</a></li>
+        <li><a href="#core-definitions">貨幣功能與定義</a></li>
+        <li><a href="#banking-tier">三級銀行體系</a></li>
+        <li><a href="#money-supply">貨幣供應雙重追蹤</a></li>
+        <li><a href="#credit-creation">信貸創造與收縮</a></li>
+        <li><a href="#flashcards">互動溫習閃卡</a></li>
+        <li><a href="#quiz-lab">仿真試題檢測</a></li>
+        <li><a href="#progress-center">進度碼與報告</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- 1. 考情比重與速讀指南 -->
+    <section id="exam-overview" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第一部分・應試戰略佈局</span>
+          <h2>文憑試考情比重與高頻考點速讀指南</h2>
+        </div>
+        <span class="stamp">高回報核心課題</span>
+      </div>
+
+      <p class="section-lead">第八至九課屬宏觀經濟學的必考基石。卷一甲部多項選擇題通常穩佔五至七題，題型高度結構化；卷二結構式試題則常見四至八分的綜合推算與定義應用題，考核考生對香港金融體系及存款創造機制的精準文字表達。</p>
+
+      <div class="figure-grid">
+        <div class="figure-card">
+          <span class="figure-label">卷一多項選擇題比重</span>
+          <span class="figure-value">5–7 分</span>
+          <span class="figure-delta">必考資產轉移、銀行乘數與貨幣政策</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">卷二結構式試題比重</span>
+          <span class="figure-value">4–8 分</span>
+          <span class="figure-delta">常考信貸創造四步推算與功能削弱</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">課本核心知識點總數</span>
+          <span class="figure-value">4 大模塊</span>
+          <span class="figure-delta positive">邏輯連貫，適合系統化取分</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">我的考點核對進度</span>
+          <span id="checklist-stat" class="figure-value">0 / 8</span>
+          <span class="figure-delta" id="checklist-status-note">逐項勾選以記錄複習成果</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>核心考點範疇</th>
+              <th>卷一多項選擇題高頻考法</th>
+              <th>卷二結構式試題提問方式</th>
+              <th>考評局評分準則關鍵要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>貨幣本質與四大功能</strong></td>
+              <td>辨別信用卡、支票、物業或已退出流通貨幣是否屬貨幣；分析惡性通脹下哪項功能最先受損。</td>
+              <td>解釋在嚴重通脹下，港元作為「價值儲藏」及「延期支付的標準」的功能如何受到削弱。</td>
+              <td>必須緊扣「獲普遍接受的交易媒介」；解釋功能削弱時須點出「購買力下降或波動」與「達成未來款項協議成本上升」。</td>
+            </tr>
+            <tr>
+              <td><strong>香港三級銀行體系</strong></td>
+              <td>給定存款金額及年期，判定哪類認可機構可接受該筆存款；比較金管局與三家發鈔銀行職能。</td>
+              <td>指出客戶把資金由某類機構轉存另一類機構對貨幣供應定義一、二、三的即時影響。</td>
+              <td>牢記有限制牌照銀行（定期五十萬起、任何年期）與接受存款公司（定期十萬起、不少於三個月）的雙重門檻。</td>
+            </tr>
+            <tr>
+              <td><strong>貨幣供應定義與貨幣基礎</strong></td>
+              <td>計算多項資產轉移後貨幣供應定義一、二、三的即時變動；比較貨幣基礎與貨幣供應大小。</td>
+              <td>在銀行儲備大於或小於存款的條件下，比較貨幣基礎與貨幣供應的數值關係。</td>
+              <td>緊記「銀行保險箱內的現金」不屬於公眾流通的貨幣，亦不計入銀行儲備或任何貨幣供應定義。</td>
+            </tr>
+            <tr>
+              <td><strong>銀行信貸創造與收縮</strong></td>
+              <td>求算最終最大存款額、最大貸款額、新貨幣供應或實際銀行乘數；分析公眾現金持有傾向對乘數的影響。</td>
+              <td>銀行體系出現現金存入或公眾提款，若銀行借出全部超額儲備，計算存款或貨幣供應的最終變動。</td>
+              <td>寫清最大銀行乘數、最終總儲備、最終最大總存款，並核對題目是問「總額」抑或「變動值」。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="leaf-panel">
+        <h3>速讀核對清單（點擊勾選已掌握的考點）</h3>
+        <div id="topic-checklist" class="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. 必背精準定義與萬能作答模板 -->
+    <section id="core-definitions" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第二部分・核心概念精準拆解</span>
+          <h2>貨幣精準定義、四大功能與萬能作答三部曲</h2>
+        </div>
+        <span class="stamp stamp-navy">字眼零容錯</span>
+      </div>
+
+      <div class="callout-formula">
+        <p class="callout-title">考評局標準定義：甚麼是貨幣？</p>
+        <p>貨幣是在貨品及服務的交易中，以及清償債務時<strong>獲普遍接受的交易媒介</strong>。即使某物品具備記帳或儲藏價值的功能，只要它<strong>不再獲普遍接受為交易媒介</strong>，它便不屬於貨幣（例如歷史上的貝殼、已停止流通的舊鈔、黃金或支票本身）。</p>
+      </div>
+
+      <div class="two-col-balanced">
+        <div class="leaf-panel">
+          <h3>貨幣的四大功能</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>功能名稱</th>
+                  <th>核心定義與香港實例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>交易媒介</strong></td>
+                  <td>當貨幣用於促進貨品與服務的買和賣時，它便作為交易媒介。免除物物交換所需「雙重慾望吻合」的困難，顯著減低交易成本。在香港，港元鈔票和硬幣皆屬獲普遍接受的交易媒介。</td>
+                </tr>
+                <tr>
+                  <td><strong>價值儲藏</strong></td>
+                  <td>人們出售物品換取貨幣時，無須即時購買其他物品，可把財富以貨幣形式儲藏，保存購買力留待將來使用。存於持牌銀行的定期存款及可轉讓存款證較活期存款更能發揮此功能。</td>
+                </tr>
+                <tr>
+                  <td><strong>記帳單位</strong></td>
+                  <td>當貨品、服務和生產要素的價格都以貨幣表示時，貨幣便作為記帳單位。在香港，物品的價格普遍以港元表示，方便比較不同物品的相對價值。</td>
+                </tr>
+                <tr>
+                  <td><strong>延期支付的標準</strong></td>
+                  <td>貨幣作為量度及清償將來款項（例如借貸還款、租金合約、分期付款）的標準。需要貨幣購買力保持相對穩定。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>萬能作答三部曲（通脹對貨幣功能的影響）</h3>
+          <p class="section-lead">當卷二問及「出現嚴重通脹或惡性通脹時，如何影響貨幣的功能」或「該物品是否仍屬貨幣」，請按以下三步嚴謹作答：</p>
+          <div class="callout-note" style="margin-top: var(--space-md);">
+            <p class="callout-title">第一步：指出購買力變動</p>
+            <p>當出現通脹時，一般物價水平持續上升，貨幣的<strong>實質價值（購買力）會下降</strong>；在惡性通脹下，貨幣的購買力更會大幅下降且急劇波動。</p>
+          </div>
+          <div class="callout-note" style="margin-top: var(--space-sm);">
+            <p class="callout-title">第二步：緊扣對應功能機制</p>
+            <p><strong>價值儲藏功能被削弱：</strong>以貨幣形式保存的財富其購買力不斷縮水，人們不願持有貨幣儲藏財富。<br><strong>延期支付的標準功能被削弱：</strong>當貨幣購買力大幅波動時，交易雙方就未來款項達成協議的成本上升，部分人可能會拒絕採用貨幣作為延遲支付的標準。</p>
+          </div>
+          <div class="callout-trap" style="margin-top: var(--space-sm);">
+            <p class="callout-title">第三步：常見判斷陷阱提示</p>
+            <p>若題目問「出現高通脹後，港元是否仍是貨幣？」，切記回答「是」——只要人們仍然普遍接受港元作為交易媒介，即使其價值儲藏及延期支付標準功能被削弱，它<strong>仍然屬於貨幣</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaf-panel">
+        <h3>互動概念辨析：貨幣的價值種類與常見混淆項目</h3>
+        <div class="seg-bar" role="group" aria-label="概念辨析選擇">
+          <button type="button" class="seg-btn active" onclick="selectConceptTab('nominal', this)">名義價值與實質價值</button>
+          <button type="button" class="seg-btn" onclick="selectConceptTab('intrinsic', this)">內在價值</button>
+          <button type="button" class="seg-btn" onclick="selectConceptTab('creditcard', this)">信用卡與支票</button>
+          <button type="button" class="seg-btn" onclick="selectConceptTab('qualities', this)">優良貨幣七大特質</button>
+        </div>
+        <div id="concept-detail-box" class="callout-note" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- 3. 香港三級銀行體系與中央銀行職能 -->
+    <section id="banking-tier" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第三部分・香港金融體系架構</span>
+          <h2>香港接受存款機構三級制判定與互動檢測器</h2>
+        </div>
+        <span class="stamp">必考數值門檻</span>
+      </div>
+
+      <p class="section-lead">香港實施接受存款機構（認可機構）三級制，分為持牌銀行、有限制牌照銀行及接受存款公司。選擇題最常測試不同存款金額與存款期是否符合各類機構的法定門檻。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>持牌銀行</th>
+              <th>有限制牌照銀行</th>
+              <th>接受存款公司</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>機構數目（截至 2024 年 3 月）</strong></td>
+              <td class="num-cell">150 家</td>
+              <td class="num-cell">16 家</td>
+              <td class="num-cell">11 家</td>
+            </tr>
+            <tr>
+              <td><strong>最低資本要求</strong></td>
+              <td class="num-cell">港幣 3 億元</td>
+              <td class="num-cell">港幣 1 億元</td>
+              <td class="num-cell">港幣 2,500 萬元</td>
+            </tr>
+            <tr>
+              <td><strong>可接受的存款種類</strong></td>
+              <td>任何種類（活期、儲蓄及定期存款）</td>
+              <td>只可接受定期存款</td>
+              <td>只可接受定期存款</td>
+            </tr>
+            <tr>
+              <td><strong>定期存款最低金額</strong></td>
+              <td>任何金額</td>
+              <td>不少於港幣 50 萬元</td>
+              <td>不少於港幣 10 萬元</td>
+            </tr>
+            <tr>
+              <td><strong>定期存款最短存款期</strong></td>
+              <td>任何存款期</td>
+              <td>任何存款期</td>
+              <td>不少於 3 個月</td>
+            </tr>
+            <tr>
+              <td><strong>主要業務定位</strong></td>
+              <td>提供零售及批發銀行服務（兼商業銀行與商人銀行功能）</td>
+              <td>只從事批發銀行服務（只擔當商人銀行功能）</td>
+              <td>接受存款並提供貸款，不提供大部分其他銀行服務</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="leaf-panel">
+          <h3>互動判定器：哪類機構可接受這筆存款？</h3>
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="tier-dep-type">存款種類</label>
+              <select id="tier-dep-type" class="select-control" onchange="evaluateBankTier()">
+                <option value="time">定期存款</option>
+                <option value="demand">活期存款</option>
+                <option value="savings">儲蓄存款</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="tier-amount">存款金額（港元）</label>
+              <input id="tier-amount" type="number" min="0" step="10000" value="500000" class="input-control" oninput="evaluateBankTier()">
+            </div>
+            <div class="field-group" style="flex: 1 1 140px;">
+              <label class="field-label" for="tier-months">存款期（個月）</label>
+              <input id="tier-months" type="number" min="0" step="0.5" value="2" class="input-control" oninput="evaluateBankTier()">
+            </div>
+          </div>
+
+          <div class="seg-bar" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-subtle" onclick="loadTierPreset('time', 500000, 2)">載入舊試題：50萬・2個月定期</button>
+            <button type="button" class="btn btn-subtle" onclick="loadTierPreset('time', 200000, 6)">情境：20萬・6個月定期</button>
+            <button type="button" class="btn btn-subtle" onclick="loadTierPreset('savings', 800000, 0)">情境：80萬儲蓄存款</button>
+          </div>
+
+          <div id="tier-result-grid" class="figure-grid"></div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>香港的中央銀行功能負責機構</h3>
+          <p class="section-lead" style="margin-bottom: var(--space-sm);">香港沒有單一的中央銀行，相關職能由多間機構分擔：</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>中央銀行功能</th>
+                  <th>香港負責機構</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>發行貨幣</td>
+                  <td>硬幣及十元紙幣由<strong>香港金融管理局</strong>發行；其餘紙幣由<strong>滙豐、渣打、中銀香港</strong>三家發鈔銀行發行。</td>
+                </tr>
+                <tr>
+                  <td>作為最後貸款者及監管認可機構</td>
+                  <td><strong>香港金融管理局</strong>（亦任政府金融顧問，並透過外匯基金管官方儲備及執行貨幣政策以維持聯繫匯率穩定）。</td>
+                </tr>
+                <tr>
+                  <td>作為政府的銀行家</td>
+                  <td><strong>庫務署</strong>及數家商業銀行負責收取和支付款項。</td>
+                </tr>
+                <tr>
+                  <td>作為結算所</td>
+                  <td><strong>香港銀行同業結算有限公司</strong>（金管局與香港銀行公會共同擁有）。</td>
+                </tr>
+                <tr>
+                  <td>保管現金儲備</td>
+                  <td><strong>不適用</strong>（香港並無針對現金儲備的規定；金融機構自行保管其流動資產）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">註：香港金融管理局於 2023 年建議把銀行三級制簡化為二級制，將接受存款公司併入有限制牌照銀行。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. M1/M2/M3 資產轉移雙重追蹤法與貨幣基礎 -->
+    <section id="money-supply" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第四部分・貨幣供應統計與資產轉移</span>
+          <h2>貨幣供應定義一至三、貨幣基礎及資產轉移雙重追蹤法</h2>
+        </div>
+        <span class="stamp stamp-navy">先扣後加防陷阱</span>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="schematic-box">
+          <h3>貨幣供應定義一、二、三嵌套結構圖</h3>
+          <svg viewBox="0 0 640 280" width="100%" role="img" aria-label="貨幣供應定義一、定義二與定義三的包含關係圖">
+            <!-- M3 outer box -->
+            <rect x="12" y="16" width="616" height="248" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+            <text x="28" y="44" fill="var(--primary)" font-size="15" font-weight="700">貨幣供應定義三 (M3) ＝ M2 ＋ 有限制牌照銀行及接受存款公司的定期存款與公眾持有可轉讓存款證</text>
+            <text x="28" y="66" fill="var(--tertiary)" font-size="13" font-weight="600">最廣義的貨幣供應，包含較多流動性較低、較能發揮價值儲藏功能的資產 (TR+D + NCDR+D)</text>
+
+            <!-- M2 middle box -->
+            <rect x="28" y="84" width="584" height="164" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="44" y="110" fill="var(--primary)" font-size="15" font-weight="700">貨幣供應定義二 (M2) ＝ M1 ＋ 持牌銀行的儲蓄存款 (SL)、定期存款 (TL) 及公眾持有可轉讓存款證 (NCDL)</text>
+
+            <!-- M1 inner box -->
+            <rect x="44" y="130" width="552" height="100" rx="2" fill="var(--primary)" />
+            <text x="64" y="162" fill="var(--on-primary)" font-size="16" font-weight="700">貨幣供應定義一 (M1) ＝ 公眾持有的法定貨幣 (Cp) ＋ 存於持牌銀行的活期存款 (DL)</text>
+            <text x="64" y="188" fill="var(--title-lede)" font-size="13">流動性最高的資產，最能直接發揮交易媒介功能；支票帳戶即屬活期存款。</text>
+            <text x="64" y="212" fill="var(--title-brass)" font-size="13" font-weight="600">緊記：由認可機構（銀行）互相持有的可轉讓存款證並不計算在內，僅限「由公眾持有」。</text>
+          </svg>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>貨幣基礎與貨幣供應的關係</h3>
+          <p>比較兩者定義：<strong>貨幣基礎 (M0) ＝ 公眾流通的貨幣 (Cp) ＋ 銀行儲備 (R)</strong>；而 <strong>貨幣供應 (MS) ＝ 公眾流通的貨幣 (Cp) ＋ 銀行存款 (D)</strong>。兩者同樣包含 <code>Cp</code>，因此大小完全取決於 <code>R</code> 與 <code>D</code> 的比較：</p>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>條件</th>
+                  <th>結果</th>
+                  <th>香港考試常見解釋</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>銀行儲備 &gt; 存款</td>
+                  <td><strong>M0 &gt; MS</strong></td>
+                  <td>活期存款一般不附利息，公眾較少將現金存入活期帳户；若僅考慮 M1，銀行總儲備可能高於活期存款，令 M0 &gt; M1。</td>
+                </tr>
+                <tr>
+                  <td>銀行儲備 ＝ 存款</td>
+                  <td><strong>M0 ＝ MS</strong></td>
+                  <td>出現於百分之百儲備銀行制度下，銀行將全部存款作儲備而不放貸。</td>
+                </tr>
+                <tr>
+                  <td>銀行儲備 &lt; 存款</td>
+                  <td><strong>M0 &lt; MS</strong></td>
+                  <td>部分儲備制度下，銀行無須用一元儲備支持一元存款，故總儲備一般小於包含所有存款的廣義貨幣供應 (M2、M3)。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaf-panel">
+        <h3>資產轉移雙重追蹤模擬器（即時測試轉帳對 M1、M2、M3 的影響）</h3>
+        <p class="section-lead" style="margin-bottom: var(--space-md);">作答資產轉移題時，必須同步追蹤「資金從哪裏流出（減項）」以及「資金流入哪裏（加項）」。先別急著背結論，用下方模擬器即時驗證每一筆轉帳的淨變動：</p>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group" style="flex: 1 1 240px;">
+            <label class="field-label" for="asset-from">資金轉出項目（減項）</label>
+            <select id="asset-from" class="select-control" onchange="computeAssetTransfer()">
+              <option value="cp">公眾持有的現金 (Cp)</option>
+              <option value="dl">持牌銀行活期存款 (DL)</option>
+              <option value="sl" selected>持牌銀行儲蓄存款 (SL)</option>
+              <option value="tl">持牌銀行定期存款 (TL)</option>
+              <option value="ncdl">持牌銀行公眾持有可轉讓存款證 (NCDL)</option>
+              <option value="trd">有限制牌照銀行／接受存款公司定期存款 (TR+D)</option>
+              <option value="ncdrd">有限制牌照銀行／接受存款公司可轉讓存款證 (NCDR+D)</option>
+              <option value="outside">非貨幣供應項目（如銀行保險箱現金／股票／外幣）</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 1 1 240px;">
+            <label class="field-label" for="asset-to">資金轉入項目（加項）</label>
+            <select id="asset-to" class="select-control" onchange="computeAssetTransfer()">
+              <option value="cp">公眾持有的現金 (Cp)</option>
+              <option value="dl">持牌銀行活期存款 (DL)</option>
+              <option value="sl">持牌銀行儲蓄存款 (SL)</option>
+              <option value="tl">持牌銀行定期存款 (TL)</option>
+              <option value="ncdl">持牌銀行公眾持有可轉讓存款證 (NCDL)</option>
+              <option value="trd">有限制牌照銀行／接受存款公司定期存款 (TR+D)</option>
+              <option value="ncdrd" selected>有限制牌照銀行／接受存款公司可轉讓存款證 (NCDR+D)</option>
+              <option value="outside">非貨幣供應項目（如銀行保險箱現金／股票／外幣）</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 0 1 160px;">
+            <label class="field-label" for="asset-amount">轉移金額（萬元）</label>
+            <input id="asset-amount" type="number" min="1" step="1" value="10" class="input-control" oninput="computeAssetTransfer()">
+          </div>
+        </div>
+
+        <div class="seg-bar" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-subtle" onclick="loadTransferPreset('sl', 'ncdrd', 10)">經典例題拆解 1：儲蓄轉買接受存款公司存款證（10萬）</button>
+          <button type="button" class="btn btn-subtle" onclick="loadTransferPreset('sl', 'outside', 10)">經典例題拆解 2：儲蓄提現放入銀行保險箱（10萬）</button>
+          <button type="button" class="btn btn-subtle" onclick="loadTransferPreset('dl', 'tl', 20)">活期存款轉作持牌銀行定期（20萬）</button>
+          <button type="button" class="btn btn-subtle" onclick="loadTransferPreset('cp', 'dl', 15)">公眾將現金存入活期帳户（15萬）</button>
+        </div>
+
+        <div class="figure-grid" id="transfer-result-cards"></div>
+        <div id="transfer-explanation" class="callout-note" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- 5. 銀行信貸創造與收縮 -->
+    <section id="credit-creation" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第五部分・存款倍增機制與資產負債表推演</span>
+          <h2>銀行信貸創造與收縮：四步答題模板與互動資產負債表</h2>
+        </div>
+        <span class="stamp">卷一卷二雙料王牌</span>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="leaf-panel">
+          <h3>卷二結構式試題：四步標準推算模板</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>步驟</th>
+                  <th>核心公式與演算邏輯</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>第一步：求最大銀行乘數</strong></td>
+                  <td><code>最大銀行乘數 ＝ 1 ÷ 法定儲備比率</code>（例如法定儲備比率為 25% 時，乘數為 4；若為 20%，乘數為 5）。</td>
+                </tr>
+                <tr>
+                  <td><strong>第二步：求最終總儲備</strong></td>
+                  <td>計算存提款完結後的總儲備 <code>R'</code>：顧客存入現金則儲備直接增加；顧客提款手頭持有，則銀行儲備減少相應金額；央行向公眾發售債券亦會抽走銀行儲備。</td>
+                </tr>
+                <tr>
+                  <td><strong>第三步：求新最大總存款</strong></td>
+                  <td><code>新最大總存款 D' ＝ 最終總儲備 R' × 最大銀行乘數</code>（假設銀行借出全部超額儲備且沒有現金漏損）。</td>
+                </tr>
+                <tr>
+                  <td><strong>第四步：核對目標答案</strong></td>
+                  <td>若題目問「存款增加的最大可能值」，須計算 <code>ΔD ＝ D' － 原初存款</code>（快捷法：<code>ΔE × 最大銀行乘數</code>，僅適用於原初無超額儲備之現金存入）；若問「最終貨幣供應」，緊記計算 <code>公眾最終持有現金 Cp' ＋ 最終總存款 D'</code>！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout-trap">
+          <p class="callout-title">考評局三大高頻扣分陷阱</p>
+          <p><strong>陷阱一：把「新總存款」誤當「存款增加值」</strong><br>例題中原本已有 1,600 百萬元存款，存入 100 百萬元後新最大總存款為 2,000 百萬元。若題目問「存款增加的最大可能值」，答案應為 <strong>＋400 百萬元</strong>，切勿直填 2,000 百萬元。</p>
+          <p style="margin-top: var(--space-sm);"><strong>陷阱二：忽略原初已存在的「超額儲備」</strong><br>當題目顯示「總儲備大於法定儲備」，即使銀行沒有收到新存款，只要它決定借出全部原初超額儲備，存款亦會擴張！故必須使用「總儲備法」推算最終最大總存款，最為穩妥。</p>
+          <p style="margin-top: var(--space-sm);"><strong>陷阱三：求貨幣供應時漏計公眾手持現金</strong><br>公眾提款並手頭持有，令銀行儲備下降及引發信貸收縮，但該筆已提取並由公眾持有的現金本身仍計入 <code>Cp</code>！計算最終貨幣供應必須加回。</p>
+        </div>
+      </div>
+
+      <div class="leaf-panel">
+        <h3>互動信貸創造與收縮資產負債表推演實驗室（單位：百萬元）</h3>
+        <p class="section-lead" style="margin-bottom: var(--space-md);">可自訂原初銀行體系參數，或一鍵載入歷屆公開試經典題型，即時觀察資產負債表左右兩方與貨幣供應的四步變化。</p>
+
+        <div class="seg-bar" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="loadCreditPreset('basic25')">基礎例題：無超額儲備・新存現金 100 百萬</button>
+          <button type="button" class="btn btn-primary" onclick="loadCreditPreset('dse2013')">進階例題：含超額儲備 160 百萬・提款 100 百萬</button>
+          <button type="button" class="btn btn-primary" onclick="loadCreditPreset('dse2020')">2020 實戰題：公眾全數存入 10 百萬現金</button>
+        </div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group" style="flex: 1 1 140px;">
+            <label class="field-label" for="bs-deposit">原初總存款 (D0)</label>
+            <input id="bs-deposit" type="number" min="10" step="10" value="1200" class="input-control" oninput="computeCreditCreation()">
+          </div>
+          <div class="field-group" style="flex: 1 1 140px;">
+            <label class="field-label" for="bs-reserve">原初總儲備 (R0)</label>
+            <input id="bs-reserve" type="number" min="1" step="10" value="400" class="input-control" oninput="computeCreditCreation()">
+          </div>
+          <div class="field-group" style="flex: 1 1 140px;">
+            <label class="field-label" for="bs-rrr">法定儲備比率 (%)</label>
+            <input id="bs-rrr" type="number" min="5" max="100" step="5" value="20" class="input-control" oninput="computeCreditCreation()">
+          </div>
+          <div class="field-group" style="flex: 1 1 140px;">
+            <label class="field-label" for="bs-cp">公眾原持現金 (Cp0)</label>
+            <input id="bs-cp" type="number" min="0" step="10" value="200" class="input-control" oninput="computeCreditCreation()">
+          </div>
+          <div class="field-group" style="flex: 1 1 180px;">
+            <label class="field-label" for="bs-action">銀行體系面對的衝擊</label>
+            <select id="bs-action" class="select-control" onchange="computeCreditCreation()">
+              <option value="deposit_cash">公眾將手頭現金存入銀行</option>
+              <option value="withdraw_cash" selected>公眾提取現金並手頭持有</option>
+              <option value="cb_buy">中央銀行向銀行買入債券（注入儲備）</option>
+              <option value="cb_sell">中央銀行向銀行出售債券（抽走儲備）</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 1 1 130px;">
+            <label class="field-label" for="bs-shock">變動金額</label>
+            <input id="bs-shock" type="number" min="0" step="10" value="100" class="input-control" oninput="computeCreditCreation()">
+          </div>
+        </div>
+
+        <div id="credit-warning" class="inline-msg err" style="display: none;"></div>
+
+        <div class="bs-grid" style="margin-top: var(--space-md);">
+          <div class="bs-card" id="bs-before-card"></div>
+          <div class="bs-card" id="bs-after-card"></div>
+        </div>
+
+        <div class="figure-grid" id="credit-kpi-grid" style="margin-top: var(--space-md);"></div>
+
+        <div id="credit-steps-box" class="callout-formula" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- 6. 互動閃卡 -->
+    <section id="flashcards" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第六部分・主動回想與死穴掃雷</span>
+          <h2>考點互動閃卡（評分準則關鍵字對照魔鬼失分陷阱）</h2>
+        </div>
+        <span class="stamp" id="fc-mastery-badge">已掌握 0 / 12 張</span>
+      </div>
+
+      <p class="section-lead">正面展示考場關鍵提問；點擊卡片翻轉至背面，即時核對考評局評分準則必寫得分字眼，並揪出高危扣分陷阱。每掌握一張閃卡均會累積進度，全部完成更有慶祝鼓勵。</p>
+
+      <div class="controls-row">
+        <div class="seg-bar" role="group" aria-label="閃卡篩選模式">
+          <button type="button" class="seg-btn active" onclick="setFlashcardFilter('all', this)">全部閃卡 (12)</button>
+          <button type="button" class="seg-btn" onclick="setFlashcardFilter('unmastered', this)">只看未掌握／需重溫</button>
+        </div>
+        <div style="margin-left: auto; display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">
+            <i data-lucide="chevron-left" aria-hidden="true"></i>
+            上一張
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">
+            下一張
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div id="flashcard-card" class="flashcard-card" tabindex="0" role="button" aria-pressed="false" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+          <div class="flashcard-meta">
+            <span id="fc-category" class="stamp stamp-navy">類別</span>
+            <span id="fc-counter" class="stamp">第 1 / 12 張</span>
+          </div>
+
+          <div id="fc-front-view">
+            <span class="section-kicker">正面提問（點擊卡片或按空白鍵翻轉）</span>
+            <p id="fc-question" class="flashcard-front-q"></p>
+          </div>
+
+          <div id="fc-back-view" style="display: none;">
+            <div class="flashcard-back-grid">
+              <div class="callout-note">
+                <p class="callout-title">評分準則必中得分關鍵字</p>
+                <p id="fc-answer"></p>
+                <div id="fc-keywords" class="flashcard-pill-list"></div>
+              </div>
+              <div class="callout-trap">
+                <p class="callout-title">考評局魔鬼失分陷阱</p>
+                <p id="fc-trap"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-meta">
+            <span id="fc-flip-hint" style="font-size: 0.875rem; color: var(--on-surface-variant);">提示：先在腦海組織兩句完整作答，再翻面核對得分字眼。</span>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-subtle" onclick="markFlashcard(false)">標記需重溫</button>
+              <button type="button" class="btn btn-positive" onclick="markFlashcard(true)">
+                <i data-lucide="check" aria-hidden="true"></i>
+                已完全掌握
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DSE 仿真試題檢測 -->
+    <section id="quiz-lab" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第七部分・模擬評核與即時診斷</span>
+          <h2>文憑試仿真多項選擇題與結構式試題檢測</h2>
+        </div>
+        <span class="stamp stamp-navy" id="quiz-score-stamp">目前總分：0 / 12</span>
+      </div>
+
+      <h3>甲部：多項選擇題實戰檢測（共 8 題）</h3>
+      <p class="section-lead">選取你認為正確的選項，系統會即時核對答案並提供考評局拆題理據。</p>
+      <div id="mc-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+
+      <h3 style="margin-top: var(--space-lg);">乙部：結構式試題計算與關鍵字分析檢測（共 4 題）</h3>
+      <p class="section-lead">第 1 至 2 題為數值計算題，輸入數值後可即時檢測有否墜入「未扣除原初存款」或「漏計公眾現金」陷阱；第 3 至 4 題為文字論述題，輸入作答後系統會比對評分準則核心關鍵字。</p>
+      <div id="lq-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+    </section>
+
+    <!-- 8. 進度碼與學習報告中心 -->
+    <section id="progress-center" class="study-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">第八部分・跨裝置備份與師生匯報</span>
+          <h2>一鍵生成與貼上進度碼及學習報告匯出</h2>
+        </div>
+        <span class="stamp stamp-positive">自動儲存在本筆記本中</span>
+      </div>
+
+      <div class="two-col-balanced">
+        <div class="leaf-panel">
+          <h3>一鍵生成與貼上進度碼</h3>
+          <p class="section-lead" style="margin-bottom: var(--space-md);">除自動保存外，你亦可把目前所有核對清單、閃卡掌握狀態及試題得分匯出成一串專屬進度碼，方便在不同裝置貼上恢復。</p>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="student-name">學生姓名／班別（選填，將附於報告內）</label>
+            <input id="student-name" type="text" class="input-control" placeholder="例如：中六甲班 陳大文" oninput="updateStudentName(this.value)">
+          </div>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="generateAndCopyCode()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              一鍵生成並複製進度碼
+            </button>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-sm);">
+            <label class="field-label" for="progress-code-box">進度碼文字欄（可在此檢視或貼上舊進度碼）</label>
+            <textarea id="progress-code-box" class="textarea-control" placeholder="點擊上方按鈕生成進度碼，或在此貼上已儲存的進度碼後按「匯入進度碼」。"></textarea>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-secondary" onclick="importProgressCode()">
+              <i data-lucide="upload" aria-hidden="true"></i>
+              匯入進度碼恢復紀錄
+            </button>
+            <button type="button" id="reset-progress-btn" class="btn btn-subtle" onclick="resetAllProgress(this)">重設全部進度</button>
+          </div>
+          <div id="code-feedback-msg" class="inline-msg info" style="display: none; margin-top: var(--space-sm);"></div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>一鍵複製或下載報告給老師</h3>
+          <p class="section-lead" style="margin-bottom: var(--space-md);">系統會按你的作答表現自動整理溫習摘要與弱項建議，方便直接複製透過電子訊息傳送給老師查閱。</p>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="teacher-report-preview">給老師的溫習進度報告預覽</label>
+            <textarea id="teacher-report-preview" class="textarea-control" readonly style="min-height: 210px;"></textarea>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" onclick="copyTeacherReport()">
+              <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              一鍵複製報告給老師
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadTeacherReport()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              下載純文字報告
+            </button>
+          </div>
+          <div id="report-feedback-msg" class="inline-msg info" style="display: none; margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <footer class="source-footer">
+        <p>資料依據與考綱參考：香港中學文憑試經濟科課程及評估指引、第六冊第八至九課課本內容（含香港金融管理局 2024 年 3 月接受存款機構統計）、歷屆文憑試試題及評卷參考（包括 2013、2020、2024 年相關考核重點）。</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       1. 核心資料集（100% 繁體中文考評局專業用語，使用反引號避免引號衝突）
+       ===================================================================== */
+    const TOPIC_CHECKLIST = [
+      { id: `chk_def`, title: `貨幣本質：「獲普遍接受的交易媒介」` },
+      { id: `chk_func`, title: `四大功能及高通脹削弱價值儲藏與延期支付標準` },
+      { id: `chk_tier`, title: `香港三級銀行體系金額與存款期雙門檻判定` },
+      { id: `chk_cb`, title: `香港金融管理局與三家發鈔銀行的中央銀行職能分工` },
+      { id: `chk_ms`, title: `貨幣供應定義一、二、三組成公式及嵌套包含關係` },
+      { id: `chk_m0`, title: `貨幣基礎與貨幣供應大小比較（儲備與存款比較）` },
+      { id: `chk_transfer`, title: `資產轉移雙重追蹤法及銀行保險箱現金陷阱` },
+      { id: `chk_credit`, title: `信貸創造與收縮四步推演（含超額儲備與公眾提款）` }
+    ];
+
+    const CONCEPT_TABS = {
+      nominal: {
+        title: `名義價值與實質價值`,
+        body: `<strong>貨幣的名義價值（面值）</strong>由其面額決定，例如一張百元港幣鈔票的面值永遠是港幣一百元。<br><strong>貨幣的實質價值（購買力）</strong>是指貨幣能購買的貨品及服務數量，與一般物價水平呈<strong>反向關係</strong>。當出現通脹令一般物價水平上升時，貨幣的實質價值會下降。`
+      },
+      intrinsic: {
+        title: `內在價值`,
+        body: `<strong>貨幣的內在價值</strong>是指貨幣用作交易媒介以外的用途時的價值（例如金幣所含黃金的金屬價值）。現代法定紙幣與硬幣（如十元紙幣）的內在價值通常遠低於其名義價值。`
+      },
+      creditcard: {
+        title: `常見混淆：信用卡與支票並非貨幣`,
+        body: `<strong>信用卡不是貨幣：</strong>使用信用卡購物只是延遲付款的信用安排，刷卡一刻並未真正結算貨幣，持卡人最終仍須動用銀行存款或現金清還卡數。不過，信用卡普及會減少公眾持有現金的需要，從而令<strong>實際銀行乘數上升</strong>。<br><strong>支票不是貨幣：</strong>支票只是指示銀行從活期存款帳户轉帳的書面指令；計入貨幣供應定義一的是背後存於持牌銀行的<strong>活期存款</strong>本身。`
+      },
+      qualities: {
+        title: `優良貨幣應具備的七大特質`,
+        body: `考評局要求掌握的七項優良貨幣特質：<strong>（一）獲普遍接受、（二）可分割、（三）耐用、（四）便於攜帶、（五）同質、（六）稀少、（七）價值穩定</strong>。其中「獲普遍接受」是任何物品成為貨幣的最核心前提。`
+      }
+    };
+
+    const FLASHCARDS_DATA = [
+      {
+        id: `fc1`,
+        category: `貨幣定義與功能`,
+        question: `出現惡性通脹時，許多商店拒收某國貨幣作為分期付款工具，它是否不再屬於貨幣？`,
+        answer: `不一定。須視乎該貨幣是否仍然「獲普遍接受為交易媒介」。若人們在日常買賣中仍普遍接受它作即時交易媒介，它依然屬於貨幣，只是其「延期支付的標準」及「價值儲藏」功能被嚴重削弱。`,
+        keywords: [`獲普遍接受`, `交易媒介`, `價值儲藏被削弱`, `延期支付的標準`],
+        trap: `切勿因為「價值儲藏或延期支付功能受損」便誤判該貨幣失去貨幣資格！貨幣的唯一決定性定義是「獲普遍接受的交易媒介」。`
+      },
+      {
+        id: `fc2`,
+        category: `貨幣功能作答`,
+        question: `試解釋為何當一般物價水平大幅波動時，貨幣作為「延期支付的標準」的功能會被削弱。`,
+        answer: `當貨幣的購買力大幅波動時，交易雙方難以準確估算未來款項的實質價值，就未來款項達成協議的成本便會上升。結果，部分人可能會拒絕採用貨幣作為延遲支付的標準。`,
+        keywords: [`購買力大幅波動`, `未來款項`, `達成協議的成本上升`],
+        trap: `只寫「大家不想收錢」會失分！必須明確指出「就未來款項達成協議的成本上升」或「無法預知未來購買力」。`
+      },
+      {
+        id: `fc3`,
+        category: `三級銀行體系`,
+        question: `瑪姬計劃在香港存入港幣 500,000 元，存款期為兩個月，哪些認可機構可接受這筆存款？`,
+        answer: `只有持牌銀行和有限制牌照銀行可以接受。持牌銀行可接受任何金額及存款期的存款；有限制牌照銀行接受不少於 50 萬元的定期存款且不設存款期下限；接受存款公司則要求存款期不少於 3 個月。`,
+        keywords: [`持牌銀行`, `有限制牌照銀行`, `定期不少於50萬元`, `接受存款公司須至少3個月`],
+        trap: `看清存款期！50 萬元雖然滿足接受存款公司的「不少於 10 萬元」金額要求，但「兩個月」少於其「不少於 3 個月」的最短存款期限制！`
+      },
+      {
+        id: `fc4`,
+        category: `香港中央銀行職能`,
+        question: `在香港，紙幣和硬幣分別由甚麼機構發行？香港有沒有法定現金儲備比率規定？`,
+        answer: `硬幣及十元紙幣由香港金融管理局發行；其他面額紙幣（如二十元至一千元）由三家發鈔銀行（滙豐、渣打、中銀香港）發行。另外，香港並無針對現金儲備的規定，金融機構自行保管流動資產。`,
+        keywords: [`硬幣及十元紙幣由金管局發行`, `三家發鈔銀行`, `無現金儲備規定`],
+        trap: `誤以為全部紙幣都由發鈔銀行發行（漏了十元紙幣由金管局發行），或誤以為金管局強制規定銀行保留固定百分比現金儲備。`
+      },
+      {
+        id: `fc5`,
+        category: `貨幣供應定義`,
+        question: `由持牌銀行發行並由「另一間持牌銀行」持有的可轉讓存款證，應否計入貨幣供應定義二？`,
+        answer: `不應計入。只有由「公眾持有」的持牌銀行可轉讓存款證才會計入貨幣供應定義二及定義三；由銀行或其他認可機構持有的存款證須剔除。`,
+        keywords: [`僅限由公眾持有`, `不計入銀行互相持有部分`],
+        trap: `題目常故意混入「銀行購入可轉讓存款證」作干擾選項。見到「銀行持有」即剔除出貨幣供應！`
+      },
+      {
+        id: `fc6`,
+        category: `資產轉移雙重追蹤`,
+        question: `黃先生從儲蓄帳户提取 20 萬元現金，一半買入接受存款公司可轉讓存款證，另一半鎖進銀行保險箱。貨幣供應定義一、二、三有何即時變動？`,
+        answer: `定義一不變（未動用公眾現金或活期存款）；定義二減少 20 萬元（儲蓄存款減少 20 萬）；定義三減少 10 萬元（儲蓄減 20 萬、接受存款公司存款證增 10 萬，而保險箱內 10 萬現金不屬公眾流通貨幣）。`,
+        keywords: [`定義一不變`, `定義二減20萬`, `定義三減10萬`, `保險箱現金不屬公眾流通`],
+        trap: `超級陷阱：放進「銀行保險箱」的現金既不再在公眾手中流通，亦不屬於銀行的存款或儲備！因此不能當作公眾持有貨幣！`
+      },
+      {
+        id: `fc7`,
+        category: `貨幣基礎與貨幣供應`,
+        question: `在甚麼條件下，某經濟的貨幣基礎 (M0) 會大於其貨幣供應定義一 (M1)？`,
+        answer: `兩者均包含公眾流通的貨幣 (Cp)。當銀行總儲備 (R) 大於存於持牌銀行的活期存款 (DL) 時，M0 便會大於 M1。原因是活期存款一般不附利息，人們較少將資金存入活期帳户。`,
+        keywords: [`同含Cp`, `銀行儲備大於活期存款`, `活期存款不附利息`],
+        trap: `切勿籠統背誦「M0 永遠小於 MS」！該結論僅在考慮包含所有類型存款的廣義貨幣供應 (M2、M3) 時才一般成立；對比 M1 時，M0 經常大於 M1。`
+      },
+      {
+        id: `fc8`,
+        category: `銀行乘數決定因素`,
+        question: `為何「信用卡的使用日漸普及」會令實際銀行乘數上升？`,
+        answer: `信用卡普及使公眾日常交易減少依賴現金，公眾傾向持有較少現金（現金漏損率下降），更多資金留在銀行體系內用作儲備並透過放貸循環創造存款，因此實際銀行乘數上升。`,
+        keywords: [`減少現金持有傾向`, `現金漏損下降`, `資金留在銀行體系`],
+        trap: `常犯錯誤是誤以為「調低銀行存款利率」會令乘數上升——其實存款利率下降會令公眾傾向提取現金手頭持有，反而拉低實際乘數！`
+      },
+      {
+        id: `fc9`,
+        category: `信貸創造公式與計算`,
+        question: `某無超額儲備銀行體系總儲備 400 百萬、存款 1,600 百萬。若存入 100 百萬現金並借盡超額儲備，問「存款增加的最大可能值」是多少？`,
+        answer: `法定儲備比率為 400 ÷ 1,600 ＝ 25%，最大銀行乘數 ＝ 4。新總儲備為 500 百萬，新最大總存款 ＝ 2,000 百萬。存款增加的最大可能值 ＝ 2,000 － 1,600 ＝ ＋400 百萬元。`,
+        keywords: [`乘數為4`, `新總存款2000百萬`, `減原存款1600百萬`, `增加值400百萬`],
+        trap: `題目問「增加的最大可能值」，而非「新最大總存款」！直接寫 2,000 百萬會全扣或重扣步驟分。`
+      },
+      {
+        id: `fc10`,
+        category: `信貸收縮與貨幣供應`,
+        question: `公眾從銀行提取 100 百萬現金並手頭持有，假設原有超額儲備為 160 百萬（法定儲備比率 20%），為何最終貨幣供應反而可能上升？`,
+        answer: `提款雖令總儲備由 400 百萬跌至 300 百萬，但由於銀行原本持有未借出的 160 百萬超額儲備，在乘數 5 下新最大總存款達 1,500 百萬（較原本 1,200 百萬高），加上公眾持有現金增至 300 百萬，總貨幣供應由 1,400 百萬升至 1,800 百萬。`,
+        keywords: [`原儲備含超額儲備`, `新總儲備300百萬`, `加回公眾手頭現金`, `最終貨幣供應1800百萬`],
+        trap: `切勿一見「公眾提款」便機械式認定「貨幣供應必定下跌」！必須計算原本未借出的超額儲備是否足以抵銷甚至超越提款造成的收縮。`
+      },
+      {
+        id: `fc11`,
+        category: `中央銀行公開市場操作`,
+        question: `當中央銀行向公眾「發售政府債券」，而同時公眾收入增加，貨幣市場的均衡利率與貨幣數量有何變動？`,
+        answer: `公眾收入增加使貨幣需求上升（貨幣需求曲線右移）；央行向公眾售債抽走資金，令貨幣供應減少（貨幣供應曲線左移）。兩者共同推動均衡利率必定上升，而均衡貨幣數量則可能增加或減少（不確定）。`,
+        keywords: [`貨幣需求右移`, `貨幣供應左移`, `利率必定上升`, `貨幣數量不定`],
+        trap: `緊記「雙線同時移動」口訣：一條使數量增、一條使數量減，數量變動必然不確定；但兩者同時推高利率，故利率必定上升！`
+      },
+      {
+        id: `fc12`,
+        category: `收縮性貨幣政策與通脹`,
+        question: `下列何者屬收縮性貨幣政策？另外，當出現非預期通脹時，哪一方會得益？`,
+        answer: `「增加貼現率」屬收縮性貨幣政策（增加商業銀行向央行借貸成本，收緊信貸）；而增加薪俸稅率屬緊縮性財政政策。當出現非預期通脹時，債務人及固定名義租金租客等支付固定名義款項者會得益，因其實質還款負擔下降。`,
+        keywords: [`增加貼現率屬貨幣政策`, `薪俸稅屬財政政策`, `非預期通脹債務人得益`],
+        trap: `容易把「增加薪俸稅率」（財政政策）誤選為貨幣政策；亦容易誤以為「按物價指數調整租金的業主」在非預期通脹中得益（實際上該業主實質租金不變，並無額外得益）。`
+      }
+    ];
+
+    const MC_QUESTIONS = [
+      {
+        id: `mc1`,
+        tag: `2020 真題・貨幣供應與乘數`,
+        question: `參考以下某經濟資料（假設所有銀行均沒持有超額儲備）：公眾流通的貨幣為 10 百萬元、貨幣基礎為 30 百萬元、貨幣供應為 110 百萬元。若公眾把所有現金存入銀行系統，則完成信貸創造後：`,
+        options: [
+          { key: `A`, text: `實際銀行乘數會是 4。` },
+          { key: `B`, text: `最大貸款額會是 120 百萬元。` },
+          { key: `C`, text: `最大存款額會是 140 百萬元。` },
+          { key: `D`, text: `新的貨幣供應會是 160 百萬元。` }
+        ],
+        correct: `B`,
+        explanation: `由資料推算：銀行原儲備 R ＝ 貨幣基礎 30 － 公眾現金 10 ＝ 20 百萬元；原存款 D ＝ 貨幣供應 110 － 公眾現金 10 ＝ 100 百萬元。因無超額儲備，法定儲備比率 ＝ 20 ÷ 100 ＝ 20%，銀行乘數 ＝ 5。公眾將全部 10 百萬元現金存入銀行後，新總儲備 R' ＝ 20 ＋ 10 ＝ 30 百萬元，公眾現金 Cp' ＝ 0。最大存款額 ＝ 30 × 5 ＝ 150 百萬元；新貨幣供應 ＝ 150 ＋ 0 ＝ 150 百萬元；最大貸款額 ＝ 最大存款額 150 － 總儲備 30 ＝ 120 百萬元。故 B 正確。`
+      },
+      {
+        id: `mc2`,
+        tag: `2020 真題・貨幣市場雙移位`,
+        question: `假設原初貨幣市場處於均衡。若公眾的收入增加，而中央銀行同時向公眾發售政府債券，則均衡利率＿＿＿＿，均衡貨幣數量＿＿＿＿。`,
+        options: [
+          { key: `A`, text: `會減少 …… 會增加` },
+          { key: `B`, text: `會增加 …… 可能增加或減少` },
+          { key: `C`, text: `可能增加或減少 …… 會減少` },
+          { key: `D`, text: `會增加 …… 會減少` }
+        ],
+        correct: `B`,
+        explanation: `公眾收入增加令交易性貨幣需求上升，貨幣需求曲線向右移；中央銀行向公眾發售政府債券抽走市場資金，貨幣供應曲線向左移。需求右移與供應左移均會推高利率，故利率必定增加；貨幣數量則視乎兩條曲線移動幅度大小而可能增加或減少。故 B 正確。`
+      },
+      {
+        id: `mc3`,
+        tag: `2020 真題・政策分類`,
+        question: `下列哪項屬收縮性貨幣政策？`,
+        options: [
+          { key: `A`, text: `增加貼現率` },
+          { key: `B`, text: `增加薪俸稅率` },
+          { key: `C`, text: `減低法定儲備比率` },
+          { key: `D`, text: `減低移民的配額` }
+        ],
+        correct: `A`,
+        explanation: `增加貼現率提高商業銀行向中央銀行借取儲備的成本，減少銀行體系儲備與貨幣供應，屬收縮性貨幣政策。B 屬緊縮性財政政策；C 屬擴張性貨幣政策；D 與貨幣供應無直接關係。故 A 正確。`
+      },
+      {
+        id: `mc4`,
+        tag: `2020 真題・實際銀行乘數`,
+        question: `下列哪項會令實際銀行乘數上升？`,
+        options: [
+          { key: `A`, text: `公眾傾向持有更多的現金。` },
+          { key: `B`, text: `信用卡的使用日漸普及。` },
+          { key: `C`, text: `中央銀行調高法定儲備比率。` },
+          { key: `D`, text: `銀行存款的利率下降。` }
+        ],
+        correct: `B`,
+        explanation: `信用卡日漸普及令公眾減少持有現金作日常交易，減低現金漏損，更多資金留於銀行系統內作放貸與創造存款，實際銀行乘數因而上升。A、C、D 均會降低實際銀行乘數（D 令市民持有更多現金或減少存款意慾）。故 B 正確。`
+      },
+      {
+        id: `mc5`,
+        tag: `三級銀行體系・舊試精選`,
+        question: `瑪姬計劃在香港的認可機構存入港幣 500,000 元定期存款，存款期為兩個月。下列哪些機構可接受這筆存款？（1）持牌銀行（2）有限制牌照銀行（3）接受存款公司`,
+        options: [
+          { key: `A`, text: `只有（1）` },
+          { key: `B`, text: `只有（1）、（2）` },
+          { key: `C`, text: `只有（2）、（3）` },
+          { key: `D`, text: `（1）、（2）及（3）` }
+        ],
+        correct: `B`,
+        explanation: `持牌銀行可接受任何金額及存款期的定期存款；有限制牌照銀行要求定期存款不少於港幣 50 萬元且不限存款期，故 50 萬元兩個月符合條件；接受存款公司雖僅要求不少於 10 萬元，但存款期必須不少於三個月，因此兩個月不符合要求。故 B 正確。`
+      },
+      {
+        id: `mc6`,
+        tag: `資產轉移雙重追蹤・保險箱陷阱`,
+        question: `陳先生從其持牌銀行儲蓄帳户提取 300,000 元現金，把當中 100,000 元存入有限制牌照銀行作定期存款，並把其餘 200,000 元存放在銀行保險箱內。香港貨幣供應定義二及定義三的即時變動分別是：`,
+        options: [
+          { key: `A`, text: `定義二減少 300,000 元；定義三不變` },
+          { key: `B`, text: `定義二減少 100,000 元；定義三不變` },
+          { key: `C`, text: `定義二減少 300,000 元；定義三減少 200,000 元` },
+          { key: `D`, text: `定義二減少 200,000 元；定義三減少 200,000 元` }
+        ],
+        correct: `C`,
+        explanation: `儲蓄存款（定義二組成部分）減少 300,000 元；轉入有限制牌照銀行定期存款（僅屬定義三）的 100,000 元並未計入定義二，故定義二即時減少 300,000 元。至於放入銀行保險箱的 200,000 元現金已退出公眾流通亦非銀行存款，不計入任何貨幣供應定義，故定義三淨變動為 －300,000 ＋ 100,000 ＝ －200,000 元。故 C 正確。`
+      },
+      {
+        id: `mc7`,
+        tag: `貨幣功能與定義・概念辨析`,
+        question: `在某出現惡性通脹的經濟中，物價每星期以倍數上升，部分市民改用外幣作日常交易及簽訂分期合約。以下哪項陳述正確？`,
+        options: [
+          { key: `A`, text: `只要當地貨幣仍然是由政府發行，它就永遠具有完美的價值儲藏功能。` },
+          { key: `B`, text: `當地貨幣的名義價值因惡性通脹而大幅下降。` },
+          { key: `C`, text: `當地貨幣作為延期支付的標準的功能會被削弱，因就未來款項達成協議的成本上升。` },
+          { key: `D`, text: `當物價上升時，貨幣的實質價值與名義價值同方向變動。` }
+        ],
+        correct: `C`,
+        explanation: `惡性通脹令當地貨幣購買力劇烈下降及波動，交易雙方就未來款項達成協議的成本上升，削弱其「延期支付的標準」功能。名義價值由面額決定不會改變，實質價值則下降。故 C 正確。`
+      },
+      {
+        id: `mc8`,
+        tag: `2020 真題・非預期通脹得益者`,
+        question: `當非預期通脹出現，下列哪位人士會得益？`,
+        options: [
+          { key: `A`, text: `一位根據消費物價指數調整其租金收入的業主` },
+          { key: `B`, text: `一位已批出固定名義利率十年期按揭貸款的銀行` },
+          { key: `C`, text: `一位按固定名義金額支付未來五年物業租金的租客` },
+          { key: `D`, text: `一位將全部財富以活期存款形式持有的退休人士` }
+        ],
+        correct: `C`,
+        explanation: `出現非預期通脹時，一般物價水平高於預期，固定名義金額的實質購買力下降。按固定名義金額交租的租客（如同債務人）實質租金負擔減輕，因而得益；業主按物價指數調整租金則維持實質收入不變；固定利率債權人（銀行）及現金／存款持有人則受損。故 C 正確。`
+      }
+    ];
+
+    const LQ_QUESTIONS = [
+      {
+        id: `lq1`,
+        type: `calc`,
+        tag: `卷二計算實戰・進階提款題`,
+        prompt: `某銀行體系原初的超額儲備為 160 百萬元，公眾原初持有 200 百萬元現金。原初資產負債表顯示儲備為 400 百萬元、貸款為 800 百萬元、存款為 1,200 百萬元。現假設公眾從銀行提取 100 百萬元現金並手頭持有，若銀行借出全部超額儲備，信貸創造／收縮完結後，<strong>最終貨幣供應</strong>會是多少（單位：百萬元）？`,
+        expected: 1800,
+        trapValues: [
+          { val: 1500, msg: `你算出了「新最大總存款」1,500 百萬元，但別忘了題目問的是「最終貨幣供應」，必須加回公眾手頭持有的現金 300 百萬元！` },
+          { val: 1700, msg: `留意公眾「原本」已持有 200 百萬元現金，加上新提取的 100 百萬元，最終公眾現金應為 300 百萬元，而非 200 百萬元。` }
+        ],
+        marks: 4,
+        solution: `（1）法定儲備 ＝ 400 － 160 ＝ 240 百萬元，法定儲備比率 ＝ 240 ÷ 1,200 ＝ 20%，故最大銀行乘數 ＝ 1 ÷ 0.2 ＝ 5。（1 分）<br>（2）公眾提款 100 百萬元後，最終銀行總儲備 ＝ 400 － 100 ＝ 300 百萬元；最終公眾持有現金 ＝ 200 ＋ 100 ＝ 300 百萬元。（1 分）<br>（3）信貸調整完結後，新最大總存款 ＝ 300 × 5 ＝ 1,500 百萬元。（1 分）<br>（4）最終貨幣供應 ＝ 最終公眾現金 300 ＋ 新最大總存款 1,500 ＝ <strong>1,800 百萬元</strong>。（1 分）`
+      },
+      {
+        id: `lq2`,
+        type: `calc`,
+        tag: `卷二計算實戰・存款增加值陷阱題`,
+        prompt: `某銀行體系的法定儲備比率為 25%，原初總儲備為 400 百萬元，原初總存款為 1,600 百萬元。現有顧客把 100 百萬元現金存入銀行體系，假設銀行借出全部超額儲備且沒有現金漏損，求<strong>存款增加的最大可能值</strong>（單位：百萬元）？`,
+        expected: 400,
+        trapValues: [
+          { val: 2000, msg: `陷阱提示：2,000 百萬元是「新最大總存款」，但題目問的是「存款增加的最大可能值」，必須減去原初存款 1,600 百萬元！` }
+        ],
+        marks: 3,
+        solution: `（1）最大銀行乘數 ＝ 1 ÷ 0.25 ＝ 4。（1 分）<br>（2）顧客存入 100 百萬元現金後，最終總儲備 ＝ 400 ＋ 100 ＝ 500 百萬元，新最大總存款 ＝ 500 × 4 ＝ 2,000 百萬元。（1 分）<br>（3）存款增加的最大可能值 ＝ 2,000 － 1,600 ＝ <strong>400 百萬元</strong>。（1 分）`
+      },
+      {
+        id: `lq3`,
+        type: `essay`,
+        tag: `卷二分析題・貨幣功能與本質（4 分）`,
+        prompt: `某國出現嚴重惡性通脹，貨幣的購買力每日急跌。試解釋這對該國貨幣作為「價值儲藏」及「延期支付的標準」兩項功能的影響；並評論若市民仍然每日用該貨幣買賣麵包，該貨幣是否仍屬於貨幣。`,
+        keywords: [`購買力`, `下降`, `波動`, `達成協議`, `成本`, `獲普遍接受`, `交易媒介`],
+        marks: 4,
+        solution: `（1）價值儲藏：通脹下貨幣的實質價值（購買力）不斷下降，人們以貨幣保存財富會蒙受購買力損失，因此其價值儲藏功能被削弱。（1 分）<br>（2）延期支付的標準：由於貨幣購買力大幅波動，交易雙方就未來款項達成協議的成本會上升，部分人會拒絕採用該貨幣作延遲支付的標準，該功能亦被削弱。（2 分）<br>（3）是否仍屬貨幣：<strong>是</strong>。因為只要人們在日常貨品與服務買賣中仍然「獲普遍接受為交易媒介」，它依然屬於貨幣。（1 分）`
+      },
+      {
+        id: `lq4`,
+        type: `essay`,
+        tag: `卷二分析題・貨幣基礎與貨幣供應關係（3 分）`,
+        prompt: `試比較貨幣基礎 (M0) 與貨幣供應定義一 (M1) 的定義，並解釋為何在香港這類無須百分百儲備的經濟體中，貨幣基礎仍有可能大於貨幣供應定義一。`,
+        keywords: [`公眾流通`, `儲備`, `活期存款`, `利息`, `大於`],
+        marks: 3,
+        solution: `（1）兩者均包含公眾流通的貨幣，分別在於貨幣基礎包含「銀行儲備」，而貨幣供應定義一則包含「存於持牌銀行的活期存款」。（1 分）<br>（2）由於活期存款一般不附利息，公眾不太願意把大量現金存入活期存款帳户，令持牌銀行的活期存款金額可能處於較低水平。（1 分）<br>（3）當銀行用以支持各類存款的總儲備金額高於活期存款金額時，貨幣基礎便會大於貨幣供應定義一。（1 分）`
+      }
+    ];
+
+    /* =====================================================================
+       2. 應用程式狀態與儲存層（完全依賴 window.notebookAppApi）
+       ===================================================================== */
+    let appState = {
+      studentName: ``,
+      checkedTopics: [],
+      flashcardsStatus: {},   // { fcId: 'mastered' | 'review' }
+      mcAnswers: {},          // { mcId: 'A' | 'B' | 'C' | 'D' }
+      lqCalcInputs: {},       // { lqId: numberString }
+      lqEssayInputs: {},      // { lqId: textString }
+      celebratedMilestones: []
+    };
+
+    let currentFcFilter = `all`;
+    let currentFcIndex = 0;
+    let isFcFlipped = false;
+    let cheerTimer = null;
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.error(`保存狀態失敗`, err);
+      }
+      refreshProgressUI();
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+              checkedTopics: Array.isArray(saved.checkedTopics) ? saved.checkedTopics : [],
+              flashcardsStatus: saved.flashcardsStatus && typeof saved.flashcardsStatus === `object` ? saved.flashcardsStatus : {},
+              mcAnswers: saved.mcAnswers && typeof saved.mcAnswers === `object` ? saved.mcAnswers : {},
+              lqCalcInputs: saved.lqCalcInputs && typeof saved.lqCalcInputs === `object` ? saved.lqCalcInputs : {},
+              lqEssayInputs: saved.lqEssayInputs && typeof saved.lqEssayInputs === `object` ? saved.lqEssayInputs : {},
+              celebratedMilestones: Array.isArray(saved.celebratedMilestones) ? saved.celebratedMilestones : []
+            };
+          }
+        }
+      } catch (err) {
+        console.error(`讀取狀態失敗`, err);
+      }
+    }
+
+    /* =====================================================================
+       3. 彩帶煙火慶祝動畫 (純畫布實作，遵守無障礙減動設定)
+       ===================================================================== */
+    const confettiParticles = [];
+    let confettiAnimId = null;
+
+    function getThemeColor(tokenName, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+      return val || fallback;
+    }
+
+    function launchConfetti(intensity = 70) {
+      if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        return;
+      }
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = [
+        getThemeColor(`--primary`, `#14213d`),
+        getThemeColor(`--outline`, `#b08d57`),
+        getThemeColor(`--gold-bright`, `#d4af37`),
+        getThemeColor(`--secondary`, `#2d5a4a`),
+        getThemeColor(`--on-primary`, `#f7f4ec`)
+      ];
+
+      for (let i = 0; i < intensity; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 11 - 4,
+          size: 6 + Math.random() * 6,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          alpha: 1
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+          p.alpha -= 0.011;
+          if (p.alpha <= 0 || p.y > canvas.height + 20) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
+    function showCheerBanner(title, text) {
+      const banner = document.getElementById(`cheer-banner`);
+      const titleEl = document.getElementById(`cheer-title`);
+      const textEl = document.getElementById(`cheer-text`);
+      if (!banner || !titleEl || !textEl) return;
+
+      titleEl.textContent = title;
+      textEl.textContent = text;
+      banner.classList.add(`visible`);
+
+      if (cheerTimer) clearTimeout(cheerTimer);
+      cheerTimer = setTimeout(() => {
+        banner.classList.remove(`visible`);
+      }, 4200);
+    }
+
+    /* =====================================================================
+       4. 考點核對清單與概念辨析
+       ===================================================================== */
+    function renderChecklist() {
+      const container = document.getElementById(`topic-checklist`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      TOPIC_CHECKLIST.forEach((item) => {
+        const isChecked = appState.checkedTopics.includes(item.id);
+        const label = document.createElement(`label`);
+        label.className = isChecked ? `check-item checked` : `check-item`;
+
+        const checkbox = document.createElement(`input`);
+        checkbox.type = `checkbox`;
+        checkbox.checked = isChecked;
+        checkbox.onchange = function () {
+          toggleTopicCheck(item.id, this.checked);
+        };
+
+        const span = document.createElement(`span`);
+        span.textContent = item.title;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    async function toggleTopicCheck(id, checked) {
+      if (checked && !appState.checkedTopics.includes(id)) {
+        appState.checkedTopics.push(id);
+      } else if (!checked) {
+        appState.checkedTopics = appState.checkedTopics.filter((x) => x !== id);
+      }
+      renderChecklist();
+      await saveAppState();
+
+      if (appState.checkedTopics.length === TOPIC_CHECKLIST.length && !appState.celebratedMilestones.includes(`all_topics`)) {
+        appState.celebratedMilestones.push(`all_topics`);
+        await saveAppState();
+        launchConfetti(85);
+        showCheerBanner(`考點全數掌握`, `太好了！第八至九課八大核心考點已全部核對完成，立即挑戰實戰試題鞏固實力。`);
+      }
+    }
+
+    function selectConceptTab(key, btnEl) {
+      const box = document.getElementById(`concept-detail-box`);
+      const data = CONCEPT_TABS[key];
+      if (!box || !data) return;
+
+      if (btnEl && btnEl.parentElement) {
+        const btns = btnEl.parentElement.querySelectorAll(`.seg-btn`);
+        btns.forEach((b) => b.classList.remove(`active`));
+        btnEl.classList.add(`active`);
+      }
+
+      box.innerHTML = `<p class="callout-title">${data.title}</p><p>${data.body}</p>`;
+    }
+
+    /* =====================================================================
+       5. 三級銀行判定器
+       ===================================================================== */
+    function loadTierPreset(depType, amount, months) {
+      const typeEl = document.getElementById(`tier-dep-type`);
+      const amtEl = document.getElementById(`tier-amount`);
+      const monEl = document.getElementById(`tier-months`);
+      if (typeEl) typeEl.value = depType;
+      if (amtEl) amtEl.value = amount;
+      if (monEl) monEl.value = months;
+      evaluateBankTier();
+    }
+
+    function evaluateBankTier() {
+      const typeEl = document.getElementById(`tier-dep-type`);
+      const amtEl = document.getElementById(`tier-amount`);
+      const monEl = document.getElementById(`tier-months`);
+      const grid = document.getElementById(`tier-result-grid`);
+      if (!typeEl || !amtEl || !monEl || !grid) return;
+
+      const depType = typeEl.value;
+      const amount = Math.max(0, Number(amtEl.value) || 0);
+      const months = Math.max(0, Number(monEl.value) || 0);
+
+      const licensedOk = true;
+      const licensedNote = `可接受任何種類、任何金額及任何存款期的存款。`;
+
+      let restrictedOk = false;
+      let restrictedNote = ``;
+      if (depType !== `time`) {
+        restrictedNote = `不可接受：只可接受定期存款，不接受活期或儲蓄存款。`;
+      } else if (amount < 500000) {
+        restrictedNote = `不可接受：定期存款金額須不少於港幣 50 萬元。`;
+      } else {
+        restrictedOk = true;
+        restrictedNote = `可接受：符合定期存款不少於港幣 50 萬元之規定（無存款期下限）。`;
+      }
+
+      let dtcOk = false;
+      let dtcNote = ``;
+      if (depType !== `time`) {
+        dtcNote = `不可接受：只可接受定期存款，不接受活期或儲蓄存款。`;
+      } else if (amount < 100000 && months < 3) {
+        dtcNote = `不可接受：金額少於 10 萬元，且存款期少於 3 個月。`;
+      } else if (amount < 100000) {
+        dtcNote = `不可接受：定期存款金額須不少於港幣 10 萬元。`;
+      } else if (months < 3) {
+        dtcNote = `不可接受：定期存款期須不少於 3 個月。`;
+      } else {
+        dtcOk = true;
+        dtcNote = `可接受：同時符合不少於港幣 10 萬元及不少於 3 個月存款期之規定。`;
+      }
+
+      const items = [
+        { name: `持牌銀行`, ok: licensedOk, note: licensedNote },
+        { name: `有限制牌照銀行`, ok: restrictedOk, note: restrictedNote },
+        { name: `接受存款公司`, ok: dtcOk, note: dtcNote }
+      ];
+
+      grid.innerHTML = items.map((item) => `
+        <div class="figure-card">
+          <span class="figure-label">${item.name}</span>
+          <span class="figure-value" style="color: ${item.ok ? `var(--secondary)` : `var(--error)`};">${item.ok ? `可接受` : `不可接受`}</span>
+          <span class="figure-delta ${item.ok ? `positive` : ``}">${item.note}</span>
+        </div>
+      `).join(``);
+    }
+
+    /* =====================================================================
+       6. M1/M2/M3 資產轉移雙重追蹤器
+       ===================================================================== */
+    function loadTransferPreset(fromKey, toKey, amount) {
+      const fromEl = document.getElementById(`asset-from`);
+      const toEl = document.getElementById(`asset-to`);
+      const amtEl = document.getElementById(`asset-amount`);
+      if (fromEl) fromEl.value = fromKey;
+      if (toEl) toEl.value = toKey;
+      if (amtEl) amtEl.value = amount;
+      computeAssetTransfer();
+    }
+
+    function getMembership(key) {
+      return {
+        m1: key === `cp` || key === `dl`,
+        m2: key === `cp` || key === `dl` || key === `sl` || key === `tl` || key === `ncdl`,
+        m3: key !== `outside`
+      };
+    }
+
+    function formatSignedWan(val) {
+      if (val === 0) return `不變 (0 萬元)`;
+      return val > 0 ? `＋${val} 萬元` : `－${Math.abs(val)} 萬元`;
+    }
+
+    function computeAssetTransfer() {
+      const fromEl = document.getElementById(`asset-from`);
+      const toEl = document.getElementById(`asset-to`);
+      const amtEl = document.getElementById(`asset-amount`);
+      const cardsEl = document.getElementById(`transfer-result-cards`);
+      const expEl = document.getElementById(`transfer-explanation`);
+      if (!fromEl || !toEl || !amtEl || !cardsEl || !expEl) return;
+
+      const fromKey = fromEl.value;
+      const toKey = toEl.value;
+      const amount = Math.max(0, Number(amtEl.value) || 0);
+
+      const fromMem = getMembership(fromKey);
+      const toMem = getMembership(toKey);
+
+      const dM1 = (toMem.m1 ? amount : 0) - (fromMem.m1 ? amount : 0);
+      const dM2 = (toMem.m2 ? amount : 0) - (fromMem.m2 ? amount : 0);
+      const dM3 = (toMem.m3 ? amount : 0) - (fromMem.m3 ? amount : 0);
+
+      const results = [
+        { label: `貨幣供應定義一 (M1)`, delta: dM1 },
+        { label: `貨幣供應定義二 (M2)`, delta: dM2 },
+        { label: `貨幣供應定義三 (M3)`, delta: dM3 }
+      ];
+
+      cardsEl.innerHTML = results.map((r) => {
+        const cls = r.delta > 0 ? `var(--secondary)` : (r.delta < 0 ? `var(--error)` : `var(--primary)`);
+        return `
+          <div class="figure-card">
+            <span class="figure-label">${r.label}</span>
+            <span class="figure-value" style="color: ${cls};">${formatSignedWan(r.delta)}</span>
+            <span class="figure-delta">${r.delta === 0 ? `加項與減項互相抵銷或均不計入` : `淨變動已即時反映`}</span>
+          </div>
+        `;
+      }).join(``);
+
+      const fromLabel = fromEl.options[fromEl.selectedIndex].text;
+      const toLabel = toEl.options[toEl.selectedIndex].text;
+
+      expEl.innerHTML = `
+        <p class="callout-title">雙重追蹤拆解步驟</p>
+        <p><strong>（一）轉出減項：</strong>「${fromLabel}」減少 ${amount} 萬元（影響範圍：${fromMem.m1 ? `定義一、` : ``}${fromMem.m2 ? `定義二、` : ``}${fromMem.m3 ? `定義三` : `不屬於任何貨幣供應定義`}）。</p>
+        <p><strong>（二）轉入加項：</strong>「${toLabel}」增加 ${amount} 萬元（影響範圍：${toMem.m1 ? `定義一、` : ``}${toMem.m2 ? `定義二、` : ``}${toMem.m3 ? `定義三` : `不屬於任何貨幣供應定義`}）。</p>
+        <p><strong>（三）淨變動結論：</strong>定義一 ${formatSignedWan(dM1)}；定義二 ${formatSignedWan(dM2)}；定義三 ${formatSignedWan(dM3)}。</p>
+      `;
+    }
+
+    /* =====================================================================
+       7. 信貸創造與收縮資產負債表推演實驗室
+       ===================================================================== */
+    function loadCreditPreset(preset) {
+      const dEl = document.getElementById(`bs-deposit`);
+      const rEl = document.getElementById(`bs-reserve`);
+      const rrrEl = document.getElementById(`bs-rrr`);
+      const cpEl = document.getElementById(`bs-cp`);
+      const actEl = document.getElementById(`bs-action`);
+      const shockEl = document.getElementById(`bs-shock`);
+      if (!dEl || !rEl || !rrrEl || !cpEl || !actEl || !shockEl) return;
+
+      if (preset === `basic25`) {
+        dEl.value = 1600; rEl.value = 400; rrrEl.value = 25; cpEl.value = 200;
+        actEl.value = `deposit_cash`; shockEl.value = 100;
+      } else if (preset === `dse2013`) {
+        dEl.value = 1200; rEl.value = 400; rrrEl.value = 20; cpEl.value = 200;
+        actEl.value = `withdraw_cash`; shockEl.value = 100;
+      } else if (preset === `dse2020`) {
+        dEl.value = 100; rEl.value = 20; rrrEl.value = 20; cpEl.value = 10;
+        actEl.value = `deposit_cash`; shockEl.value = 10;
+      }
+      computeCreditCreation();
+    }
+
+    function fmtM(num) {
+      return Number(num.toFixed(2)).toLocaleString(`zh-HK`);
+    }
+
+    function computeCreditCreation() {
+      const d0 = Math.max(0, Number(document.getElementById(`bs-deposit`)?.value) || 0);
+      const r0 = Math.max(0, Number(document.getElementById(`bs-reserve`)?.value) || 0);
+      const rrrPct = Math.min(100, Math.max(1, Number(document.getElementById(`bs-rrr`)?.value) || 20));
+      const cp0 = Math.max(0, Number(document.getElementById(`bs-cp`)?.value) || 0);
+      const action = document.getElementById(`bs-action`)?.value || `deposit_cash`;
+      const shock = Math.max(0, Number(document.getElementById(`bs-shock`)?.value) || 0);
+
+      const warnEl = document.getElementById(`credit-warning`);
+      const beforeEl = document.getElementById(`bs-before-card`);
+      const afterEl = document.getElementById(`bs-after-card`);
+      const kpiEl = document.getElementById(`credit-kpi-grid`);
+      const stepsEl = document.getElementById(`credit-steps-box`);
+      if (!warnEl || !beforeEl || !afterEl || !kpiEl || !stepsEl) return;
+
+      const rrr = rrrPct / 100;
+      const maxMult = 1 / rrr;
+      const req0 = d0 * rrr;
+      const exc0 = r0 - req0;
+      const loans0 = d0 - r0;
+      const m0Before = cp0 + r0;
+      const msBefore = cp0 + d0;
+      const actMult0 = r0 > 0 ? d0 / r0 : 0;
+
+      let errText = ``;
+      let r1 = r0;
+      let cp1 = cp0;
+      let actionDesc = ``;
+
+      if (action === `deposit_cash`) {
+        if (shock > cp0) {
+          errText = `公眾原持現金只有 ${fmtM(cp0)} 百萬元，無法存入 ${fmtM(shock)} 百萬元，已自動以上限計算或請調高公眾原持現金。`;
+        }
+        const actualDep = Math.min(shock, cp0);
+        r1 = r0 + actualDep;
+        cp1 = cp0 - actualDep;
+        actionDesc = `公眾將 ${fmtM(actualDep)} 百萬元現金存入銀行系統`;
+      } else if (action === `withdraw_cash`) {
+        if (shock > r0) {
+          errText = `銀行原初儲備只有 ${fmtM(r0)} 百萬元，無法應付 ${fmtM(shock)} 百萬元提款。`;
+        }
+        const actualWd = Math.min(shock, r0);
+        r1 = r0 - actualWd;
+        cp1 = cp0 + actualWd;
+        actionDesc = `公眾從銀行提取 ${fmtM(actualWd)} 百萬元現金並手頭持有`;
+      } else if (action === `cb_buy`) {
+        r1 = r0 + shock;
+        actionDesc = `中央銀行向銀行買入 ${fmtM(shock)} 百萬元債券，直接增加銀行儲備`;
+      } else if (action === `cb_sell`) {
+        if (shock > r0) {
+          errText = `銀行儲備不足以應付 ${fmtM(shock)} 百萬元債券認購。`;
+        }
+        const actualSell = Math.min(shock, r0);
+        r1 = r0 - actualSell;
+        actionDesc = `中央銀行向銀行出售 ${fmtM(actualSell)} 百萬元債券，抽走銀行儲備`;
+      }
+
+      if (exc0 < 0) {
+        errText = `注意：原初儲備 (${fmtM(r0)}) 低於法定儲備要求 (${fmtM(req0)})，請調整原初儲備或法定儲備比率。`;
+      }
+
+      if (errText) {
+        warnEl.style.display = `block`;
+        warnEl.textContent = errText;
+      } else {
+        warnEl.style.display = `none`;
+      }
+
+      const d1 = r1 * maxMult;
+      const req1 = d1 * rrr;
+      const exc1 = 0;
+      const loans1 = d1 - r1;
+      const m0After = cp1 + r1;
+      const msAfter = cp1 + d1;
+      const deltaD = d1 - d0;
+      const deltaMS = msAfter - msBefore;
+
+      beforeEl.innerHTML = `
+        <span class="stamp">原初狀態</span>
+        <h3 style="margin-top: var(--space-xs);">原初銀行體系資產負債表</h3>
+        <div class="bs-split">
+          <div>
+            <div class="bs-col-title">資產（百萬元）</div>
+            <div class="bs-line"><span>法定儲備</span><span class="bs-val">${fmtM(req0)}</span></div>
+            <div class="bs-line"><span>超額儲備</span><span class="bs-val">${fmtM(exc0)}</span></div>
+            <div class="bs-line"><span>貸款與投資</span><span class="bs-val">${fmtM(loans0)}</span></div>
+            <div class="bs-line" style="border-top: var(--hairline); padding-top: var(--space-xs); margin-top: var(--space-xs);"><strong>資產總額</strong><strong class="bs-val">${fmtM(d0)}</strong></div>
+          </div>
+          <div>
+            <div class="bs-col-title">負債（百萬元）</div>
+            <div class="bs-line"><span>公眾存款</span><span class="bs-val">${fmtM(d0)}</span></div>
+            <div class="bs-line" style="margin-top: var(--space-sm); color: var(--on-surface-variant);"><span>公眾持有現金</span><span class="bs-val">${fmtM(cp0)}</span></div>
+            <div class="bs-line" style="color: var(--on-surface-variant);"><span>實際銀行乘數</span><span class="bs-val">${fmtM(actMult0)}</span></div>
+          </div>
+        </div>
+      `;
+
+      afterEl.innerHTML = `
+        <span class="stamp stamp-positive">借出全部超額儲備完結後</span>
+        <h3 style="margin-top: var(--space-xs);">最終銀行體系資產負債表</h3>
+        <div class="bs-split">
+          <div>
+            <div class="bs-col-title">資產（百萬元）</div>
+            <div class="bs-line"><span>法定儲備</span><span class="bs-val">${fmtM(req1)}</span></div>
+            <div class="bs-line"><span>超額儲備</span><span class="bs-val">${fmtM(exc1)}</span></div>
+            <div class="bs-line"><span>最大貸款額</span><span class="bs-val">${fmtM(loans1)}</span></div>
+            <div class="bs-line" style="border-top: var(--hairline); padding-top: var(--space-xs); margin-top: var(--space-xs);"><strong>資產總額</strong><strong class="bs-val">${fmtM(d1)}</strong></div>
+          </div>
+          <div>
+            <div class="bs-col-title">負債（百萬元）</div>
+            <div class="bs-line"><span>最大總存款</span><span class="bs-val">${fmtM(d1)}</span></div>
+            <div class="bs-line" style="margin-top: var(--space-sm); color: var(--on-surface-variant);"><span>最終公眾現金</span><span class="bs-val">${fmtM(cp1)}</span></div>
+            <div class="bs-line" style="color: var(--on-surface-variant);"><span>最大銀行乘數</span><span class="bs-val">${fmtM(maxMult)}</span></div>
+          </div>
+        </div>
+      `;
+
+      kpiEl.innerHTML = `
+        <div class="figure-card">
+          <span class="figure-label">最終最大總存款 (D')</span>
+          <span class="figure-value">${fmtM(d1)} 百萬</span>
+          <span class="figure-delta ${deltaD >= 0 ? `positive` : ``}">較原初變動：${deltaD >= 0 ? `＋` : ``}${fmtM(deltaD)} 百萬</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">最終最大貸款額</span>
+          <span class="figure-value">${fmtM(loans1)} 百萬</span>
+          <span class="figure-delta">最大存款扣除最終總儲備 (${fmtM(r1)})</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">最終貨幣基礎 (M0')</span>
+          <span class="figure-value">${fmtM(m0After)} 百萬</span>
+          <span class="figure-delta">原初為 ${fmtM(m0Before)} 百萬</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">最終貨幣供應 (MS')</span>
+          <span class="figure-value">${fmtM(msAfter)} 百萬</span>
+          <span class="figure-delta ${deltaMS >= 0 ? `positive` : ``}">較原初變動：${deltaMS >= 0 ? `＋` : ``}${fmtM(deltaMS)} 百萬</span>
+        </div>
+      `;
+
+      stepsEl.innerHTML = `
+        <p class="callout-title">四步推演報告（${actionDesc}）</p>
+        <p><strong>第一步：</strong>最大銀行乘數 ＝ 1 ÷ ${rrrPct}% ＝ <strong>${fmtM(maxMult)}</strong>。</p>
+        <p><strong>第二步：</strong>最終總儲備 R' ＝ <strong>${fmtM(r1)} 百萬元</strong>；最終公眾手頭現金 Cp' ＝ <strong>${fmtM(cp1)} 百萬元</strong>。</p>
+        <p><strong>第三步：</strong>最終最大總存款 D' ＝ ${fmtM(r1)} × ${fmtM(maxMult)} ＝ <strong>${fmtM(d1)} 百萬元</strong>。</p>
+        <p><strong>第四步：</strong>存款變動值 ΔD ＝ ${fmtM(d1)} － ${fmtM(d0)} ＝ <strong>${deltaD >= 0 ? `＋` : ``}${fmtM(deltaD)} 百萬元</strong>；最終貨幣供應 MS' ＝ Cp' ＋ D' ＝ ${fmtM(cp1)} ＋ ${fmtM(d1)} ＝ <strong>${fmtM(msAfter)} 百萬元</strong>。</p>
+      `;
+    }
+
+    /* =====================================================================
+       8. 互動閃卡邏輯
+       ===================================================================== */
+    function getFilteredFlashcards() {
+      if (currentFcFilter === `unmastered`) {
+        const list = FLASHCARDS_DATA.filter((c) => appState.flashcardsStatus[c.id] !== `mastered`);
+        return list.length > 0 ? list : FLASHCARDS_DATA;
+      }
+      return FLASHCARDS_DATA;
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (currentFcIndex >= list.length) currentFcIndex = 0;
+      if (currentFcIndex < 0) currentFcIndex = list.length - 1;
+
+      const card = list[currentFcIndex];
+      const cardEl = document.getElementById(`flashcard-card`);
+      const catEl = document.getElementById(`fc-category`);
+      const cntEl = document.getElementById(`fc-counter`);
+      const qEl = document.getElementById(`fc-question`);
+      const aEl = document.getElementById(`fc-answer`);
+      const kwEl = document.getElementById(`fc-keywords`);
+      const trapEl = document.getElementById(`fc-trap`);
+      const frontEl = document.getElementById(`fc-front-view`);
+      const backEl = document.getElementById(`fc-back-view`);
+      const badgeEl = document.getElementById(`fc-mastery-badge`);
+
+      if (!card || !cardEl || !catEl || !cntEl || !qEl || !aEl || !kwEl || !trapEl || !frontEl || !backEl) return;
+
+      const status = appState.flashcardsStatus[card.id];
+      const statusLabel = status === `mastered` ? `・已掌握` : (status === `review` ? `・需重溫` : ``);
+
+      catEl.textContent = card.category;
+      cntEl.textContent = `第 ${currentFcIndex + 1} / ${list.length} 張${statusLabel}`;
+      qEl.textContent = card.question;
+      aEl.textContent = card.answer;
+      trapEl.textContent = card.trap;
+
+      kwEl.innerHTML = card.keywords.map((kw) => `<span class="stamp stamp-positive">${kw}</span>`).join(``);
+
+      if (isFcFlipped) {
+        cardEl.classList.add(`flipped`);
+        cardEl.setAttribute(`aria-pressed`, `true`);
+        frontEl.style.display = `none`;
+        backEl.style.display = `block`;
+      } else {
+        cardEl.classList.remove(`flipped`);
+        cardEl.setAttribute(`aria-pressed`, `false`);
+        frontEl.style.display = `block`;
+        backEl.style.display = `none`;
+      }
+
+      const masteredCount = FLASHCARDS_DATA.filter((c) => appState.flashcardsStatus[c.id] === `mastered`).length;
+      if (badgeEl) badgeEl.textContent = `已掌握 ${masteredCount} / ${FLASHCARDS_DATA.length} 張`;
+    }
+
+    function flipFlashcard() {
+      isFcFlipped = !isFcFlipped;
+      renderFlashcard();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function setFlashcardFilter(mode, btnEl) {
+      currentFcFilter = mode;
+      currentFcIndex = 0;
+      isFcFlipped = false;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`active`));
+        btnEl.classList.add(`active`);
+      }
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      currentFcIndex = (currentFcIndex - 1 + list.length) % list.length;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      currentFcIndex = (currentFcIndex + 1) % list.length;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    async function markFlashcard(mastered) {
+      const list = getFilteredFlashcards();
+      const card = list[currentFcIndex];
+      if (!card) return;
+
+      appState.flashcardsStatus[card.id] = mastered ? `mastered` : `review`;
+      await saveAppState();
+
+      if (mastered) {
+        const masteredCount = FLASHCARDS_DATA.filter((c) => appState.flashcardsStatus[c.id] === `mastered`).length;
+        if (masteredCount === FLASHCARDS_DATA.length) {
+          launchConfetti(100);
+          showCheerBanner(`閃卡全部通關`, `恭喜！你已掌握全部十二張核心評分準則與失分陷阱閃卡，概念非常穩固！`);
+        } else {
+          launchConfetti(35);
+          showCheerBanner(`已收錄掌握紀錄`, `做得好！目前已掌握 ${masteredCount} 張核心閃卡，繼續保持節奏。`);
+        }
+      }
+      nextFlashcard();
+    }
+
+    /* =====================================================================
+       9. DSE 仿真試題檢測（甲部多項選擇 ＋ 乙部結構式題目）
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderQuiz() {
+      const mcWrap = document.getElementById(`mc-container`);
+      const lqWrap = document.getElementById(`lq-container`);
+      if (!mcWrap || !lqWrap) return;
+
+      mcWrap.innerHTML = MC_QUESTIONS.map((q, idx) => {
+        const chosen = appState.mcAnswers[q.id];
+        const isAnswered = Boolean(chosen);
+        const isRight = chosen === q.correct;
+
+        const optsHtml = q.options.map((opt) => {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (opt.key === chosen && isRight) cls += ` selected-correct`;
+            else if (opt.key === chosen && !isRight) cls += ` selected-wrong`;
+            else if (opt.key === q.correct) cls += ` reveal-correct`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerMc('${q.id}', '${opt.key}')">
+              <span class="quiz-opt-letter">${opt.key}.</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = isAnswered ? `
+          <div class="inline-msg ${isRight ? `ok` : `err`}">
+            <strong>${isRight ? `答對了！` : `未中目標（正確答案為 ${q.correct}）`}</strong><br>
+            ${q.explanation}
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-q-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="stamp stamp-navy">${q.tag}</span>
+              <span class="stamp">第 ${idx + 1} 題</span>
+            </div>
+            <p><strong>${q.question}</strong></p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      lqWrap.innerHTML = LQ_QUESTIONS.map((q, idx) => {
+        if (q.type === `calc`) {
+          const savedVal = appState.lqCalcInputs[q.id] ?? ``;
+          const hasInput = savedVal !== ``;
+          const numVal = Number(savedVal);
+          const isExact = hasInput && Math.abs(numVal - q.expected) < 0.01;
+          let trapHint = ``;
+          if (hasInput && !isExact && Array.isArray(q.trapValues)) {
+            const foundTrap = q.trapValues.find((t) => Math.abs(numVal - t.val) < 0.01);
+            if (foundTrap) trapHint = foundTrap.msg;
+          }
+
+          return `
+            <div class="quiz-q-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="stamp stamp-navy">${q.tag}</span>
+                <span class="stamp">第 ${idx + 1} 題（${q.marks} 分）</span>
+              </div>
+              <p>${q.prompt}</p>
+              <div class="controls-row">
+                <div class="field-group" style="flex: 1 1 220px;">
+                  <label class="field-label" for="input-${q.id}">輸入你的計算結果（百萬元）</label>
+                  <input id="input-${q.id}" type="number" step="any" class="input-control" value="${escapeHtml(savedVal)}" placeholder="輸入數值">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkLqCalc('${q.id}')">核對答案與步驟</button>
+              </div>
+              ${hasInput ? `
+                <div class="inline-msg ${isExact ? `ok` : `err`}">
+                  <strong>${isExact ? `計算準確！取得滿分理據：` : (trapHint || `數值未符，請核對以下標準步驟：`)}</strong><br>
+                  <div style="margin-top: var(--space-xs); color: var(--on-surface);">${q.solution}</div>
+                </div>
+              ` : ``}
+            </div>
+          `;
+        } else {
+          const savedEssay = appState.lqEssayInputs[q.id] ?? ``;
+          const hasText = savedEssay.trim().length > 0;
+          const matched = q.keywords.filter((kw) => savedEssay.includes(kw));
+          const hitRate = matched.length / q.keywords.length;
+
+          return `
+            <div class="quiz-q-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="stamp stamp-navy">${q.tag}</span>
+                <span class="stamp">第 ${idx + 1} 題（${q.marks} 分）</span>
+              </div>
+              <p>${q.prompt}</p>
+              <div class="field-group">
+                <label class="field-label" for="input-${q.id}">輸入你的分析作答（建議寫出完整因果推論）</label>
+                <textarea id="input-${q.id}" class="textarea-control" placeholder="請輸入你的解釋文字…">${escapeHtml(savedEssay)}</textarea>
+              </div>
+              <div class="controls-row">
+                <button type="button" class="btn btn-primary" onclick="checkLqEssay('${q.id}')">檢測得分關鍵字及對照評分準則</button>
+              </div>
+              ${hasText ? `
+                <div class="inline-msg ${hitRate >= 0.6 ? `ok` : `info`}">
+                  <strong>已命中 ${matched.length} / ${q.keywords.length} 個核心關鍵字：</strong>${matched.length > 0 ? matched.join(`、`) : `尚未命中關鍵字，請留意用詞精準度`}<br>
+                  <div style="margin-top: var(--space-xs); color: var(--on-surface);"><strong>參考評分準則：</strong><br>${q.solution}</div>
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }
+      }).join(``);
+    }
+
+    async function answerMc(qId, key) {
+      const q = MC_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      appState.mcAnswers[qId] = key;
+      renderQuiz();
+      await saveAppState();
+
+      if (key === q.correct) {
+        const mcScore = MC_QUESTIONS.filter((item) => appState.mcAnswers[item.id] === item.correct).length;
+        if (mcScore === MC_QUESTIONS.length) {
+          launchConfetti(100);
+          showCheerBanner(`多項選擇題全對滿分`, `太厲害了！你已答對全部八題實戰選擇題，實力足以應付最刁鑽的卷一考題！`);
+        } else {
+          launchConfetti(30);
+          showCheerBanner(`答對了`, `推斷精準！多項選擇題累計答對 ${mcScore} 題，繼續挑戰餘下題目。`);
+        }
+      }
+    }
+
+    async function checkLqCalc(qId) {
+      const inputEl = document.getElementById(`input-${qId}`);
+      const q = LQ_QUESTIONS.find((item) => item.id === qId);
+      if (!inputEl || !q) return;
+
+      const raw = inputEl.value.trim();
+      if (raw === ``) return;
+      appState.lqCalcInputs[qId] = raw;
+      renderQuiz();
+      await saveAppState();
+
+      if (Math.abs(Number(raw) - q.expected) < 0.01) {
+        launchConfetti(55);
+        showCheerBanner(`結構式計算滿分`, `步驟嚴謹、數值完全準確！沒有掉進考評局的數字陷阱。`);
+      }
+    }
+
+    async function checkLqEssay(qId) {
+      const inputEl = document.getElementById(`input-${qId}`);
+      const q = LQ_QUESTIONS.find((item) => item.id === qId);
+      if (!inputEl || !q) return;
+
+      const text = inputEl.value.trim();
+      if (!text) return;
+      appState.lqEssayInputs[qId] = text;
+      renderQuiz();
+      await saveAppState();
+
+      const matched = q.keywords.filter((kw) => text.includes(kw));
+      if (matched.length >= Math.ceil(q.keywords.length * 0.6)) {
+        launchConfetti(45);
+        showCheerBanner(`關鍵字命中率高`, `表述非常貼近官方評分準則！請再仔細核對參考答案的步驟得分分佈。`);
+      }
+    }
+
+    /* =====================================================================
+       10. 總進度計算、進度碼編解碼與老師報告生成
+       ===================================================================== */
+    function computeScoreBreakdown() {
+      const chkDone = appState.checkedTopics.length;
+      const fcDone = FLASHCARDS_DATA.filter((c) => appState.flashcardsStatus[c.id] === `mastered`).length;
+
+      let quizPoints = 0;
+      MC_QUESTIONS.forEach((q) => {
+        if (appState.mcAnswers[q.id] === q.correct) quizPoints++;
+      });
+      LQ_QUESTIONS.forEach((q) => {
+        if (q.type === `calc`) {
+          const v = appState.lqCalcInputs[q.id];
+          if (v !== undefined && v !== `` && Math.abs(Number(v) - q.expected) < 0.01) quizPoints++;
+        } else {
+          const txt = (appState.lqEssayInputs[q.id] || ``).trim();
+          const matched = q.keywords.filter((kw) => txt.includes(kw));
+          if (matched.length >= Math.ceil(q.keywords.length * 0.5)) quizPoints++;
+        }
+      });
+
+      const totalUnits = TOPIC_CHECKLIST.length + FLASHCARDS_DATA.length + MC_QUESTIONS.length + LQ_QUESTIONS.length;
+      const doneUnits = chkDone + fcDone + quizPoints;
+      const pct = Math.round((doneUnits / totalUnits) * 100);
+
+      return { chkDone, fcDone, quizPoints, totalUnits, pct };
+    }
+
+    function refreshProgressUI() {
+      const s = computeScoreBreakdown();
+      const pctEl = document.getElementById(`overall-pct`);
+      const barEl = document.getElementById(`overall-bar`);
+      const barWrap = document.getElementById(`overall-bar-wrap`);
+      const detailEl = document.getElementById(`overall-detail`);
+      const chkStatEl = document.getElementById(`checklist-stat`);
+      const chkNoteEl = document.getElementById(`checklist-status-note`);
+      const quizStampEl = document.getElementById(`quiz-score-stamp`);
+      const fcBadgeEl = document.getElementById(`fc-mastery-badge`);
+      const nameInputEl = document.getElementById(`student-name`);
+
+      if (pctEl) pctEl.textContent = `${s.pct}%`;
+      if (barEl) barEl.style.width = `${s.pct}%`;
+      if (barWrap) barWrap.setAttribute(`aria-valuenow`, String(s.pct));
+      if (detailEl) detailEl.textContent = `考點核對 ${s.chkDone}/${TOPIC_CHECKLIST.length}・閃卡 ${s.fcDone}/${FLASHCARDS_DATA.length}・測驗 ${s.quizPoints}/${MC_QUESTIONS.length + LQ_QUESTIONS.length}`;
+      if (chkStatEl) chkStatEl.textContent = `${s.chkDone} / ${TOPIC_CHECKLIST.length}`;
+      if (chkNoteEl) chkNoteEl.textContent = s.chkDone === TOPIC_CHECKLIST.length ? `全部核心考點已核對完成` : `尚餘 ${TOPIC_CHECKLIST.length - s.chkDone} 項考點待複習`;
+      if (quizStampEl) quizStampEl.textContent = `目前總分：${s.quizPoints} / ${MC_QUESTIONS.length + LQ_QUESTIONS.length}`;
+      if (fcBadgeEl) fcBadgeEl.textContent = `已掌握 ${s.fcDone} / ${FLASHCARDS_DATA.length} 張`;
+      if (nameInputEl && nameInputEl.value !== appState.studentName) nameInputEl.value = appState.studentName;
+
+      updateTeacherReportPreview();
+    }
+
+    async function updateStudentName(val) {
+      appState.studentName = val;
+      await saveAppState();
+    }
+
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = ``;
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function decodeUtf8Base64(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function showCodeMsg(msg, isErr) {
+      const el = document.getElementById(`code-feedback-msg`);
+      if (!el) return;
+      el.style.display = `block`;
+      el.className = isErr ? `inline-msg err` : `inline-msg ok`;
+      el.textContent = msg;
+    }
+
+    function showReportMsg(msg, isErr) {
+      const el = document.getElementById(`report-feedback-msg`);
+      if (!el) return;
+      el.style.display = `block`;
+      el.className = isErr ? `inline-msg err` : `inline-msg ok`;
+      el.textContent = msg;
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      return false;
+    }
+
+    async function generateAndCopyCode() {
+      const box = document.getElementById(`progress-code-box`);
+      if (!box) return;
+      const payload = JSON.stringify(appState);
+      const code = `DSE-ECON-BK6-${encodeUtf8Base64(payload)}`;
+      box.value = code;
+      const copied = await copyTextSafe(code);
+      showCodeMsg(copied ? `已生成專屬進度碼並成功複製到剪貼簿！` : `已生成專屬進度碼，請直接全選文字欄複製備份。`, false);
+    }
+
+    async function importProgressCode() {
+      const box = document.getElementById(`progress-code-box`);
+      if (!box) return;
+      const raw = box.value.trim();
+      const prefix = `DSE-ECON-BK6-`;
+      if (!raw.startsWith(prefix)) {
+        showCodeMsg(`進度碼格式不正確：請貼上以「${prefix}」開首的完整字串後再試。`, true);
+        return;
+      }
+      try {
+        const jsonStr = decodeUtf8Base64(raw.slice(prefix.length));
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== `object`) throw new Error(`格式無效`);
+        appState = {
+          studentName: typeof parsed.studentName === `string` ? parsed.studentName : ``,
+          checkedTopics: Array.isArray(parsed.checkedTopics) ? parsed.checkedTopics : [],
+          flashcardsStatus: parsed.flashcardsStatus && typeof parsed.flashcardsStatus === `object` ? parsed.flashcardsStatus : {},
+          mcAnswers: parsed.mcAnswers && typeof parsed.mcAnswers === `object` ? parsed.mcAnswers : {},
+          lqCalcInputs: parsed.lqCalcInputs && typeof parsed.lqCalcInputs === `object` ? parsed.lqCalcInputs : {},
+          lqEssayInputs: parsed.lqEssayInputs && typeof parsed.lqEssayInputs === `object` ? parsed.lqEssayInputs : {},
+          celebratedMilestones: Array.isArray(parsed.celebratedMilestones) ? parsed.celebratedMilestones : []
+        };
+        renderChecklist();
+        renderFlashcard();
+        renderQuiz();
+        await saveAppState();
+        showCodeMsg(`成功恢復進度紀錄！所有考點、閃卡及試題成績已更新。`, false);
+        launchConfetti(45);
+      } catch (err) {
+        showCodeMsg(`進度碼解析失敗：內容可能不完整或已損毀，請檢查有否遺漏字元。`, true);
+      }
+    }
+
+    async function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空全部進度`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設全部進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設全部進度`;
+      appState = {
+        studentName: ``,
+        checkedTopics: [],
+        flashcardsStatus: {},
+        mcAnswers: {},
+        lqCalcInputs: {},
+        lqEssayInputs: {},
+        celebratedMilestones: []
+      };
+      const codeBox = document.getElementById(`progress-code-box`);
+      if (codeBox) codeBox.value = ``;
+      renderChecklist();
+      renderFlashcard();
+      renderQuiz();
+      await saveAppState();
+      showCodeMsg(`已重設全部學習進度與測驗紀錄。`, false);
+    }
+
+    function buildTeacherReportText() {
+      const s = computeScoreBreakdown();
+      const student = appState.studentName.trim() || `（未填寫姓名）`;
+      const dateStr = new Date().toLocaleDateString(`zh-HK`);
+
+      const wrongMcs = MC_QUESTIONS.filter((q) => appState.mcAnswers[q.id] && appState.mcAnswers[q.id] !== q.correct).map((q) => q.tag);
+      const reviewFcs = FLASHCARDS_DATA.filter((c) => appState.flashcardsStatus[c.id] === `review`).map((c) => c.category);
+      const mcAnsweredCount = Object.keys(appState.mcAnswers).length;
+      const mcCorrectCount = MC_QUESTIONS.filter((q) => appState.mcAnswers[q.id] === q.correct).length;
+
+      const lines = [
+        `【香港中學文憑試經濟科・第八至九課溫習進度報告】`,
+        `學生資料：${student}`,
+        `生成日期：${dateStr}`,
+        `綜合溫習掌握度：${s.pct}%`,
+        `----------------------------------------`,
+        `一、核心考點核對：${s.chkDone} / ${TOPIC_CHECKLIST.length} 項已掌握`,
+        `二、互動溫習閃卡：${s.fcDone} / ${FLASHCARDS_DATA.length} 張已掌握`,
+        `三、多項選擇題檢測：已作答 ${mcAnsweredCount} / ${MC_QUESTIONS.length} 題，答對 ${mcCorrectCount} 題`,
+        `四、結構式試題檢測：累計得分項目 ${s.quizPoints - mcCorrectCount} / ${LQ_QUESTIONS.length} 題`,
+        `----------------------------------------`,
+        `需重點跟進與重溫範疇：`,
+        wrongMcs.length > 0 ? `• 選擇題錯題重點：${wrongMcs.join(`；`)}` : `• 選擇題目前未見錯題紀錄`,
+        reviewFcs.length > 0 ? `• 標記重溫閃卡：${Array.from(new Set(reviewFcs)).join(`、`)}` : `• 閃卡暫無標記待重溫項目`,
+        `建議下一步：重點複習信貸創造四步推演（尤其提款後保留現金對總貨幣供應的影響）及高通脹對貨幣功能削弱之評分準則用詞。`
+      ];
+      return lines.join(`\n`);
+    }
+
+    function updateTeacherReportPreview() {
+      const preview = document.getElementById(`teacher-report-preview`);
+      if (!preview) return;
+      preview.value = buildTeacherReportText();
+    }
+
+    async function copyTeacherReport() {
+      const text = buildTeacherReportText();
+      const copied = await copyTextSafe(text);
+      showReportMsg(copied ? `學習報告已成功複製到剪貼簿，可直接貼上發送給老師！` : `請從上方預覽文字框全選內容並手動複製。`, !copied);
+    }
+
+    function downloadTeacherReport() {
+      const text = buildTeacherReportText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `DSE經濟科_貨幣與銀行溫習報告.txt`
+        });
+        showReportMsg(`已觸發下載純文字報告檔案。`, false);
+      } else {
+        showReportMsg(`目前環境不支援直接檔案下載，請改用「一鍵複製報告給老師」。`, true);
+      }
+    }
+
+    /* =====================================================================
+       11. 頁面初始化
+       ===================================================================== */
+    async function initApp() {
+      await loadInitialState();
+
+      renderChecklist();
+      selectConceptTab(`nominal`, document.querySelector(`.seg-btn`));
+      evaluateBankTier();
+      computeAssetTransfer();
+      computeCreditCreation();
+      renderFlashcard();
+      renderQuiz();
+      refreshProgressUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
