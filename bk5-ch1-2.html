@@ -931,8 +931,8 @@
       }
     }
   </style>
-  <script data-goatcounter="https://pseconfkc.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="econ-sync.js"></script>
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -1057,6 +1057,18 @@
           <button type="button" id="sheet-submit-btn" class="btn btn-primary" onclick="submitToTeacherSheet()">提交成績給老師</button>
         </div>
         <div id="sheet-submit-feedback" class="inline-feedback" style="color: var(--on-primary-container);" aria-live="polite"></div>
+      </div>
+
+      <!-- 全班即時匿名龍虎榜（由共用模組 econ-sync.js 讀取） -->
+      <div class="code-box" style="margin-top: 1rem;">
+        <div class="input-action-row" style="justify-content: space-between; align-items: center;">
+          <div class="field-group">
+            <span class="field-label">全班即時匿名龍虎榜（前 10 名）</span>
+            <span id="live-lb-status" class="kpi-caption" aria-live="polite">點擊右側按鈕或重新載入即可查看全班匿名排名。</span>
+          </div>
+          <button type="button" id="live-lb-refresh-btn" class="btn btn-secondary" onclick="refreshLiveLeaderboard()">重新整理龍虎榜</button>
+        </div>
+        <div id="live-lb-list" style="margin-top: 0.75rem;"></div>
       </div>
     </section>
 
@@ -2376,32 +2388,30 @@
     }
 
     /* =========================================================================
-       GOOGLE SHEETS SCORE SUBMISSION (Shared endpoint across all pages)
+       GOOGLE SHEETS SCORE SUBMISSION & LIVE LEADERBOARD (via econ-sync.js)
        ========================================================================= */
-    const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxgBHJzcaEvi4bO_qDDodGxj1ElrZeq4pib4g1_Wa-46Cv4bThYVx9oaZLLWZzPY554jw/exec";
+    const UNIT_TITLE = EconSync.UNITS['bk5-ch1-2'];
 
     function initStudentIdentityFields() {
-      const classEl = document.getElementById('sheet-class-input');
-      const noEl = document.getElementById('sheet-no-input');
-      if (!classEl || !noEl) return;
-      try {
-        classEl.value = localStorage.getItem('dse_econ_student_class') || '';
-        noEl.value = localStorage.getItem('dse_econ_student_no') || '';
-      } catch (e) {}
-      classEl.addEventListener('input', function () {
-        try { localStorage.setItem('dse_econ_student_class', classEl.value.trim()); } catch (e) {}
-      });
-      noEl.addEventListener('input', function () {
-        try { localStorage.setItem('dse_econ_student_no', noEl.value.trim()); } catch (e) {}
+      EconSync.bindIdentityInputs('sheet-class-input', 'sheet-no-input');
+    }
+
+    function refreshLiveLeaderboard() {
+      const m = computeMetrics();
+      return EconSync.renderLeaderboard({
+        container: 'live-lb-list',
+        statusEl: 'live-lb-status',
+        unitTitle: UNIT_TITLE,
+        defaultTotal: m.maxScore,
+        maxItems: 10
       });
     }
 
     async function submitToTeacherSheet() {
       const classEl = document.getElementById('sheet-class-input');
       const noEl = document.getElementById('sheet-no-input');
-      const btn = document.getElementById('sheet-submit-btn');
       const fb = document.getElementById('sheet-submit-feedback');
-      if (!classEl || !noEl || !btn || !fb) return;
+      if (!classEl || !noEl || !fb) return;
 
       const className = classEl.value.trim();
       const studentNo = noEl.value.trim();
@@ -2420,44 +2430,40 @@
         return 'Q' + (idx + 1) + ':' + (letters[chosen] || '') + '(' + (chosen === q.answer ? '對' : '錯') + ')';
       }).join(' ');
 
-      const payload = {
+      await EconSync.submitScore({
         className: className,
         studentNo: studentNo,
-        unitTitle: '第五冊 第1-2課｜國民收入與物價平減指數',
+        unitTitle: UNIT_TITLE,
         score: m.totalScore,
         total: m.maxScore,
         answers: mcSummary + ' ｜短題:' + m.sqPoints + '/8 ｜等級:' + m.gradeName + ' ｜進度碼:' + code,
-        drawingDone: '任務' + m.tasksDone + '/8 閃卡' + m.cardsDone + '/10'
-      };
-
-      btn.disabled = true;
-      btn.textContent = '傳送中…';
-      fb.textContent = '正在傳送成績至老師的試算表…';
-      fb.className = 'inline-feedback';
-
-      try {
-        await fetch(SCORE_SHEET_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        fb.textContent = '已成功提交！' + className + ' ' + studentNo + '｜得分 ' + m.totalScore + '/' + m.maxScore + '（' + m.gradeName + '）';
-        fb.className = 'inline-feedback is-ok';
-        launchConfetti(45);
-        showCheer('✅ 成績與進度已成功傳送至老師的試算表！', true);
-      } catch (err) {
-        fb.textContent = '傳送失敗，請檢查網絡連線後再試。';
-        fb.className = 'inline-feedback is-err';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '提交成績給老師';
-      }
+        drawingDone: '任務' + m.tasksDone + '/8 閃卡' + m.cardsDone + '/10',
+        button: 'sheet-submit-btn',
+        originalBtnText: '提交成績給老師',
+        onSubmitting: function () {
+          fb.textContent = '正在傳送成績至老師的試算表…';
+          fb.className = 'inline-feedback';
+        },
+        onSuccess: function () {
+          fb.textContent = '已成功提交！' + className + ' ' + studentNo + '｜得分 ' + m.totalScore + '/' + m.maxScore + '（' + m.gradeName + '）';
+          fb.className = 'inline-feedback is-ok';
+          launchConfetti(45);
+          showCheer('✅ 成績與進度已成功傳送至老師的試算表！', true);
+        },
+        onError: function () {
+          fb.textContent = '傳送失敗，請檢查網絡連線後再試。';
+          fb.className = 'inline-feedback is-err';
+        },
+        onAfterSuccess: function () {
+          refreshLiveLeaderboard();
+        }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', function () {
       initApp();
       initStudentIdentityFields();
+      refreshLiveLeaderboard();
     });
   </script>
 </body>

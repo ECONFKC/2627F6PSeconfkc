@@ -901,6 +901,8 @@
       }
     }
   </style>
+<script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="econ-sync.js"></script>
 </head>
 <body>
 
@@ -1116,6 +1118,38 @@
       </div>
 
       <div id="quiz-container" class="quiz-grid"></div>
+
+      <!-- Google 試算表自動交分與全班即時匿名龍虎榜（由共用模組 econ-sync.js 統一管理） -->
+      <div style="margin-top: var(--space-lg, 1.5rem); padding: 1.25rem; border: var(--gold-rule, 1px solid rgba(180,150,80,0.45)); background: var(--surface-container-low, rgba(255,255,255,0.75));">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:0.75rem;">
+          <div style="flex:1 1 260px;">
+            <strong style="display:block; font-size:1.05rem; margin-bottom:0.25rem;">提交成績至老師試算表（共用全站班別／學號記憶）</strong>
+            <span style="font-size:0.88rem; opacity:0.85;">填妥班別與學號後按提交，系統會自動傳送 8 題實戰測驗得分、逐題對錯與閃卡掌握數。</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:flex-end; margin-top:0.9rem;">
+          <label class="field-label" style="display:flex; flex-direction:column; gap:0.25rem; flex:1 1 140px; margin:0;">
+            班別
+            <input id="sheet-class-input" type="text" maxlength="20" class="deco-input" placeholder="例如：5A">
+          </label>
+          <label class="field-label" style="display:flex; flex-direction:column; gap:0.25rem; flex:1 1 140px; margin:0;">
+            學號
+            <input id="sheet-no-input" type="text" maxlength="20" class="deco-input" placeholder="例如：12">
+          </label>
+          <button type="button" id="sheet-submit-btn" class="btn btn-primary" onclick="submitToTeacherSheet()">提交成績給老師</button>
+        </div>
+        <div id="sheet-submit-feedback" style="margin-top:0.65rem; font-size:0.9rem; font-weight:600;" aria-live="polite"></div>
+
+        <hr style="border:0; border-top:1px solid rgba(180,150,80,0.3); margin:1.1rem 0;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div>
+            <strong style="display:block; font-size:0.98rem;">全班即時匿名龍虎榜（前 10 名）</strong>
+            <span id="live-lb-status" style="font-size:0.84rem; opacity:0.8;" aria-live="polite">由共用模組 econ-sync.js 即時讀取本單元匿名成績排名。</span>
+          </div>
+          <button type="button" id="live-lb-refresh-btn" class="btn" onclick="refreshLiveLeaderboard()">重新整理龍虎榜</button>
+        </div>
+        <div id="live-lb-list" style="margin-top:0.65rem;"></div>
+      </div>
     </section>
 
     <!-- Section 4: Quick Comparison Reference Table -->
@@ -2586,7 +2620,90 @@
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
+    /* =====================================================================
+       Google 試算表自動交分與即時匿名龍虎榜（由 econ-sync.js 統一管理）
+       ===================================================================== */
+    const UNIT_TITLE = EconSync.UNITS[`bk5-ch5-7v2`];
+
+    function initStudentIdentityFields() {
+      EconSync.bindIdentityInputs(`sheet-class-input`, `sheet-no-input`);
+    }
+
+    function refreshLiveLeaderboard() {
+      return EconSync.renderLeaderboard({
+        container: `live-lb-list`,
+        statusEl: `live-lb-status`,
+        unitTitle: UNIT_TITLE,
+        defaultTotal: QUIZ_QUESTIONS.length,
+        maxItems: 10
+      });
+    }
+
+    async function submitToTeacherSheet() {
+      const classEl = document.getElementById(`sheet-class-input`);
+      const noEl = document.getElementById(`sheet-no-input`);
+      const fb = document.getElementById(`sheet-submit-feedback`);
+      if (!classEl || !noEl || !fb) return;
+
+      const className = classEl.value.trim();
+      const studentNo = noEl.value.trim();
+      if (!className || !studentNo) {
+        fb.textContent = `請先填寫班別及學號，再按提交成績。`;
+        fb.style.color = `#b91c1c`;
+        return;
+      }
+
+      const stats = computeQuizStats();
+      if (stats.answered === 0) {
+        fb.textContent = `請最少作答一題選擇題，再提交成績。`;
+        fb.style.color = `#b91c1c`;
+        return;
+      }
+
+      const mcSummary = QUIZ_QUESTIONS.map(function (q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        if (!chosen) return `Q${idx + 1}:未答`;
+        return `Q${idx + 1}:${chosen}(${chosen === q.correct ? `對` : `錯`})`;
+      }).join(` `);
+
+      const grade = evaluateLevel(appState.masteredIds.length, FLASHCARDS.length, stats);
+
+      await EconSync.submitScore({
+        className: className,
+        studentNo: studentNo,
+        unitTitle: UNIT_TITLE,
+        score: stats.correctCount,
+        total: stats.total,
+        answers: `${mcSummary} ｜評級:${grade.label} ｜得分:${stats.correctCount}/${stats.total}`,
+        drawingDone: `閃卡${appState.masteredIds.length}/${FLASHCARDS.length}`,
+        button: `sheet-submit-btn`,
+        originalBtnText: `提交成績給老師`,
+        onSubmitting: function () {
+          fb.textContent = `正在傳送成績至老師的試算表…`;
+          fb.style.color = `inherit`;
+        },
+        onSuccess: function () {
+          fb.textContent = `✅ 已成功提交！${className} ${studentNo}｜得分 ${stats.correctCount}/${stats.total}（${grade.label}）`;
+          fb.style.color = `#15803d`;
+          if (typeof triggerCelebration === `function`) {
+            triggerCelebration(`成績已提交`, `${className} ${studentNo} 得分 ${stats.correctCount}/${stats.total}`, `normal`);
+          }
+        },
+        onError: function () {
+          fb.textContent = `傳送失敗，請檢查網絡連線後再試。`;
+          fb.style.color = `#b91c1c`;
+        },
+        onAfterSuccess: function () {
+          refreshLiveLeaderboard();
+        }
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+      initStudentIdentityFields();
+      refreshLiveLeaderboard();
+    });
   </script>
 </body>
 </html>

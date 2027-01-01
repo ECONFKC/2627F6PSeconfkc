@@ -39,6 +39,7 @@
     .theme-card-sharp article, .theme-card-sharp section { border-radius: 1.25rem; }
   </style>
   <script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="econ-sync.js"></script>
 </head>
 <body id="pageBody" class="bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300">
   <!-- 浮動提示訊息 -->
@@ -1563,24 +1564,17 @@
       const unit = getCurrentUnit();
       dailyLbList.textContent = "正在讀取即時匿名榜…";
       try {
-        const url = `${SCORE_SHEET_URL}?action=leaderboard&unit=${encodeURIComponent(`${unit.step} ${unit.title}`)}`;
-        const res = await fetch(url, { method: "GET", cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.items)) {
-          if (data.items.length === 0) {
-            dailyLbList.textContent = "目前本單元暫未有同學提交紀錄，快啲成為第一位！";
-            return;
-          }
-          dailyLbList.innerHTML = data.items.slice(0, 10).map((item, idx) =>
-            `<div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
-              <span><strong>#${idx + 1}</strong> ${item.alias || `匿名同學 #${idx + 1}`}</span>
-              <span class="font-bold text-indigo-700">${item.score}/${item.total || unit.mcqs.length}</span>
-            </div>`
-          ).join("");
+        const items = await EconSync.fetchLeaderboard(`${unit.step} ${unit.title}`);
+        if (items.length === 0) {
+          dailyLbList.textContent = "目前本單元暫未有同學提交紀錄，快啲成為第一位！";
           return;
         }
-        throw new Error("Invalid");
+        dailyLbList.innerHTML = items.slice(0, 10).map((item, idx) =>
+          `<div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-0">
+            <span><strong>#${idx + 1}</strong> ${EconSync.escapeHtml(item.alias || `匿名同學 #${idx + 1}`)}</span>
+            <span class="font-bold text-indigo-700">${EconSync.escapeHtml(item.score)}/${EconSync.escapeHtml(item.total || unit.mcqs.length)}</span>
+          </div>`
+        ).join("");
       } catch (e) {
         dailyLbList.textContent = "暫未能讀取後台榜單，確認試算表指令碼已加入讀取功能並更新部署。";
       }
@@ -1738,26 +1732,14 @@
       showToast("已重設本單元進度");
     });
 
-    const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxgBHJzcaEvi4bO_qDDodGxj1ElrZeq4pib4g1_Wa-46Cv4bThYVx9oaZLLWZzPY554jw/exec";
-
-    // 記住學生填過的班別及學號，方便每日不用重打
+    // 記住學生填過的班別及學號，方便每日不用重打（共用全站 EconSync 設定）
     const studentClassEl = document.getElementById("studentClassInput");
     const studentNoEl = document.getElementById("studentNoInput");
     const submitScoreBtn = document.getElementById("submitScoreBtn");
     const submitFeedback = document.getElementById("submitFeedback");
     const submitStatusBadge = document.getElementById("submitStatusBadge");
 
-    try {
-      studentClassEl.value = localStorage.getItem("dse_econ_student_class") || "";
-      studentNoEl.value = localStorage.getItem("dse_econ_student_no") || "";
-    } catch (e) {}
-
-    studentClassEl.addEventListener("input", () => {
-      try { localStorage.setItem("dse_econ_student_class", studentClassEl.value.trim()); } catch (e) {}
-    });
-    studentNoEl.addEventListener("input", () => {
-      try { localStorage.setItem("dse_econ_student_no", studentNoEl.value.trim()); } catch (e) {}
-    });
+    EconSync.bindIdentityInputs(studentClassEl, studentNoEl);
 
     submitScoreBtn.addEventListener("click", async () => {
       const className = studentClassEl.value.trim();
@@ -1802,40 +1784,37 @@
       const dTotal = unit.drawing.checklist.length;
       const dDone = unit.drawing.checklist.filter((_, idx) => Boolean(prog.drawingChecks[idx])).length;
 
-      const payload = {
+      await EconSync.submitScore({
         className,
         studentNo,
         unitTitle: `${unit.step} ${unit.title}`,
         score,
         total: unit.mcqs.length,
         answers: `${answerSummary} | 評級=${score}/${unit.mcqs.length}`,
-        drawingDone: `${dDone}/${dTotal}`
-      };
-
-      submitScoreBtn.disabled = true;
-      submitScoreBtn.textContent = "傳送中…";
-      submitFeedback.textContent = "正在傳送成績至老師的試算表…";
-      submitFeedback.className = "text-xs font-medium text-slate-600";
-      submitFeedback.classList.remove("hidden");
-
-      try {
-        await fetch(SCORE_SHEET_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        submitStatusBadge.classList.remove("hidden");
-        submitFeedback.textContent = `已成功提交！${className} ${studentNo}｜${unit.title}｜得分 ${score}/${unit.mcqs.length}。`;
-        submitFeedback.className = "text-xs font-medium text-emerald-700";
-        showToast("已成功提交成績給老師");
-      } catch (err) {
-        submitFeedback.textContent = "傳送失敗，請檢查網絡連線後再試。";
-        submitFeedback.className = "text-xs font-medium text-rose-600";
-      } finally {
-        submitScoreBtn.disabled = false;
-        submitScoreBtn.textContent = "提交成績";
-      }
+        drawingDone: `${dDone}/${dTotal}`,
+        button: submitScoreBtn,
+        originalBtnText: "提交成績",
+        onSubmitting: () => {
+          submitFeedback.textContent = "正在傳送成績至老師的試算表…";
+          submitFeedback.className = "text-xs font-medium text-slate-600";
+          submitFeedback.classList.remove("hidden");
+        },
+        onSuccess: () => {
+          submitStatusBadge.classList.remove("hidden");
+          submitFeedback.textContent = `已成功提交！${className} ${studentNo}｜${unit.title}｜得分 ${score}/${unit.mcqs.length}。`;
+          submitFeedback.className = "text-xs font-medium text-emerald-700";
+          showToast("已成功提交成績給老師");
+        },
+        onError: () => {
+          submitFeedback.textContent = "傳送失敗，請檢查網絡連線後再試。";
+          submitFeedback.className = "text-xs font-medium text-rose-600";
+        },
+        onAfterSuccess: () => {
+          if (dailyLbPanel && !dailyLbPanel.classList.contains("hidden")) {
+            loadDailyLeaderboard();
+          }
+        }
+      });
     });
 
     renderAll();

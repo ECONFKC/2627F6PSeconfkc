@@ -1047,6 +1047,7 @@
     }
   </style>
   <script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="econ-sync.js"></script>
 </head>
 <body>
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
@@ -3130,35 +3131,16 @@
     // =========================================================================
     // 11. GOOGLE SHEETS SCORE SUBMISSION & LIVE ANONYMOUS LEADERBOARD
     // =========================================================================
-    const SCORE_SHEET_URL = `https://script.google.com/macros/s/AKfycbxgBHJzcaEvi4bO_qDDodGxj1ElrZeq4pib4g1_Wa-46Cv4bThYVx9oaZLLWZzPY554jw/exec`;
-    const UNIT_TITLE = `第一冊 CH6-7｜政府干預與市場效率`;
-    const STUDENT_CLASS_KEY = `dse_econ_student_class`;
-    const STUDENT_NO_KEY = `dse_econ_student_no`;
+    const UNIT_TITLE = EconSync.UNITS[`bk1-ch6-7`];
     let liveLeaderboardItems = null;
 
     function initStudentIdentityFields() {
-      const classInput = document.getElementById(`teacher-class-input`);
-      const noInput = document.getElementById(`teacher-no-input`);
-      try {
-        if (classInput) {
-          classInput.value = localStorage.getItem(STUDENT_CLASS_KEY) || ``;
-          classInput.addEventListener(`input`, function () {
-            try { localStorage.setItem(STUDENT_CLASS_KEY, classInput.value.trim()); } catch (e) {}
-          });
-        }
-        if (noInput) {
-          noInput.value = localStorage.getItem(STUDENT_NO_KEY) || ``;
-          noInput.addEventListener(`input`, function () {
-            try { localStorage.setItem(STUDENT_NO_KEY, noInput.value.trim()); } catch (e) {}
-          });
-        }
-      } catch (e) {}
+      EconSync.bindIdentityInputs(`teacher-class-input`, `teacher-no-input`);
     }
 
     async function submitToTeacherSheet() {
       const classInput = document.getElementById(`teacher-class-input`);
       const noInput = document.getElementById(`teacher-no-input`);
-      const btn = document.getElementById(`teacher-submit-btn`);
       const msg = document.getElementById(`teacher-submit-msg`);
       const badge = document.getElementById(`teacher-submit-badge`);
 
@@ -3171,11 +3153,6 @@
         }
         return;
       }
-
-      try {
-        localStorage.setItem(STUDENT_CLASS_KEY, className);
-        localStorage.setItem(STUDENT_NO_KEY, studentNo);
-      } catch (e) {}
 
       const m = computeMetrics();
       const letters = [`A`, `B`, `C`, `D`];
@@ -3193,43 +3170,38 @@
         `姓名=` + (appState.studentName || `未命名`)
       ];
 
-      const payload = {
+      await EconSync.submitScore({
         className: className,
         studentNo: studentNo,
         unitTitle: UNIT_TITLE,
         score: m.correct,
         total: QUIZ_QUESTIONS.length,
         answers: summaryParts.join(` | `),
-        drawingDone: `已答` + m.answered + `/` + QUIZ_QUESTIONS.length
-      };
-
-      if (btn) btn.disabled = true;
-      if (msg) {
-        msg.style.color = `var(--on-surface-variant)`;
-        msg.textContent = `正在傳送成績至老師的試算表…`;
-      }
-
-      try {
-        await fetch(SCORE_SHEET_URL, {
-          method: `POST`,
-          mode: `no-cors`,
-          headers: { 'Content-Type': `text/plain;charset=utf-8` },
-          body: JSON.stringify(payload)
-        });
-        if (badge) badge.style.display = `inline-flex`;
-        if (msg) {
-          msg.style.color = `var(--positive)`;
-          msg.textContent = `已成功提交（${className} #${studentNo}，得分 ${m.correct}/${QUIZ_QUESTIONS.length}，用時 ${timeStr}）！`;
+        drawingDone: `已答` + m.answered + `/` + QUIZ_QUESTIONS.length,
+        button: `teacher-submit-btn`,
+        onSubmitting: function () {
+          if (msg) {
+            msg.style.color = `var(--on-surface-variant)`;
+            msg.textContent = `正在傳送成績至老師的試算表…`;
+          }
+        },
+        onSuccess: function () {
+          if (badge) badge.style.display = `inline-flex`;
+          if (msg) {
+            msg.style.color = `var(--positive)`;
+            msg.textContent = `已成功提交（${className} #${studentNo}，得分 ${m.correct}/${QUIZ_QUESTIONS.length}，用時 ${timeStr}）！`;
+          }
+        },
+        onError: function () {
+          if (msg) {
+            msg.style.color = `var(--error)`;
+            msg.textContent = `傳送失敗，請檢查網絡連線後再試一次。`;
+          }
+        },
+        onAfterSuccess: function () {
+          fetchLiveLeaderboard(false);
         }
-        setTimeout(function () { fetchLiveLeaderboard(false); }, 1500);
-      } catch (err) {
-        if (msg) {
-          msg.style.color = `var(--error)`;
-          msg.textContent = `傳送失敗，請檢查網絡連線後再試一次。`;
-        }
-      } finally {
-        if (btn) btn.disabled = false;
-      }
+      });
     }
 
     async function fetchLiveLeaderboard(showNotice) {
@@ -3239,22 +3211,15 @@
         toast.textContent = `正在讀取全班即時龍虎榜…`;
       }
       try {
-        const url = SCORE_SHEET_URL + `?action=leaderboard&unit=` + encodeURIComponent(UNIT_TITLE);
-        const res = await fetch(url, { method: `GET`, cache: `no-store` });
-        if (!res.ok) throw new Error(`HTTP ` + res.status);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.items)) {
-          liveLeaderboardItems = data.items;
-          renderLeaderboard();
-          if (showNotice && toast) {
-            toast.style.color = `var(--positive)`;
-            toast.textContent = data.items.length > 0
-              ? `已更新全班即時龍虎榜（共 ${data.items.length} 筆匿名紀錄）！`
-              : `已連線至後台，目前本課暫未有學生提交紀錄。`;
-          }
-          return;
+        const items = await EconSync.fetchLeaderboard(UNIT_TITLE);
+        liveLeaderboardItems = items;
+        renderLeaderboard();
+        if (showNotice && toast) {
+          toast.style.color = `var(--positive)`;
+          toast.textContent = items.length > 0
+            ? `已更新全班即時龍虎榜（共 ${items.length} 筆匿名紀錄）！`
+            : `已連線至後台，目前本課暫未有學生提交紀錄。`;
         }
-        throw new Error(`Invalid response`);
       } catch (err) {
         liveLeaderboardItems = null;
         if (showNotice && toast) {

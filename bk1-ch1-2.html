@@ -1159,8 +1159,8 @@ button, input, select, textarea { font-family: inherit; }
   }
 }
 </style>
-<script data-goatcounter="https://pseconfkc.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://pseconfkc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="econ-sync.js"></script>
 </head>
 <body>
 
@@ -1593,6 +1593,7 @@ button, input, select, textarea { font-family: inherit; }
         </label>
         <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
           <button type="button" class="btn btn-primary" id="btn-post-lb" onclick="submitToLeaderboardManually()">立即更新龍虎榜紀錄</button>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-lb" onclick="fetchLiveLeaderboard(true)">重新整理即時榜</button>
         </div>
       </div>
 
@@ -2924,29 +2925,50 @@ function renderLeaderboard() {
   const tbody = document.getElementById(`leaderboard-tbody`);
   if (!tbody) return;
 
-  const combined = BENCHMARK_ENTRIES.concat(appState.leaderboardEntries || []);
+  const liveEntries = Array.isArray(liveLeaderboardItems) && liveLeaderboardItems.length > 0
+    ? liveLeaderboardItems.map(function (item, idx) {
+        const sc = Number(item.score) || 0;
+        return {
+          displayName: item.alias || (`匿名同學 #${idx + 1}`),
+          score: sc,
+          timeSec: Number(item.timeSec) || 0,
+          grade: item.grade || evaluateGrade(sc).code,
+          isLive: true,
+          isMe: false
+        };
+      })
+    : [];
+
+  const combined = liveEntries.length > 0
+    ? liveEntries
+    : BENCHMARK_ENTRIES.concat(appState.leaderboardEntries || []);
   combined.sort(function (a, b) {
     if (b.score !== a.score) return b.score - a.score;
-    return a.timeSec - b.timeSec;
+    const ta = a.timeSec > 0 ? a.timeSec : 999999;
+    const tb = b.timeSec > 0 ? b.timeSec : 999999;
+    return ta - tb;
   });
 
   let html = ``;
   for (let i = 0; i < combined.length; i++) {
     const row = combined[i];
     const rankNum = i + 1;
-    const rankIcon = rankNum === 1 ? `🥇 #1` : (rankNum === 2 ? `🥈 #2` : (rankNum === 3 ? `🥉 #3` : `#${rankNum}`));
-    const tagHtml = row.isMe
-      ? `<span class="lb-tag lb-tag-me">你的最新紀錄</span>`
-      : `<span class="lb-tag lb-tag-bench">全班基準線</span>`;
+    const rankIcon = EconSync.rankBadge(rankNum);
+    const tagHtml = row.isLive
+      ? `<span class="lb-tag lb-tag-me">即時匿名紀錄</span>`
+      : (row.isMe
+          ? `<span class="lb-tag lb-tag-me">你的最新紀錄</span>`
+          : `<span class="lb-tag lb-tag-bench">全班基準線</span>`);
+    const timeText = row.timeSec > 0 ? formatTimeMMSS(row.timeSec) : `--:--`;
 
     html += `
       <tr class="${row.isMe ? `lb-row-me` : ``}">
         <td class="tabular-num">${rankIcon}</td>
-        <td>${row.displayName}</td>
+        <td>${EconSync.escapeHtml(row.displayName)}</td>
         <td>${tagHtml}</td>
-        <td class="tabular-num">${row.score} / 15</td>
-        <td class="tabular-num">${formatTimeMMSS(row.timeSec)}</td>
-        <td class="tabular-num"><strong>${row.grade}</strong></td>
+        <td class="tabular-num">${EconSync.escapeHtml(row.score)} / 15</td>
+        <td class="tabular-num">${timeText}</td>
+        <td class="tabular-num"><strong>${EconSync.escapeHtml(row.grade)}</strong></td>
       </tr>
     `;
   }
@@ -3075,32 +3097,46 @@ function triggerFireworksCelebration() {
 // =========================================================================
 
 // =========================================================================
-// 12. GOOGLE SHEETS SCORE SUBMISSION (Shared endpoint across all pages)
+// 12. GOOGLE SHEETS SCORE SUBMISSION & LIVE LEADERBOARD (via econ-sync.js)
 // =========================================================================
-const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxgBHJzcaEvi4bO_qDDodGxj1ElrZeq4pib4g1_Wa-46Cv4bThYVx9oaZLLWZzPY554jw/exec";
+const UNIT_TITLE = EconSync.UNITS[`bk1-ch1-2`];
+let liveLeaderboardItems = null;
 
 function initStudentIdentityFields() {
-  const classEl = document.getElementById(`sheet-class-input`);
-  const noEl = document.getElementById(`sheet-no-input`);
-  if (!classEl || !noEl) return;
+  EconSync.bindIdentityInputs(`sheet-class-input`, `sheet-no-input`);
+}
+
+async function fetchLiveLeaderboard(showNotice) {
+  const statusEl = document.getElementById(`lb-status-msg`);
+  if (showNotice && statusEl) {
+    statusEl.style.color = `var(--on-surface-variant)`;
+    statusEl.textContent = `正在讀取全班即時匿名龍虎榜…`;
+  }
   try {
-    classEl.value = localStorage.getItem(`dse_econ_student_class`) || ``;
-    noEl.value = localStorage.getItem(`dse_econ_student_no`) || ``;
-  } catch (e) {}
-  classEl.addEventListener(`input`, function () {
-    try { localStorage.setItem(`dse_econ_student_class`, classEl.value.trim()); } catch (e) {}
-  });
-  noEl.addEventListener(`input`, function () {
-    try { localStorage.setItem(`dse_econ_student_no`, noEl.value.trim()); } catch (e) {}
-  });
+    const items = await EconSync.fetchLeaderboard(UNIT_TITLE);
+    liveLeaderboardItems = items;
+    renderLeaderboard();
+    if (showNotice && statusEl) {
+      statusEl.style.color = `var(--positive)`;
+      statusEl.textContent = items.length > 0
+        ? `✅ 已更新全班即時匿名龍虎榜（共 ${items.length} 筆紀錄）！`
+        : `已連線至後台，目前本單元暫未有學生提交紀錄。`;
+    }
+  } catch (err) {
+    liveLeaderboardItems = null;
+    renderLeaderboard();
+    if (showNotice && statusEl) {
+      statusEl.style.color = `var(--error)`;
+      statusEl.textContent = `暫未能讀取後台即時榜，目前暫時顯示本機基準線排行榜。`;
+    }
+  }
 }
 
 async function submitToTeacherSheet() {
   const classEl = document.getElementById(`sheet-class-input`);
   const noEl = document.getElementById(`sheet-no-input`);
-  const btn = document.getElementById(`sheet-submit-btn`);
   const fb = document.getElementById(`sheet-submit-feedback`);
-  if (!classEl || !noEl || !btn || !fb) return;
+  if (!classEl || !noEl || !fb) return;
 
   const className = classEl.value.trim();
   const studentNo = noEl.value.trim();
@@ -3127,47 +3163,43 @@ async function submitToTeacherSheet() {
     return `Q${q.id}:${letters[chosen] || ``}(${chosen === q.correct ? `對` : `錯`})`;
   }).join(` `);
 
-  const payload = {
+  await EconSync.submitScore({
     className: className,
     studentNo: studentNo,
-    unitTitle: `第一冊 第1-2課｜基礎經濟概念`,
+    unitTitle: UNIT_TITLE,
     score: stats.correctCount,
     total: QUIZ_QUESTIONS.length,
     answers: `${mcSummary} ｜評級:${gradeInfo.code} ｜用時:${formatTimeMMSS(appState.elapsedSeconds)} ｜最高連勝:${appState.maxStreak}`,
-    drawingDone: `已答${stats.answeredCount}/${QUIZ_QUESTIONS.length}`
-  };
-
-  btn.disabled = true;
-  btn.textContent = `傳送中…`;
-  fb.textContent = `正在傳送成績至老師的試算表…`;
-  fb.style.color = `var(--on-surface-variant)`;
-  fb.style.fontWeight = `600`;
-
-  try {
-    await fetch(SCORE_SHEET_URL, {
-      method: `POST`,
-      mode: `no-cors`,
-      headers: { "Content-Type": `text/plain;charset=utf-8` },
-      body: JSON.stringify(payload)
-    });
-    fb.textContent = `✅ 已成功提交！${className} ${studentNo}｜得分 ${stats.correctCount}/${QUIZ_QUESTIONS.length}（${gradeInfo.code}）`;
-    fb.style.color = `var(--positive)`;
-    fb.style.fontWeight = `700`;
-    if (stats.answeredCount === QUIZ_QUESTIONS.length) {
-      triggerFireworksCelebration();
+    drawingDone: `已答${stats.answeredCount}/${QUIZ_QUESTIONS.length}`,
+    button: `sheet-submit-btn`,
+    originalBtnText: `提交成績給老師`,
+    onSubmitting: function () {
+      fb.textContent = `正在傳送成績至老師的試算表…`;
+      fb.style.color = `var(--on-surface-variant)`;
+      fb.style.fontWeight = `600`;
+    },
+    onSuccess: function () {
+      fb.textContent = `✅ 已成功提交！${className} ${studentNo}｜得分 ${stats.correctCount}/${QUIZ_QUESTIONS.length}（${gradeInfo.code}）`;
+      fb.style.color = `var(--positive)`;
+      fb.style.fontWeight = `700`;
+      if (stats.answeredCount === QUIZ_QUESTIONS.length) {
+        triggerFireworksCelebration();
+      }
+    },
+    onError: function () {
+      fb.textContent = `傳送失敗，請檢查網絡連線後再試。`;
+      fb.style.color = `var(--error)`;
+    },
+    onAfterSuccess: function () {
+      fetchLiveLeaderboard(false);
     }
-  } catch (err) {
-    fb.textContent = `傳送失敗，請檢查網絡連線後再試。`;
-    fb.style.color = `var(--error)`;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = `提交成績給老師`;
-  }
+  });
 }
 
 document.addEventListener(`DOMContentLoaded`, function () {
   initApp();
   initStudentIdentityFields();
+  fetchLiveLeaderboard(false);
 });
 </script>
 </body>
