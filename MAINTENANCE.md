@@ -13,7 +13,6 @@
 - `bk1-ch1-2.html`、`bk1-ch3-5.html`、`bk1-ch6-7.html`：第一冊微觀互動練習（皆已串接 `econ-sync.js` 與即時匿名龍虎榜）。
 - `bk5-ch1-2.html`、`bk5-ch5-7.html`、`bk5-ch5-7v2.html`、`bk6-ch8-9.html`：第五／六冊宏觀互動練習（皆已串接 `econ-sync.js` 與即時匿名龍虎榜）。
 - `bk5-ch3-4.html`：互動實驗室／圖解檢核／翻轉卡頁面（無傳統 MC 測驗，已補齊 GoatCounter）。
-- `checklist1.html`：舊版 v1 總站（目前未被 `index.html` 引用；若不再對外使用，可封存或刪除）。
 
 ---
 
